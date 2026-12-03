@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme {
+  /* NALVIN HOSPITAL Official Editorial Design System */
+  --color-midnight: #101E3A;
+  --color-teal-deep: #147D85;
+  --color-teal-hover: #0F646B;
+  --color-soft-green: #42B89A;
+  --color-ivory: #F7F5EF;
+  --color-stone: #E8E5DC;
+  --color-white: #FFFFFF;
+  --color-slate: #26354A;
+  --color-gold-muted: #C59B62;
+  --color-pale-sage: #DCECE8;
+
+  /* Backward-compatible semantic aliases */
+  --color-navy: #101E3A;
+  --color-navy-dark: #0A1429;
+  --color-secondary-blue: #147D85;
+  --color-turquoise: #42B89A;
+  --color-turquoise-dark: #147D85;
+  --color-aqua: #F7F5EF;
+  --color-aqua-soft: #DCECE8;
+  --color-main-text: #101E3A;
+  --color-secondary-text: #26354A;
+  --color-border-line: #E8E5DC;
+
+  --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  color-scheme: light !important;
+  supported-color-schemes: light !important;
+  --nalvin-midnight: #101E3A;
+  --nalvin-teal: #147D85;
+  --nalvin-green: #42B89A;
+  --nalvin-ivory: #F7F5EF;
+  --nalvin-stone: #E8E5DC;
+  --nalvin-white: #FFFFFF;
+  --nalvin-slate: #26354A;
+  --nalvin-gold: #C59B62;
+  --nalvin-sage: #DCECE8;
+}
+
+html,
+body {
+  color-scheme: light !important;
+  background-color: #FFFFFF !important;
+  color: #101E3A;
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  html,
+  body {
+    color-scheme: light !important;
+    background-color: #FFFFFF !important;
+    color: #101E3A;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: #101E3A;
+  background-color: #FFFFFF;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.container-editorial {
+  width: min(1240px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .container-editorial {
+    width: min(1240px, calc(100% - 64px));
+  }
+}
+
+.container {
+  width: min(1240px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .container {
+    width: min(1240px, calc(100% - 64px));
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #147D85;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section {
+  padding: 88px 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 56px 0;
+  }
+}
+
+.section-title {
+  margin: 10px 0 16px;
+  color: #101E3A;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.section-copy {
+  max-width: 620px;
+  color: #26354A;
+  line-height: 1.75;
+  font-size: 1.025rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 6px;
+  background-color: #101E3A;
+  color: #FFFFFF !important;
+  padding: 13px 26px;
+  font-weight: 600;
+  font-size: 0.925rem;
+  letter-spacing: 0.01em;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  border: 1px solid #101E3A;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: #147D85;
+  border-color: #147D85;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 6px;
+  border: 1px solid #101E3A;
+  background-color: transparent;
+  color: #101E3A;
+  padding: 13px 26px;
+  font-weight: 600;
+  font-size: 0.925rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background-color: #F7F5EF;
+  color: #101E3A;
+}
+
+.btn-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 6px;
+  background-color: #147D85;
+  color: #FFFFFF !important;
+  padding: 13px 26px;
+  font-weight: 600;
+  font-size: 0.925rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  border: 1px solid #147D85;
+  cursor: pointer;
+}
+
+.btn-teal:hover {
+  background-color: #0F646B;
+  border-color: #0F646B;
+  transform: translateY(-1px);
+}
+
+.editorial-card {
+  border: 1px solid #E8E5DC;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.editorial-card:hover {
+  border-color: #147D85;
+  box-shadow: 0 12px 32px rgba(16, 30, 58, 0.06);
+  transform: translateY(-2px);
+}
