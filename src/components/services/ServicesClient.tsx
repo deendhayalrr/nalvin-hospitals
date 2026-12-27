@@ -67,7 +67,7 @@ export default function ServicesClient() {
         image={dental.departmentImage}
         imageAlt={dental.departmentImageAlt || "NALVIN HOSPITAL Dental Care"}
         imageOnRight={true}
-        accentColor="#087FBA"
+        accentColor="#147D85"
         badges={[
           "Hospital-Grade Autoclave Sterilization",
           "Digital Intraoral Radiography",
@@ -91,7 +91,7 @@ export default function ServicesClient() {
         image={skin.departmentImage}
         imageAlt={skin.departmentImageAlt || "NALVIN HOSPITAL Dermatology Clinic"}
         imageOnRight={false}
-        accentColor="#10C6C1"
+        accentColor="#42B89A"
         badges={[
           "Hypoallergenic Clinical Standards",
           "Targeted Dermatological Diagnostics",
@@ -115,7 +115,7 @@ export default function ServicesClient() {
         image={hair.departmentImage}
         imageAlt={hair.departmentImageAlt || "NALVIN HOSPITAL Trichology & Hair Consultation"}
         imageOnRight={true}
-        accentColor="#071B68"
+        accentColor="#102344"
         badges={[
           "Microscopic Trichoscopic Diagnostics",
           "Evidence-Based Growth Regimens",

@@ -38,6 +38,7 @@ import {
   formatBytes,
 } from "@/lib/supabase";
 import SupabaseSetupBanner from "@/components/admin/SupabaseSetupBanner";
+import { revalidatePublicContentAction } from "@/app/actions/revalidate";
 
 const CATEGORIES: GalleryCategory[] = GALLERY_CATEGORIES;
 
@@ -249,7 +250,7 @@ export default function AdminGalleryPage() {
 
         // 1. Upload to Supabase Storage
         const { error: storageError } = await supabase.storage
-          .from("gallery-images")
+          .from("hospital-gallery")
           .upload(filePath, item.file, {
             contentType: item.file.type,
             upsert: false,
@@ -261,7 +262,7 @@ export default function AdminGalleryPage() {
 
         // 2. Get Public URL
         const { data: urlData } = supabase.storage
-          .from("gallery-images")
+          .from("hospital-gallery")
           .getPublicUrl(filePath);
 
         const publicUrl = urlData.publicUrl;
@@ -279,6 +280,8 @@ export default function AdminGalleryPage() {
         ]);
 
         if (dbError) {
+          // Clean up newly uploaded storage object to avoid orphaned files
+          await supabase.storage.from("hospital-gallery").remove([filePath]);
           throw new Error(`Database record failed: ${dbError.message}`);
         }
 
@@ -299,6 +302,10 @@ export default function AdminGalleryPage() {
       setUploadItems([]);
       setShowUploadModal(false);
       await loadImages();
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.access_token) {
+        await revalidatePublicContentAction(session.access_token, ["/", "/gallery"]);
+      }
     } else {
       showToast(
         "error",
@@ -340,6 +347,11 @@ export default function AdminGalleryPage() {
       setImages((prev) =>
         prev.map((item) => (item.id === img.id ? { ...item, is_published: newStatus } : item))
       );
+
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.access_token) {
+        await revalidatePublicContentAction(session.access_token, ["/", "/gallery"]);
+      }
 
       showToast(
         "success",
@@ -454,7 +466,7 @@ export default function AdminGalleryPage() {
       // 1. Delete file from Supabase storage if storage_path is valid
       if (deletingImage.storage_path && !deletingImage.storage_path.startsWith("local/")) {
         await supabase.storage
-          .from("gallery-images")
+          .from("hospital-gallery")
           .remove([deletingImage.storage_path]);
       }
 
@@ -502,14 +514,14 @@ export default function AdminGalleryPage() {
           <div
             className={`fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl px-5 py-3.5 shadow-2xl border text-sm font-semibold transition-all duration-300 animate-in fade-in slide-in-from-bottom-4 ${
               notification.type === "success"
-                ? "bg-[#071B68] text-white border-[#10C6C1]"
+                ? "bg-[#147D85] text-white border-[#42B89A]"
                 : notification.type === "info"
                 ? "bg-blue-900 text-white border-blue-400"
                 : "bg-red-900 text-white border-red-500"
             }`}
           >
             {notification.type === "success" ? (
-              <CheckCircle2 size={18} className="text-[#10C6C1] shrink-0" />
+              <CheckCircle2 size={18} className="text-[#42B89A] shrink-0" />
             ) : notification.type === "info" ? (
               <Sparkles size={18} className="text-blue-300 shrink-0" />
             ) : (
@@ -527,19 +539,19 @@ export default function AdminGalleryPage() {
         )}
 
         {/* Top Header Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-[#DCE8F0]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-[#E2E8F0]">
           <div>
             <Link
               href="/admin/dashboard"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#087FBA] hover:text-[#071B68] transition mb-2"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#147D85] hover:text-[#102344] transition mb-2"
             >
               <ArrowLeft size={14} />
               <span>Back to Admin Dashboard</span>
             </Link>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#071B68]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#102344]">
               Hospital Gallery Management
             </h1>
-            <p className="mt-1 text-xs sm:text-sm text-[#5D6B85]">
+            <p className="mt-1 text-xs sm:text-sm text-[#64748B]">
               Upload, edit, categorize, and control the public visibility of hospital images.
             </p>
           </div>
@@ -549,7 +561,7 @@ export default function AdminGalleryPage() {
               type="button"
               onClick={loadImages}
               title="Refresh Gallery Data"
-              className="rounded-full border border-[#DCE8F0] bg-white p-2.5 text-[#071B68] hover:bg-[#EFFBFC] transition cursor-pointer shadow-2xs"
+              className="rounded-full border border-[#E2E8F0] bg-white p-2.5 text-[#102344] hover:bg-[#EFF8F8] transition cursor-pointer shadow-2xs"
             >
               <RefreshCw size={16} />
             </button>
@@ -574,32 +586,32 @@ export default function AdminGalleryPage() {
         </div>
 
         {/* Control Bar: Search, Category Filter, Status Filter, View Toggle */}
-        <div className="card p-4 sm:p-5 border border-[#DCE8F0] bg-white shadow-2xs mb-6">
+        <div className="card p-4 sm:p-5 border border-[#E2E8F0] bg-white shadow-2xs mb-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             {/* Search Input */}
             <div className="relative flex-1 max-w-md">
               <Search
                 size={16}
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5D6B85]"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B]"
               />
               <input
                 type="text"
                 placeholder="Search images by title or caption..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-xl border border-[#DCE8F0] bg-white py-2 pl-10 pr-4 text-xs sm:text-sm text-[#071B68] placeholder:text-[#8896AB] focus:border-[#087FBA] focus:outline-hidden focus:ring-2 focus:ring-[#087FBA]/20 transition"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-white py-2 pl-10 pr-4 text-xs sm:text-sm text-[#102344] placeholder:text-[#8896AB] focus:border-[#147D85] focus:outline-hidden focus:ring-2 focus:ring-[#147D85]/20 transition"
               />
             </div>
 
             {/* Filter Dropdowns and View Switcher */}
             <div className="flex flex-wrap items-center gap-3">
               {/* Category Filter */}
-              <div className="flex items-center gap-1.5 text-xs text-[#5D6B85]">
-                <Filter size={14} className="text-[#087FBA]" />
+              <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
+                <Filter size={14} className="text-[#147D85]" />
                 <select
                   value={selectedCategoryFilter}
                   onChange={(e) => setSelectedCategoryFilter(e.target.value)}
-                  className="rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-semibold text-[#071B68] focus:border-[#087FBA] focus:outline-hidden"
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#102344] focus:border-[#147D85] focus:outline-hidden"
                 >
                   <option value="All">All Categories</option>
                   {CATEGORIES.map((cat) => (
@@ -611,11 +623,11 @@ export default function AdminGalleryPage() {
               </div>
 
               {/* Status Filter */}
-              <div className="flex items-center gap-1.5 text-xs text-[#5D6B85]">
+              <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
                 <select
                   value={selectedStatusFilter}
                   onChange={(e) => setSelectedStatusFilter(e.target.value)}
-                  className="rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-semibold text-[#071B68] focus:border-[#087FBA] focus:outline-hidden"
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#102344] focus:border-[#147D85] focus:outline-hidden"
                 >
                   <option value="All">All Statuses</option>
                   <option value="Published">Published Only</option>
@@ -624,14 +636,14 @@ export default function AdminGalleryPage() {
               </div>
 
               {/* View Switcher: Table vs Grid */}
-              <div className="flex items-center rounded-xl border border-[#DCE8F0] bg-[#EFFBFC]/40 p-1">
+              <div className="flex items-center rounded-xl border border-[#E2E8F0] bg-[#EFF8F8]/40 p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode("table")}
                   className={`rounded-lg p-1.5 transition cursor-pointer ${
                     viewMode === "table"
-                      ? "bg-white text-[#071B68] shadow-2xs font-bold"
-                      : "text-[#5D6B85] hover:text-[#071B68]"
+                      ? "bg-white text-[#102344] shadow-2xs font-bold"
+                      : "text-[#64748B] hover:text-[#102344]"
                   }`}
                   title="Table View"
                 >
@@ -642,8 +654,8 @@ export default function AdminGalleryPage() {
                   onClick={() => setViewMode("grid")}
                   className={`rounded-lg p-1.5 transition cursor-pointer ${
                     viewMode === "grid"
-                      ? "bg-white text-[#071B68] shadow-2xs font-bold"
-                      : "text-[#5D6B85] hover:text-[#071B68]"
+                      ? "bg-white text-[#102344] shadow-2xs font-bold"
+                      : "text-[#64748B] hover:text-[#102344]"
                   }`}
                   title="Grid View"
                 >
@@ -656,17 +668,17 @@ export default function AdminGalleryPage() {
 
         {/* Gallery Content Area */}
         {loading ? (
-          <div className="card p-12 text-center bg-white border border-[#DCE8F0]">
-            <Loader2 size={32} className="animate-spin text-[#087FBA] mx-auto mb-3" />
-            <p className="text-sm font-bold text-[#071B68]">Loading gallery records...</p>
+          <div className="card p-12 text-center bg-white border border-[#E2E8F0]">
+            <Loader2 size={32} className="animate-spin text-[#147D85] mx-auto mb-3" />
+            <p className="text-sm font-bold text-[#102344]">Loading gallery records...</p>
           </div>
         ) : images.length === 0 ? (
-          <div className="card p-16 text-center bg-white border border-[#DCE8F0] max-w-lg mx-auto">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EFFBFC] text-[#087FBA] mx-auto mb-4 border border-[#DCE8F0]">
+          <div className="card p-16 text-center bg-white border border-[#E2E8F0] max-w-lg mx-auto">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EFF8F8] text-[#147D85] mx-auto mb-4 border border-[#E2E8F0]">
               <ImageIcon size={32} />
             </div>
-            <h3 className="text-lg font-bold text-[#071B68]">No images uploaded yet</h3>
-            <p className="mt-2 text-xs sm:text-sm text-[#5D6B85] leading-relaxed max-w-md mx-auto">
+            <h3 className="text-lg font-bold text-[#102344]">No images uploaded yet</h3>
+            <p className="mt-2 text-xs sm:text-sm text-[#64748B] leading-relaxed max-w-md mx-auto">
               Your gallery database is currently empty. Upload verified hospital photographs to showcase dental, skin, hair, and facility spaces.
             </p>
             <button
@@ -675,17 +687,17 @@ export default function AdminGalleryPage() {
                 setUploadItems([]);
                 setShowUploadModal(true);
               }}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#071B68] px-6 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#087FBA] cursor-pointer mx-auto"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#147D85] px-6 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#0F646B] cursor-pointer mx-auto"
             >
-              <Upload size={14} className="text-[#10C6C1]" />
+              <Upload size={14} className="text-[#42B89A]" />
               <span>Upload Your First Image</span>
             </button>
           </div>
         ) : filteredImages.length === 0 ? (
-          <div className="card p-16 text-center bg-white border border-[#DCE8F0] max-w-lg mx-auto">
-            <ImageIcon size={40} className="text-[#087FBA] mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-[#071B68]">No images match your filter</h3>
-            <p className="mt-1 text-xs sm:text-sm text-[#5D6B85] leading-relaxed">
+          <div className="card p-16 text-center bg-white border border-[#E2E8F0] max-w-lg mx-auto">
+            <ImageIcon size={40} className="text-[#147D85] mx-auto mb-3" />
+            <h3 className="text-lg font-bold text-[#102344]">No images match your filter</h3>
+            <p className="mt-1 text-xs sm:text-sm text-[#64748B] leading-relaxed">
               No gallery images match your current search and filter criteria.
             </p>
             <button
@@ -702,10 +714,10 @@ export default function AdminGalleryPage() {
           </div>
         ) : viewMode === "table" ? (
           /* TABLE VIEW */
-          <div className="card overflow-hidden border border-[#DCE8F0] bg-white shadow-xs">
+          <div className="card overflow-hidden border border-[#E2E8F0] bg-white shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#EFFBFC]/60 text-[#071B68] font-bold uppercase tracking-wider text-[11px] border-b border-[#DCE8F0]">
+                <thead className="bg-[#EFF8F8]/60 text-[#102344] font-bold uppercase tracking-wider text-[11px] border-b border-[#E2E8F0]">
                   <tr>
                     <th className="py-3.5 px-4">Thumbnail</th>
                     <th className="py-3.5 px-4">Title & Details</th>
@@ -715,12 +727,12 @@ export default function AdminGalleryPage() {
                     <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DCE8F0]">
+                <tbody className="divide-y divide-[#E2E8F0]">
                   {filteredImages.map((img) => (
                     <tr key={img.id} className="hover:bg-slate-50/70 transition">
                       {/* Thumbnail */}
                       <td className="py-3.5 px-4">
-                        <div className="relative h-14 w-20 overflow-hidden rounded-xl border border-[#DCE8F0] bg-slate-100">
+                        <div className="relative h-14 w-20 overflow-hidden rounded-xl border border-[#E2E8F0] bg-slate-100">
                           <SafeImage
                             src={img.public_url}
                             alt={img.title}
@@ -733,15 +745,15 @@ export default function AdminGalleryPage() {
 
                       {/* Title & Caption */}
                       <td className="py-3.5 px-4 max-w-xs sm:max-w-md">
-                        <p className="font-bold text-[#071B68] text-sm">{img.title}</p>
+                        <p className="font-bold text-[#102344] text-sm">{img.title}</p>
                         {img.caption && (
-                          <p className="text-xs text-[#5D6B85] line-clamp-1 mt-0.5">{img.caption}</p>
+                          <p className="text-xs text-[#64748B] line-clamp-1 mt-0.5">{img.caption}</p>
                         )}
                       </td>
 
                       {/* Category */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="inline-block rounded-full bg-[#EFFBFC] px-3 py-1 text-xs font-bold text-[#087FBA] border border-[#DCE8F0]">
+                        <span className="inline-block rounded-full bg-[#EFF8F8] px-3 py-1 text-xs font-bold text-[#147D85] border border-[#E2E8F0]">
                           {img.category}
                         </span>
                       </td>
@@ -773,7 +785,7 @@ export default function AdminGalleryPage() {
                       </td>
 
                       {/* Date */}
-                      <td className="py-3.5 px-4 text-[#5D6B85] whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-[#64748B] whitespace-nowrap">
                         {img.created_at
                           ? new Date(img.created_at).toLocaleDateString(undefined, {
                               year: "numeric",
@@ -790,7 +802,7 @@ export default function AdminGalleryPage() {
                             type="button"
                             onClick={() => openEditModal(img)}
                             title="Edit Image Details"
-                            className="rounded-lg border border-[#DCE8F0] p-1.5 text-[#071B68] hover:bg-[#EFFBFC] hover:border-[#087FBA] transition cursor-pointer"
+                            className="rounded-lg border border-[#E2E8F0] p-1.5 text-[#102344] hover:bg-[#EFF8F8] hover:border-[#147D85] transition cursor-pointer"
                           >
                             <Edit2 size={15} />
                           </button>
@@ -799,7 +811,7 @@ export default function AdminGalleryPage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Open Full Image"
-                            className="rounded-lg border border-[#DCE8F0] p-1.5 text-[#087FBA] hover:bg-[#EFFBFC] hover:border-[#087FBA] transition"
+                            className="rounded-lg border border-[#E2E8F0] p-1.5 text-[#147D85] hover:bg-[#EFF8F8] hover:border-[#147D85] transition"
                           >
                             <ExternalLink size={15} />
                           </a>
@@ -825,7 +837,7 @@ export default function AdminGalleryPage() {
             {filteredImages.map((img) => (
               <div
                 key={img.id}
-                className="card overflow-hidden border border-[#DCE8F0] bg-white shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
+                className="card overflow-hidden border border-[#E2E8F0] bg-white shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden">
@@ -836,7 +848,7 @@ export default function AdminGalleryPage() {
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, 400px"
                     />
-                    <div className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-[#071B68] shadow-xs backdrop-blur-xs">
+                    <div className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-[#102344] shadow-xs backdrop-blur-xs">
                       {img.category}
                     </div>
 
@@ -856,15 +868,15 @@ export default function AdminGalleryPage() {
                   </div>
 
                   <div className="p-4">
-                    <h3 className="text-base font-bold text-[#071B68]">{img.title}</h3>
+                    <h3 className="text-base font-bold text-[#102344]">{img.title}</h3>
                     {img.caption && (
-                      <p className="mt-1 text-xs text-[#5D6B85] line-clamp-2">{img.caption}</p>
+                      <p className="mt-1 text-xs text-[#64748B] line-clamp-2">{img.caption}</p>
                     )}
                   </div>
                 </div>
 
-                <div className="p-4 border-t border-[#DCE8F0] bg-[#F8FDFF] flex items-center justify-between">
-                  <span className="text-[11px] text-[#5D6B85]">
+                <div className="p-4 border-t border-[#E2E8F0] bg-[#F8FDFF] flex items-center justify-between">
+                  <span className="text-[11px] text-[#64748B]">
                     {img.created_at
                       ? new Date(img.created_at).toLocaleDateString()
                       : "Curated"}
@@ -874,7 +886,7 @@ export default function AdminGalleryPage() {
                     <button
                       type="button"
                       onClick={() => openEditModal(img)}
-                      className="rounded-lg border border-[#DCE8F0] p-1.5 text-[#071B68] hover:bg-white hover:border-[#087FBA] transition cursor-pointer"
+                      className="rounded-lg border border-[#E2E8F0] p-1.5 text-[#102344] hover:bg-white hover:border-[#147D85] transition cursor-pointer"
                       title="Edit"
                     >
                       <Edit2 size={14} />
@@ -902,13 +914,13 @@ export default function AdminGalleryPage() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 sm:p-6 overflow-y-auto"
         >
-          <div className="relative w-full max-w-2xl rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-[#DCE8F0] my-8 max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between border-b border-[#DCE8F0] pb-4">
+          <div className="relative w-full max-w-2xl rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-[#E2E8F0] my-8 max-h-[90vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
               <div>
-                <h3 className="text-xl font-bold text-[#071B68]">
+                <h3 className="text-xl font-bold text-[#102344]">
                   Upload Images to Hospital Gallery
                 </h3>
-                <p className="text-xs text-[#5D6B85] mt-0.5">
+                <p className="text-xs text-[#64748B] mt-0.5">
                   Select one or multiple images (JPEG, PNG, WebP up to 10MB each).
                 </p>
               </div>
@@ -921,7 +933,7 @@ export default function AdminGalleryPage() {
                   }
                 }}
                 disabled={isSubmittingUpload}
-                className="rounded-full p-2 text-[#5D6B85] hover:bg-slate-100 hover:text-[#071B68] transition cursor-pointer"
+                className="rounded-full p-2 text-[#64748B] hover:bg-slate-100 hover:text-[#102344] transition cursor-pointer"
               >
                 <X size={20} />
               </button>
@@ -942,15 +954,15 @@ export default function AdminGalleryPage() {
                 />
                 <label
                   htmlFor="multi-image-input"
-                  className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#087FBA]/40 bg-[#EFFBFC]/40 p-6 text-center hover:bg-[#EFFBFC] hover:border-[#087FBA] transition cursor-pointer"
+                  className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#147D85]/40 bg-[#EFF8F8]/40 p-6 text-center hover:bg-[#EFF8F8] hover:border-[#147D85] transition cursor-pointer"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#087FBA] shadow-2xs mb-2">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#147D85] shadow-2xs mb-2">
                     <Upload size={22} />
                   </div>
-                  <p className="text-sm font-bold text-[#071B68]">
+                  <p className="text-sm font-bold text-[#102344]">
                     Click to browse or drop images here
                   </p>
-                  <p className="mt-1 text-xs text-[#5D6B85]">
+                  <p className="mt-1 text-xs text-[#64748B]">
                     Supports multiple files • PNG, JPEG, WebP • Max 10MB per file
                   </p>
                 </label>
@@ -959,7 +971,7 @@ export default function AdminGalleryPage() {
               {/* Upload Items Queue */}
               {uploadItems.length > 0 && (
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between text-xs font-bold text-[#071B68] pb-1 border-b border-[#DCE8F0]">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#102344] pb-1 border-b border-[#E2E8F0]">
                     <span>Selected Images ({uploadItems.length})</span>
                     <button
                       type="button"
@@ -975,10 +987,10 @@ export default function AdminGalleryPage() {
                     {uploadItems.map((item, idx) => (
                       <div
                         key={item.id}
-                        className="rounded-2xl border border-[#DCE8F0] p-4 bg-[#F8FDFF] relative flex flex-col sm:flex-row gap-4"
+                        className="rounded-2xl border border-[#E2E8F0] p-4 bg-[#F8FDFF] relative flex flex-col sm:flex-row gap-4"
                       >
                         {/* Thumbnail */}
-                        <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-xl border border-[#DCE8F0] bg-slate-100 group">
+                        <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-xl border border-[#E2E8F0] bg-slate-100 group">
                           <SafeImage
                             src={item.preview}
                             alt="Preview"
@@ -989,9 +1001,9 @@ export default function AdminGalleryPage() {
                             type="button"
                             onClick={() => setCropTargetUploadItem(item)}
                             title="Crop & adjust position"
-                            className="cursor-pointer absolute inset-0 bg-[#071B68]/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-1 text-[11px] font-bold text-white transition backdrop-blur-2xs"
+                            className="cursor-pointer absolute inset-0 bg-[#147D85]/60 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-1 text-[11px] font-bold text-white transition backdrop-blur-2xs"
                           >
-                            <Crop size={12} className="text-[#10C6C1]" />
+                            <Crop size={12} className="text-[#42B89A]" />
                             <span>Crop</span>
                           </button>
                           <div className="absolute bottom-1 right-1 rounded bg-black/70 px-1 text-[9px] text-white">
@@ -1002,7 +1014,7 @@ export default function AdminGalleryPage() {
                         {/* Fields */}
                         <div className="flex-1 space-y-2 text-xs">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-[#071B68]">
+                            <span className="font-bold text-[#102344]">
                               Image #{idx + 1}
                             </span>
                             {!isSubmittingUpload && (
@@ -1027,7 +1039,7 @@ export default function AdminGalleryPage() {
                               onChange={(e) =>
                                 updateUploadItem(item.id, { title: e.target.value })
                               }
-                              className="w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#071B68] font-bold focus:border-[#087FBA] focus:outline-hidden"
+                              className="w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#102344] font-bold focus:border-[#147D85] focus:outline-hidden"
                             />
                           </div>
 
@@ -1040,7 +1052,7 @@ export default function AdminGalleryPage() {
                               onChange={(e) =>
                                 updateUploadItem(item.id, { caption: e.target.value })
                               }
-                              className="w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#5D6B85] focus:border-[#087FBA] focus:outline-hidden"
+                              className="w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#64748B] focus:border-[#147D85] focus:outline-hidden"
                             />
                           </div>
 
@@ -1053,7 +1065,7 @@ export default function AdminGalleryPage() {
                                   category: e.target.value as GalleryCategory,
                                 })
                               }
-                              className="rounded-lg border border-[#DCE8F0] bg-white px-2 py-1 text-[11px] font-semibold text-[#071B68]"
+                              className="rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-[11px] font-semibold text-[#102344]"
                             >
                               {CATEGORIES.map((cat) => (
                                 <option key={cat} value={cat}>
@@ -1062,7 +1074,7 @@ export default function AdminGalleryPage() {
                               ))}
                             </select>
 
-                            <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#071B68] cursor-pointer">
+                            <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#102344] cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={item.is_published}
@@ -1072,7 +1084,7 @@ export default function AdminGalleryPage() {
                                     is_published: e.target.checked,
                                   })
                                 }
-                                className="rounded text-[#087FBA] focus:ring-[#087FBA]"
+                                className="rounded text-[#147D85] focus:ring-[#147D85]"
                               />
                               <span>Publish Immediately</span>
                             </label>
@@ -1093,9 +1105,9 @@ export default function AdminGalleryPage() {
               {/* Upload Progress Bar */}
               {isSubmittingUpload && uploadProgress && (
                 <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-4">
-                  <div className="flex items-center justify-between text-xs font-bold text-[#071B68] mb-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#102344] mb-2">
                     <span className="flex items-center gap-2">
-                      <Loader2 size={14} className="animate-spin text-[#087FBA]" />
+                      <Loader2 size={14} className="animate-spin text-[#147D85]" />
                       Uploading & Registering Files in Supabase...
                     </span>
                     <span>
@@ -1104,7 +1116,7 @@ export default function AdminGalleryPage() {
                   </div>
                   <div className="w-full h-2 rounded-full bg-blue-200 overflow-hidden">
                     <div
-                      className="h-full bg-[#087FBA] transition-all duration-300"
+                      className="h-full bg-[#147D85] transition-all duration-300"
                       style={{
                         width: `${(uploadProgress.current / uploadProgress.total) * 100}%`,
                       }}
@@ -1114,12 +1126,12 @@ export default function AdminGalleryPage() {
               )}
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#DCE8F0]">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#E2E8F0]">
                 <button
                   type="button"
                   onClick={() => setShowUploadModal(false)}
                   disabled={isSubmittingUpload}
-                  className="rounded-xl border border-[#DCE8F0] bg-white px-4 py-2 text-xs font-bold text-[#5D6B85] hover:bg-slate-50 transition cursor-pointer"
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#64748B] hover:bg-slate-50 transition cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1153,13 +1165,13 @@ export default function AdminGalleryPage() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 sm:p-6"
         >
-          <div className="relative w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-[#DCE8F0]">
-            <div className="flex items-center justify-between border-b border-[#DCE8F0] pb-4">
-              <h3 className="text-xl font-bold text-[#071B68]">Edit Image Details</h3>
+          <div className="relative w-full max-w-lg rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-[#E2E8F0]">
+            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
+              <h3 className="text-xl font-bold text-[#102344]">Edit Image Details</h3>
               <button
                 type="button"
                 onClick={() => setEditingImage(null)}
-                className="rounded-full p-1.5 text-[#5D6B85] hover:bg-slate-100 transition cursor-pointer"
+                className="rounded-full p-1.5 text-[#64748B] hover:bg-slate-100 transition cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -1167,7 +1179,7 @@ export default function AdminGalleryPage() {
 
             <form onSubmit={handleEditSubmit} className="mt-5 space-y-4">
               {/* Preview */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#DCE8F0] bg-slate-100 mb-4 group">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-slate-100 mb-4 group">
                 <SafeImage
                   src={editingImage.public_url}
                   alt={editTitle}
@@ -1177,15 +1189,15 @@ export default function AdminGalleryPage() {
                 <button
                   type="button"
                   onClick={() => setCropTargetGalleryImage(editingImage)}
-                  className="cursor-pointer absolute top-2 right-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#071B68] shadow-md hover:bg-[#071B68] hover:text-white transition inline-flex items-center gap-1.5"
+                  className="cursor-pointer absolute top-2 right-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#102344] shadow-md hover:bg-[#147D85] hover:text-white transition inline-flex items-center gap-1.5"
                 >
-                  <Crop size={13} className="text-[#087FBA]" />
+                  <Crop size={13} className="text-[#147D85]" />
                   <span>Crop / Re-frame</span>
                 </button>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#071B68] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#102344] mb-1">
                   Title
                 </label>
                 <input
@@ -1193,30 +1205,30 @@ export default function AdminGalleryPage() {
                   required
                   value={editTitle}
                   onChange={(e) => setEditTitle(e.target.value)}
-                  className="w-full rounded-xl border border-[#DCE8F0] bg-white px-3.5 py-2 text-sm text-[#071B68] focus:border-[#087FBA] focus:outline-hidden"
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#102344] focus:border-[#147D85] focus:outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#071B68] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#102344] mb-1">
                   Caption / Description
                 </label>
                 <textarea
                   rows={2}
                   value={editCaption}
                   onChange={(e) => setEditCaption(e.target.value)}
-                  className="w-full rounded-xl border border-[#DCE8F0] bg-white px-3.5 py-2 text-sm text-[#071B68] focus:border-[#087FBA] focus:outline-hidden"
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#102344] focus:border-[#147D85] focus:outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#071B68] mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#102344] mb-1">
                   Specialty Category
                 </label>
                 <select
                   value={editCategory}
                   onChange={(e) => setEditCategory(e.target.value as GalleryCategory)}
-                  className="w-full rounded-xl border border-[#DCE8F0] bg-white px-3.5 py-2 text-sm text-[#071B68] focus:border-[#087FBA] focus:outline-hidden"
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#102344] focus:border-[#147D85] focus:outline-hidden"
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -1227,22 +1239,22 @@ export default function AdminGalleryPage() {
               </div>
 
               <div className="pt-2">
-                <label className="flex items-center gap-2 text-xs font-bold text-[#071B68] cursor-pointer">
+                <label className="flex items-center gap-2 text-xs font-bold text-[#102344] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={editPublished}
                     onChange={(e) => setEditPublished(e.target.checked)}
-                    className="rounded text-[#087FBA] focus:ring-[#087FBA]"
+                    className="rounded text-[#147D85] focus:ring-[#147D85]"
                   />
                   <span>Published on Public Gallery</span>
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#DCE8F0]">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E2E8F0]">
                 <button
                   type="button"
                   onClick={() => setEditingImage(null)}
-                  className="rounded-xl border border-[#DCE8F0] bg-white px-4 py-2 text-xs font-bold text-[#5D6B85] hover:bg-slate-50 transition cursor-pointer"
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#64748B] hover:bg-slate-50 transition cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1272,14 +1284,14 @@ export default function AdminGalleryPage() {
                 <Trash2 size={24} />
               </div>
 
-              <h3 className="text-lg font-bold text-[#071B68]">
+              <h3 className="text-lg font-bold text-[#102344]">
                 Delete Gallery Image?
               </h3>
-              <p className="mt-2 text-xs text-[#5D6B85] leading-relaxed">
-                Are you sure you want to delete <strong className="text-[#071B68]">&ldquo;{deletingImage.title}&rdquo;</strong>? This action will permanently remove the image from both storage and the database.
+              <p className="mt-2 text-xs text-[#64748B] leading-relaxed">
+                Are you sure you want to delete <strong className="text-[#102344]">&ldquo;{deletingImage.title}&rdquo;</strong>? This action will permanently remove the image from both storage and the database.
               </p>
 
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#DCE8F0] bg-slate-100 my-4">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#E2E8F0] bg-slate-100 my-4">
                 <SafeImage
                   src={deletingImage.public_url}
                   alt={deletingImage.title}
@@ -1293,7 +1305,7 @@ export default function AdminGalleryPage() {
                   type="button"
                   onClick={() => setDeletingImage(null)}
                   disabled={isDeleting}
-                  className="rounded-xl border border-[#DCE8F0] bg-white px-4 py-2 text-xs font-bold text-[#5D6B85] hover:bg-slate-50 transition cursor-pointer"
+                  className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#64748B] hover:bg-slate-50 transition cursor-pointer"
                 >
                   Cancel
                 </button>

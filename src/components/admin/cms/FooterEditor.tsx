@@ -306,16 +306,16 @@ export default function FooterEditor({
       )}
 
       {/* Studio Header & Tab Navigation */}
-      <div className="card p-4 sm:p-5 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#DCE8F0]">
+      <div className="card p-4 sm:p-5 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E2E8F0]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#10C6C1]" />
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#087FBA]">
+              <span className="h-2 w-2 rounded-full bg-[#42B89A]" />
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#147D85]">
                 NALVIN HOSPITAL • Public Footer CMS Studio
               </span>
             </div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#071B68] mt-0.5">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#102344] mt-0.5">
               Footer Content & Layout Management
             </h2>
           </div>
@@ -335,8 +335,8 @@ export default function FooterEditor({
               onClick={() => setActiveTab("preview")}
               className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition shadow-xs ${
                 activeTab === "preview"
-                  ? "bg-[#10C6C1] text-[#071B68]"
-                  : "bg-[#071B68] text-white hover:bg-[#087FBA]"
+                  ? "bg-[#42B89A] text-[#102344]"
+                  : "bg-[#147D85] text-white hover:bg-[#0F646B]"
               }`}
             >
               <Monitor size={13} />
@@ -357,11 +357,11 @@ export default function FooterEditor({
                 onClick={() => setActiveTab(t.id)}
                 className={`cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition shrink-0 ${
                   isActive
-                    ? "bg-[#071B68] text-white shadow-xs"
-                    : "bg-white text-[#5D6B85] border border-[#DCE8F0] hover:bg-[#EFFBFC] hover:text-[#071B68]"
+                    ? "bg-[#147D85] text-white shadow-xs"
+                    : "bg-white text-[#64748B] border border-[#E2E8F0] hover:bg-[#EFF8F8] hover:text-[#102344]"
                 }`}
               >
-                <Icon size={13} className={isActive ? "text-[#10C6C1]" : "text-[#087FBA]"} />
+                <Icon size={13} className={isActive ? "text-[#42B89A]" : "text-[#147D85]"} />
                 <span>{t.label}</span>
               </button>
             );
@@ -375,11 +375,11 @@ export default function FooterEditor({
       {activeTab === "brand" && (
         <div className="space-y-6">
           {/* Logo Card */}
-          <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DCE8F0]">
+          <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
               <div>
-                <h3 className="text-base font-bold text-[#071B68]">Footer Brand Logo</h3>
-                <p className="text-xs text-[#5D6B85] mt-0.5">
+                <h3 className="text-base font-bold text-[#102344]">Footer Brand Logo</h3>
+                <p className="text-xs text-[#64748B] mt-0.5">
                   Manage the official hospital brand logo displayed on the white card in the public footer.
                 </p>
               </div>
@@ -389,13 +389,13 @@ export default function FooterEditor({
                 onClick={() => updateBrand({ logoVisible: !brand.logoVisible })}
                 className={`cursor-pointer inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition shadow-xs ${
                   brand.logoVisible
-                    ? "bg-[#071B68] text-white hover:bg-[#087FBA]"
+                    ? "bg-[#147D85] text-white hover:bg-[#0F646B]"
                     : "bg-slate-200 text-slate-700 hover:bg-slate-300"
                 }`}
               >
                 {brand.logoVisible ? (
                   <>
-                    <Eye size={13} className="text-[#10C6C1]" />
+                    <Eye size={13} className="text-[#42B89A]" />
                     <span>Logo Visible</span>
                   </>
                 ) : (
@@ -410,10 +410,10 @@ export default function FooterEditor({
             <div className="grid gap-6 lg:grid-cols-12 items-start">
               {/* Left: Interactive Preview */}
               <div className="lg:col-span-5 space-y-3">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-[#071B68] block">
+                <label className="text-[11px] font-bold uppercase tracking-wider text-[#102344] block">
                   Simulated Logo Container
                 </label>
-                <div className="rounded-2xl bg-[#071B68] p-6 text-center flex flex-col items-center justify-center min-h-[160px] border border-blue-950 shadow-inner">
+                <div className="rounded-2xl bg-[#147D85] p-6 text-center flex flex-col items-center justify-center min-h-[160px] border border-blue-950 shadow-inner">
                   {brand.logoVisible ? (
                     <div
                       className="rounded-2xl p-3 sm:p-3.5 shadow-md inline-block transition-all"
@@ -447,7 +447,7 @@ export default function FooterEditor({
 
                   <p
                     className="text-xs font-semibold tracking-wider uppercase mt-3"
-                    style={{ color: brand.taglineColor || "#10C6C1" }}
+                    style={{ color: brand.taglineColor || "#42B89A" }}
                   >
                     {brand.tagline || "CARE • COMPASSION • CURE"}
                   </p>
@@ -457,7 +457,7 @@ export default function FooterEditor({
               {/* Right: Upload Controls & Sizing */}
               <div className="lg:col-span-7 space-y-4">
                 <div>
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#071B68] block mb-2">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#102344] block mb-2">
                     Upload or Replace Logo
                   </label>
                   <div className="flex flex-wrap items-center gap-2">
@@ -472,16 +472,16 @@ export default function FooterEditor({
                       type="button"
                       disabled={uploading}
                       onClick={() => fileInputRef.current?.click()}
-                      className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-[#071B68] px-4 py-2 text-xs font-bold text-white hover:bg-[#087FBA] transition shadow-xs disabled:opacity-50"
+                      className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-[#147D85] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F646B] transition shadow-xs disabled:opacity-50"
                     >
                       {uploading ? (
                         <>
-                          <Loader2 size={13} className="animate-spin text-[#10C6C1]" />
+                          <Loader2 size={13} className="animate-spin text-[#42B89A]" />
                           <span>Uploading to Storage...</span>
                         </>
                       ) : (
                         <>
-                          <Upload size={13} className="text-[#10C6C1]" />
+                          <Upload size={13} className="text-[#42B89A]" />
                           <span>Upload Logo File</span>
                         </>
                       )}
@@ -491,9 +491,9 @@ export default function FooterEditor({
                       <button
                         type="button"
                         onClick={onOpenMediaLibrary}
-                        className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#DCE8F0] bg-white px-3.5 py-2 text-xs font-bold text-[#071B68] hover:bg-[#EFFBFC] transition"
+                        className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-bold text-[#102344] hover:bg-[#EFF8F8] transition"
                       >
-                        <FileImage size={13} className="text-[#087FBA]" />
+                        <FileImage size={13} className="text-[#147D85]" />
                         <span>Media Library</span>
                       </button>
                     )}
@@ -512,7 +512,7 @@ export default function FooterEditor({
                 {/* Sizing & Background Options */}
                 <div className="grid gap-4 sm:grid-cols-3 pt-2">
                   <div>
-                    <label className="text-xs font-bold text-[#071B68]">
+                    <label className="text-xs font-bold text-[#102344]">
                       Width ({brand.logoWidth || 208}px)
                     </label>
                     <input
@@ -522,11 +522,11 @@ export default function FooterEditor({
                       step={4}
                       value={brand.logoWidth || 208}
                       onChange={(e) => updateBrand({ logoWidth: Number(e.target.value) })}
-                      className="mt-2 w-full accent-[#087FBA]"
+                      className="mt-2 w-full accent-[#147D85]"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-bold text-[#071B68]">
+                    <label className="text-xs font-bold text-[#102344]">
                       Height ({brand.logoHeight || 52}px)
                     </label>
                     <input
@@ -536,23 +536,23 @@ export default function FooterEditor({
                       step={2}
                       value={brand.logoHeight || 52}
                       onChange={(e) => updateBrand({ logoHeight: Number(e.target.value) })}
-                      className="mt-2 w-full accent-[#087FBA]"
+                      className="mt-2 w-full accent-[#147D85]"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-bold text-[#071B68]">Container BG</label>
+                    <label className="text-xs font-bold text-[#102344]">Container BG</label>
                     <div className="flex items-center gap-2 mt-1">
                       <input
                         type="color"
                         value={brand.logoBgColor || "#FFFFFF"}
                         onChange={(e) => updateBrand({ logoBgColor: e.target.value })}
-                        className="h-8 w-10 cursor-pointer rounded border border-[#DCE8F0]"
+                        className="h-8 w-10 cursor-pointer rounded border border-[#E2E8F0]"
                       />
                       <input
                         type="text"
                         value={brand.logoBgColor || "#FFFFFF"}
                         onChange={(e) => updateBrand({ logoBgColor: e.target.value })}
-                        className="w-full text-xs font-mono rounded-lg border border-[#DCE8F0] px-2 py-1.5"
+                        className="w-full text-xs font-mono rounded-lg border border-[#E2E8F0] px-2 py-1.5"
                       />
                     </div>
                   </div>
@@ -560,34 +560,34 @@ export default function FooterEditor({
 
                 <div className="grid gap-4 sm:grid-cols-2 pt-2">
                   <div>
-                    <label className="text-xs font-bold text-[#071B68]">Logo Alt Text (a11y)</label>
+                    <label className="text-xs font-bold text-[#102344]">Logo Alt Text (a11y)</label>
                     <input
                       type="text"
                       value={brand.logoAlt}
                       onChange={(e) => updateBrand({ logoAlt: e.target.value })}
                       placeholder="CARE • COMPASSION • CURE | NALVIN HOSPITAL"
-                      className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                      className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-bold text-[#071B68]">Logo Caption / Title</label>
+                    <label className="text-xs font-bold text-[#102344]">Logo Caption / Title</label>
                     <input
                       type="text"
                       value={brand.caption}
                       onChange={(e) => updateBrand({ caption: e.target.value })}
                       placeholder="NALVIN HOSPITAL – Care • Compassion • Cure"
-                      className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                      className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                     />
                   </div>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-3 pt-2">
                   <div>
-                    <label className="text-xs font-bold text-[#071B68]">Logo Alignment</label>
+                    <label className="text-xs font-bold text-[#102344]">Logo Alignment</label>
                     <select
                       value={brand.logoAlignment || "left"}
                       onChange={(e) => updateBrand({ logoAlignment: e.target.value as any })}
-                      className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                      className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
                     >
                       <option value="left">Left Aligned</option>
                       <option value="center">Center Aligned</option>
@@ -600,11 +600,11 @@ export default function FooterEditor({
           </div>
 
           {/* Tagline Card */}
-          <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-4">
+          <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-[#071B68]">Brand Tagline</h3>
-                <p className="text-xs text-[#5D6B85] mt-0.5">
+                <h3 className="text-base font-bold text-[#102344]">Brand Tagline</h3>
+                <p className="text-xs text-[#64748B] mt-0.5">
                   Official hospital motto displayed beneath the logo (Default: CARE • COMPASSION • CURE).
                 </p>
               </div>
@@ -624,20 +624,20 @@ export default function FooterEditor({
 
             <div className="grid gap-4 sm:grid-cols-4">
               <div className="sm:col-span-2">
-                <label className="text-xs font-bold text-[#071B68]">Tagline Text</label>
+                <label className="text-xs font-bold text-[#102344]">Tagline Text</label>
                 <input
                   type="text"
                   value={brand.tagline}
                   onChange={(e) => updateBrand({ tagline: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68] uppercase"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344] uppercase"
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#071B68]">Tagline Size</label>
+                <label className="text-xs font-bold text-[#102344]">Tagline Size</label>
                 <select
                   value={brand.taglineSize || "sm"}
                   onChange={(e) => updateBrand({ taglineSize: e.target.value as any })}
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
                 >
                   <option value="xs">Small (xs)</option>
                   <option value="sm">Medium (sm - Default)</option>
@@ -645,19 +645,19 @@ export default function FooterEditor({
                 </select>
               </div>
               <div>
-                <label className="text-xs font-bold text-[#071B68]">Text Color</label>
+                <label className="text-xs font-bold text-[#102344]">Text Color</label>
                 <div className="flex items-center gap-2 mt-1">
                   <input
                     type="color"
-                    value={brand.taglineColor || "#10C6C1"}
+                    value={brand.taglineColor || "#42B89A"}
                     onChange={(e) => updateBrand({ taglineColor: e.target.value })}
-                    className="h-8 w-10 cursor-pointer rounded border border-[#DCE8F0]"
+                    className="h-8 w-10 cursor-pointer rounded border border-[#E2E8F0]"
                   />
                   <input
                     type="text"
-                    value={brand.taglineColor || "#10C6C1"}
+                    value={brand.taglineColor || "#42B89A"}
                     onChange={(e) => updateBrand({ taglineColor: e.target.value })}
-                    className="w-full text-xs font-mono rounded-lg border border-[#DCE8F0] px-2 py-1.5"
+                    className="w-full text-xs font-mono rounded-lg border border-[#E2E8F0] px-2 py-1.5"
                   />
                 </div>
               </div>
@@ -670,11 +670,11 @@ export default function FooterEditor({
           TAB B: FOOTER DESCRIPTION
       ========================================================================= */}
       {activeTab === "description" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-[#DCE8F0]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-5">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
             <div>
-              <h3 className="text-base font-bold text-[#071B68]">Hospital Footer Description</h3>
-              <p className="text-xs text-[#5D6B85] mt-0.5">
+              <h3 className="text-base font-bold text-[#102344]">Hospital Footer Description</h3>
+              <p className="text-xs text-[#64748B] mt-0.5">
                 Summary of NALVIN HOSPITAL healthcare mission displayed below the brand logo.
               </p>
             </div>
@@ -703,34 +703,34 @@ export default function FooterEditor({
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Main Hospital Description</label>
+            <label className="text-xs font-bold text-[#102344]">Main Hospital Description</label>
             <textarea
               rows={3}
               value={desc.mainText}
               onChange={(e) => updateDesc({ mainText: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-3 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs text-[#102344]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">
+            <label className="text-xs font-bold text-[#102344]">
               Supporting Statement / Regional Service Area
             </label>
             <input
               type="text"
               value={desc.supportingText}
               onChange={(e) => updateDesc({ supportingText: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-4 pt-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Text Alignment</label>
+              <label className="text-xs font-bold text-[#102344]">Text Alignment</label>
               <select
                 value={desc.textAlign}
                 onChange={(e) => updateDesc({ textAlign: e.target.value as any })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               >
                 <option value="left">Left Aligned</option>
                 <option value="center">Centered</option>
@@ -738,11 +738,11 @@ export default function FooterEditor({
               </select>
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Maximum Width</label>
+              <label className="text-xs font-bold text-[#102344]">Maximum Width</label>
               <select
                 value={desc.maxWidth}
                 onChange={(e) => updateDesc({ maxWidth: e.target.value as any })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               >
                 <option value="xs">Narrow (max-w-xs)</option>
                 <option value="sm">Standard (max-w-sm)</option>
@@ -751,11 +751,11 @@ export default function FooterEditor({
               </select>
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Font Size</label>
+              <label className="text-xs font-bold text-[#102344]">Font Size</label>
               <select
                 value={desc.fontSize || "sm"}
                 onChange={(e) => updateDesc({ fontSize: e.target.value as any })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               >
                 <option value="xs">Small (xs)</option>
                 <option value="sm">Standard (sm)</option>
@@ -763,19 +763,19 @@ export default function FooterEditor({
               </select>
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Text Color</label>
+              <label className="text-xs font-bold text-[#102344]">Text Color</label>
               <div className="flex items-center gap-2 mt-1">
                 <input
                   type="color"
                   value={desc.textColor || "#EAF8FF"}
                   onChange={(e) => updateDesc({ textColor: e.target.value })}
-                  className="h-8 w-10 cursor-pointer rounded border border-[#DCE8F0]"
+                  className="h-8 w-10 cursor-pointer rounded border border-[#E2E8F0]"
                 />
                 <input
                   type="text"
                   value={desc.textColor || "#EAF8FF"}
                   onChange={(e) => updateDesc({ textColor: e.target.value })}
-                  className="w-full text-xs font-mono rounded-lg border border-[#DCE8F0] px-2 py-1.5"
+                  className="w-full text-xs font-mono rounded-lg border border-[#E2E8F0] px-2 py-1.5"
                 />
               </div>
             </div>
@@ -787,11 +787,11 @@ export default function FooterEditor({
           TAB C: EXPLORE NAVIGATION MANAGEMENT
       ========================================================================= */}
       {activeTab === "navigation" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#DCE8F0]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#E2E8F0]">
             <div>
-              <h3 className="text-base font-bold text-[#071B68]">Explore Navigation Column</h3>
-              <p className="text-xs text-[#5D6B85] mt-0.5">
+              <h3 className="text-base font-bold text-[#102344]">Explore Navigation Column</h3>
+              <p className="text-xs text-[#64748B] mt-0.5">
                 Manage column heading and public website exploration links.
               </p>
             </div>
@@ -823,7 +823,7 @@ export default function FooterEditor({
                   };
                   updateNav({ links: [...nav.links, newLink] });
                 }}
-                className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA] transition"
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B] transition"
               >
                 <Plus size={13} />
                 <span>Add Link</span>
@@ -832,12 +832,12 @@ export default function FooterEditor({
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Column Heading</label>
+            <label className="text-xs font-bold text-[#102344]">Column Heading</label>
             <input
               type="text"
               value={nav.heading}
               onChange={(e) => updateNav({ heading: e.target.value })}
-              className="mt-1 w-full max-w-xs rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+              className="mt-1 w-full max-w-xs rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
             />
           </div>
 
@@ -846,11 +846,11 @@ export default function FooterEditor({
             {nav.links.map((link, idx) => (
               <div
                 key={link.id}
-                className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+                className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
               >
                 <div className="grid gap-3 sm:grid-cols-2 flex-1 w-full">
                   <div>
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">
                       Link Label
                     </label>
                     <input
@@ -861,11 +861,11 @@ export default function FooterEditor({
                         updated[idx].label = e.target.value;
                         updateNav({ links: updated });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs font-bold text-[#071B68]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-bold text-[#102344]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">
                       Target URL
                     </label>
                     <input
@@ -876,7 +876,7 @@ export default function FooterEditor({
                         updated[idx].url = e.target.value;
                         updateNav({ links: updated });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs font-mono text-[#071B68]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-mono text-[#102344]"
                     />
                   </div>
                 </div>
@@ -891,7 +891,7 @@ export default function FooterEditor({
                     }}
                     className={`cursor-pointer rounded-lg px-2 py-1 text-[11px] font-semibold border ${
                       link.openInNewTab
-                        ? "border-[#087FBA] bg-[#EFFBFC] text-[#071B68]"
+                        ? "border-[#147D85] bg-[#EFF8F8] text-[#102344]"
                         : "border-slate-200 bg-white text-slate-500"
                     }`}
                     title="Open link in a new browser tab"
@@ -973,11 +973,11 @@ export default function FooterEditor({
           TAB D: OUR SPECIALTIES
       ========================================================================= */}
       {activeTab === "specialties" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#DCE8F0]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#E2E8F0]">
             <div>
-              <h3 className="text-base font-bold text-[#071B68]">Our Specialties Column</h3>
-              <p className="text-xs text-[#5D6B85] mt-0.5">
+              <h3 className="text-base font-bold text-[#102344]">Our Specialties Column</h3>
+              <p className="text-xs text-[#64748B] mt-0.5">
                 Clinical specialties linked directly into verified department sections.
               </p>
             </div>
@@ -1009,7 +1009,7 @@ export default function FooterEditor({
                   };
                   updateSpecs({ items: [...specs.items, newSpec] });
                 }}
-                className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA] transition"
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B] transition"
               >
                 <Plus size={13} />
                 <span>Add Specialty</span>
@@ -1019,19 +1019,19 @@ export default function FooterEditor({
 
           {/* Factual Safety Advisory */}
           <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-3.5 text-xs text-blue-900 flex items-start gap-2.5">
-            <span className="font-bold text-[#071B68] shrink-0 mt-0.5">Note:</span>
+            <span className="font-bold text-[#102344] shrink-0 mt-0.5">Note:</span>
             <span>
               Confirmed clinical specialties for NALVIN HOSPITAL are <strong>Dental Care</strong>, <strong>Skin Care</strong>, and <strong>Hair Care</strong>. Do not publish General Medicine or additional departments without explicit hospital administration confirmation.
             </span>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Column Heading</label>
+            <label className="text-xs font-bold text-[#102344]">Column Heading</label>
             <input
               type="text"
               value={specs.heading}
               onChange={(e) => updateSpecs({ heading: e.target.value })}
-              className="mt-1 w-full max-w-xs rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+              className="mt-1 w-full max-w-xs rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
             />
           </div>
 
@@ -1039,11 +1039,11 @@ export default function FooterEditor({
             {specs.items.map((item, idx) => (
               <div
                 key={item.id}
-                className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-4 space-y-3"
+                className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-4 space-y-3"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <span className="h-6 w-6 rounded-full bg-[#071B68] text-white flex items-center justify-center text-xs font-bold">
+                    <span className="h-6 w-6 rounded-full bg-[#147D85] text-white flex items-center justify-center text-xs font-bold">
                       {idx + 1}
                     </span>
                     <input
@@ -1054,7 +1054,7 @@ export default function FooterEditor({
                         updated[idx].title = e.target.value;
                         updateSpecs({ items: updated });
                       }}
-                      className="rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#071B68] w-48"
+                      className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#102344] w-48"
                     />
                   </div>
 
@@ -1125,7 +1125,7 @@ export default function FooterEditor({
 
                 <div className="grid gap-3 sm:grid-cols-4">
                   <div className="sm:col-span-2">
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">
                       Clinical Description / Subtitle
                     </label>
                     <input
@@ -1136,11 +1136,11 @@ export default function FooterEditor({
                         updated[idx].description = e.target.value;
                         updateSpecs({ items: updated });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#5D6B85]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#64748B]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">
                       Specialty Icon
                     </label>
                     <select
@@ -1150,7 +1150,7 @@ export default function FooterEditor({
                         updated[idx].icon = e.target.value;
                         updateSpecs({ items: updated });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2 py-1.5 text-xs text-[#071B68]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2 py-1.5 text-xs text-[#102344]"
                     >
                       <option value="Smile">Smile (Dental)</option>
                       <option value="Sparkles">Sparkles (Skin)</option>
@@ -1161,7 +1161,7 @@ export default function FooterEditor({
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">
                       Destination Link
                     </label>
                     <input
@@ -1172,7 +1172,7 @@ export default function FooterEditor({
                         updated[idx].url = e.target.value;
                         updateSpecs({ items: updated });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs font-mono text-[#071B68]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-mono text-[#102344]"
                     />
                   </div>
                 </div>
@@ -1187,11 +1187,11 @@ export default function FooterEditor({
       ========================================================================= */}
       {activeTab === "contact" && (
         <div className="space-y-6">
-          <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#DCE8F0]">
+          <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
               <div>
-                <h3 className="text-base font-bold text-[#071B68]">Contact & Hours Column</h3>
-                <p className="text-xs text-[#5D6B85] mt-0.5">
+                <h3 className="text-base font-bold text-[#102344]">Contact & Hours Column</h3>
+                <p className="text-xs text-[#64748B] mt-0.5">
                   Configure hospital physical location, phone desk, email, and WhatsApp coordinates.
                 </p>
               </div>
@@ -1226,22 +1226,22 @@ export default function FooterEditor({
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Column Heading</label>
+              <label className="text-xs font-bold text-[#102344]">Column Heading</label>
               <input
                 type="text"
                 value={contact.heading}
                 onChange={(e) => updateContact({ heading: e.target.value })}
-                className="mt-1 w-full max-w-xs rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full max-w-xs rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               />
             </div>
 
             {/* Master Hospital Info Source Toggle */}
-            <div className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-4 flex items-center justify-between gap-4">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-4 flex items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-bold text-[#071B68] block">
+                <span className="text-xs font-bold text-[#102344] block">
                   Use Centralized Hospital Configuration
                 </span>
-                <p className="text-[11px] text-[#5D6B85] mt-0.5">
+                <p className="text-[11px] text-[#64748B] mt-0.5">
                   Pulls verified NALVIN HOSPITAL regional address and hospital credentials from <code>HOSPITAL_INFO</code>.
                 </p>
               </div>
@@ -1249,28 +1249,28 @@ export default function FooterEditor({
                 type="checkbox"
                 checked={contact.useHospitalInfo}
                 onChange={(e) => updateContact({ useHospitalInfo: e.target.checked })}
-                className="h-5 w-5 accent-[#087FBA] cursor-pointer"
+                className="h-5 w-5 accent-[#147D85] cursor-pointer"
               />
             </div>
 
             {/* Telephone & Email Controls */}
             <div className="grid gap-4 sm:grid-cols-2 pt-2">
-              <div className="rounded-2xl border border-[#DCE8F0] p-4 bg-white space-y-3">
+              <div className="rounded-2xl border border-[#E2E8F0] p-4 bg-white space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#071B68] flex items-center gap-1.5">
-                    <Phone size={14} className="text-[#087FBA]" />
+                  <span className="text-xs font-bold text-[#102344] flex items-center gap-1.5">
+                    <Phone size={14} className="text-[#147D85]" />
                     <span>Hospital Telephone</span>
                   </span>
                   <input
                     type="checkbox"
                     checked={contact.phoneVisible}
                     onChange={(e) => updateContact({ phoneVisible: e.target.checked })}
-                    className="h-4 w-4 accent-[#087FBA]"
+                    className="h-4 w-4 accent-[#147D85]"
                   />
                 </div>
                 <div>
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">
                       Primary Phone (Display)
                     </label>
                     <span className="text-[9px] font-medium text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">
@@ -1281,79 +1281,79 @@ export default function FooterEditor({
                     type="text"
                     value={contact.primaryPhone}
                     onChange={(e) => updateContact({ primaryPhone: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#071B68]"
+                    className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#102344]"
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                  <label className="text-[10px] font-bold text-[#64748B] uppercase">
                     Tel URL (Raw Digits)
                   </label>
                   <input
                     type="text"
                     value={contact.primaryPhoneRaw}
                     onChange={(e) => updateContact({ primaryPhoneRaw: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs font-mono text-[#071B68]"
+                    className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-mono text-[#102344]"
                   />
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#DCE8F0] p-4 bg-white space-y-3">
+              <div className="rounded-2xl border border-[#E2E8F0] p-4 bg-white space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#071B68] flex items-center gap-1.5">
-                    <Mail size={14} className="text-[#087FBA]" />
+                  <span className="text-xs font-bold text-[#102344] flex items-center gap-1.5">
+                    <Mail size={14} className="text-[#147D85]" />
                     <span>Official Email</span>
                   </span>
                   <input
                     type="checkbox"
                     checked={contact.emailVisible}
                     onChange={(e) => updateContact({ emailVisible: e.target.checked })}
-                    className="h-4 w-4 accent-[#087FBA]"
+                    className="h-4 w-4 accent-[#147D85]"
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                  <label className="text-[10px] font-bold text-[#64748B] uppercase">
                     Email Address
                   </label>
                   <input
                     type="email"
                     value={contact.officialEmail}
                     onChange={(e) => updateContact({ officialEmail: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#071B68]"
+                    className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#102344]"
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                  <label className="text-[10px] font-bold text-[#64748B] uppercase">
                     Email Label
                   </label>
                   <input
                     type="text"
                     value={contact.emailLabel}
                     onChange={(e) => updateContact({ emailLabel: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#071B68]"
+                    className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#102344]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Address Details */}
-            <div className="rounded-2xl border border-[#DCE8F0] p-4 bg-white space-y-3">
+            <div className="rounded-2xl border border-[#E2E8F0] p-4 bg-white space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#071B68] flex items-center gap-1.5">
-                  <MapPin size={14} className="text-[#087FBA]" />
+                <span className="text-xs font-bold text-[#102344] flex items-center gap-1.5">
+                  <MapPin size={14} className="text-[#147D85]" />
                   <span>Physical Address & Google Maps</span>
                 </span>
                 <input
                   type="checkbox"
                   checked={contact.addressVisible}
                   onChange={(e) => updateContact({ addressVisible: e.target.checked })}
-                  className="h-4 w-4 accent-[#087FBA]"
+                  className="h-4 w-4 accent-[#147D85]"
                 />
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">Street / Building</label>
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">Street / Building</label>
                     <span className="text-[9px] font-medium text-amber-700 bg-amber-50 px-1 py-0.2 rounded">
                       Unconfirmed
                     </span>
@@ -1363,32 +1363,32 @@ export default function FooterEditor({
                     value={contact.street}
                     onChange={(e) => updateContact({ street: e.target.value })}
                     placeholder="Specific building or street address"
-                    className="mt-1 w-full rounded-lg border border-[#DCE8F0] px-2.5 py-1.5 text-xs text-[#071B68]"
+                    className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs text-[#102344]"
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-[#5D6B85] uppercase">Town / City</label>
+                  <label className="text-[10px] font-bold text-[#64748B] uppercase">Town / City</label>
                   <input
                     type="text"
                     value={contact.city}
                     onChange={(e) => updateContact({ city: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-[#DCE8F0] px-2.5 py-1.5 text-xs text-[#071B68]"
+                    className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs text-[#102344]"
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-[#5D6B85] uppercase">State & PIN</label>
+                  <label className="text-[10px] font-bold text-[#64748B] uppercase">State & PIN</label>
                   <input
                     type="text"
                     value={`${contact.state} ${contact.pincode}`}
                     onChange={(e) => updateContact({ state: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-[#DCE8F0] px-2.5 py-1.5 text-xs text-[#071B68]"
+                    className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs text-[#102344]"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                  <label className="text-[10px] font-bold text-[#64748B] uppercase">
                     Google Maps Place Link
                   </label>
                   <span className="text-[9px] font-medium text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">
@@ -1400,40 +1400,40 @@ export default function FooterEditor({
                   value={contact.googleMapsUrl}
                   onChange={(e) => updateContact({ googleMapsUrl: e.target.value })}
                   placeholder="https://maps.google.com/?q=..."
-                  className="mt-1 w-full rounded-lg border border-[#DCE8F0] px-2.5 py-1.5 text-xs font-mono text-[#071B68]"
+                  className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-mono text-[#102344]"
                 />
               </div>
             </div>
 
             {/* WhatsApp Direct Action (General Enquiry Only - No Appointment Booking) */}
-            <div className="rounded-2xl border border-[#DCE8F0] p-4 bg-[#F8FDFF] space-y-3">
+            <div className="rounded-2xl border border-[#E2E8F0] p-4 bg-[#F8FDFF] space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#071B68] flex items-center gap-1.5">
-                  <MessageCircle size={14} className="text-[#10C6C1]" />
+                <span className="text-xs font-bold text-[#102344] flex items-center gap-1.5">
+                  <MessageCircle size={14} className="text-[#42B89A]" />
                   <span>Direct WhatsApp Enquiry Action</span>
                 </span>
                 <input
                   type="checkbox"
                   checked={contact.whatsappVisible}
                   onChange={(e) => updateContact({ whatsappVisible: e.target.checked })}
-                  className="h-4 w-4 accent-[#087FBA]"
+                  className="h-4 w-4 accent-[#147D85]"
                 />
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
-                  <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                  <label className="text-[10px] font-bold text-[#64748B] uppercase">
                     Button Label
                   </label>
                   <input
                     type="text"
                     value={contact.whatsappButtonText}
                     onChange={(e) => updateContact({ whatsappButtonText: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-[#DCE8F0] px-2.5 py-1.5 text-xs text-[#071B68]"
+                    className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs text-[#102344]"
                   />
                 </div>
                 <div>
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">
                       WhatsApp Digits
                     </label>
                     <span className="text-[9px] font-medium text-amber-700 bg-amber-50 px-1 py-0.2 rounded">
@@ -1444,18 +1444,18 @@ export default function FooterEditor({
                     type="text"
                     value={contact.whatsappNumber}
                     onChange={(e) => updateContact({ whatsappNumber: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-[#DCE8F0] px-2.5 py-1.5 text-xs font-mono text-[#071B68]"
+                    className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs font-mono text-[#102344]"
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                  <label className="text-[10px] font-bold text-[#64748B] uppercase">
                     Enquiry Welcome Message
                   </label>
                   <input
                     type="text"
                     value={contact.whatsappMessage || ""}
                     onChange={(e) => updateContact({ whatsappMessage: e.target.value })}
-                    className="mt-1 w-full rounded-lg border border-[#DCE8F0] px-2.5 py-1.5 text-xs text-[#071B68]"
+                    className="mt-1 w-full rounded-lg border border-[#E2E8F0] px-2.5 py-1.5 text-xs text-[#102344]"
                   />
                 </div>
               </div>
@@ -1468,11 +1468,11 @@ export default function FooterEditor({
           TAB F: BUSINESS HOURS MANAGEMENT
       ========================================================================= */}
       {activeTab === "hours" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-[#DCE8F0]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-5">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
             <div>
-              <h3 className="text-base font-bold text-[#071B68]">Clinical Business Hours</h3>
-              <p className="text-xs text-[#5D6B85] mt-0.5">
+              <h3 className="text-base font-bold text-[#102344]">Clinical Business Hours</h3>
+              <p className="text-xs text-[#64748B] mt-0.5">
                 Configure OPD opening hours, Sunday consultation schedules, and patient advisories.
               </p>
             </div>
@@ -1492,7 +1492,7 @@ export default function FooterEditor({
 
           {/* Factual Safety Advisory */}
           <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-3.5 text-xs text-blue-900 flex items-start gap-2.5">
-            <span className="font-bold text-[#071B68] shrink-0 mt-0.5">Notice:</span>
+            <span className="font-bold text-[#102344] shrink-0 mt-0.5">Notice:</span>
             <span>
               Business and consultation hours must reflect actual hospital doctor availability. Do not publish emergency-care or 24/7 emergency-service claims without explicit hospital confirmation.
             </span>
@@ -1508,49 +1508,49 @@ export default function FooterEditor({
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Time Format</label>
+              <label className="text-xs font-bold text-[#102344]">Time Format</label>
               <select
                 value={hours.timeFormat || "12h"}
                 onChange={(e) => updateHours({ timeFormat: e.target.value as any })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               >
                 <option value="12h">12-Hour (e.g. 8:00 AM – 8:00 PM)</option>
                 <option value="24h">24-Hour (e.g. 08:00 – 20:00)</option>
               </select>
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Timezone</label>
+              <label className="text-xs font-bold text-[#102344]">Timezone</label>
               <input
                 type="text"
                 value={hours.timezone}
                 onChange={(e) => updateHours({ timezone: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">General Consultation Advisory</label>
+              <label className="text-xs font-bold text-[#102344]">General Consultation Advisory</label>
               <input
                 type="text"
                 value={hours.generalAdvisory}
                 onChange={(e) => updateHours({ generalAdvisory: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
 
           {/* Daily Schedule List */}
           <div className="space-y-3 pt-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#071B68]">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#102344]">
               Weekly Day-by-Day Schedule
             </h4>
             <div className="grid gap-2 sm:grid-cols-2">
               {hours.days.map((d, idx) => (
                 <div
                   key={d.day}
-                  className="rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] p-3 space-y-2"
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] p-3 space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#071B68]">{d.day}</span>
+                    <span className="text-xs font-bold text-[#102344]">{d.day}</span>
                     <button
                       type="button"
                       onClick={() => {
@@ -1571,7 +1571,7 @@ export default function FooterEditor({
                   {d.isOpen ? (
                     <div className="grid grid-cols-2 gap-2 text-[11px]">
                       <div>
-                        <span className="text-[10px] text-[#5D6B85]">Open:</span>
+                        <span className="text-[10px] text-[#64748B]">Open:</span>
                         <input
                           type="text"
                           value={d.openTime}
@@ -1580,11 +1580,11 @@ export default function FooterEditor({
                             updated[idx].openTime = e.target.value;
                             updateHours({ days: updated });
                           }}
-                          className="mt-0.5 w-full rounded border border-[#DCE8F0] bg-white px-2 py-1 text-xs"
+                          className="mt-0.5 w-full rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs"
                         />
                       </div>
                       <div>
-                        <span className="text-[10px] text-[#5D6B85]">Close:</span>
+                        <span className="text-[10px] text-[#64748B]">Close:</span>
                         <input
                           type="text"
                           value={d.closeTime}
@@ -1593,7 +1593,7 @@ export default function FooterEditor({
                             updated[idx].closeTime = e.target.value;
                             updateHours({ days: updated });
                           }}
-                          className="mt-0.5 w-full rounded border border-[#DCE8F0] bg-white px-2 py-1 text-xs"
+                          className="mt-0.5 w-full rounded border border-[#E2E8F0] bg-white px-2 py-1 text-xs"
                         />
                       </div>
                     </div>
@@ -1611,11 +1611,11 @@ export default function FooterEditor({
           TAB G: SOCIAL MEDIA MANAGEMENT
       ========================================================================= */}
       {activeTab === "social" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#DCE8F0]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-[#E2E8F0]">
             <div>
-              <h3 className="text-base font-bold text-[#071B68]">Social Media Accounts</h3>
-              <p className="text-xs text-[#5D6B85] mt-0.5">
+              <h3 className="text-base font-bold text-[#102344]">Social Media Accounts</h3>
+              <p className="text-xs text-[#64748B] mt-0.5">
                 Manage social profile channels displayed in the brand column.
               </p>
             </div>
@@ -1648,7 +1648,7 @@ export default function FooterEditor({
                   };
                   updateSocial({ links: [...social.links, newSoc] });
                 }}
-                className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA] transition"
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B] transition"
               >
                 <Plus size={13} />
                 <span>Add Social Profile</span>
@@ -1658,20 +1658,20 @@ export default function FooterEditor({
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Section Title</label>
+              <label className="text-xs font-bold text-[#102344]">Section Title</label>
               <input
                 type="text"
                 value={social.heading}
                 onChange={(e) => updateSocial({ heading: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Icon Style</label>
+              <label className="text-xs font-bold text-[#102344]">Icon Style</label>
               <select
                 value={social.iconStyle || "circle"}
                 onChange={(e) => updateSocial({ iconStyle: e.target.value as any })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               >
                 <option value="circle">Circular Buttons</option>
                 <option value="rounded">Rounded Square</option>
@@ -1679,11 +1679,11 @@ export default function FooterEditor({
               </select>
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Icon Size</label>
+              <label className="text-xs font-bold text-[#102344]">Icon Size</label>
               <select
                 value={social.iconSize || "md"}
                 onChange={(e) => updateSocial({ iconSize: e.target.value as any })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               >
                 <option value="sm">Small (28px)</option>
                 <option value="md">Standard (36px)</option>
@@ -1696,11 +1696,11 @@ export default function FooterEditor({
             {social.links.map((s, idx) => (
               <div
                 key={s.id}
-                className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+                className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
               >
                 <div className="grid gap-3 sm:grid-cols-3 flex-1 w-full">
                   <div>
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">Platform</label>
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">Platform</label>
                     <select
                       value={s.platform}
                       onChange={(e) => {
@@ -1709,7 +1709,7 @@ export default function FooterEditor({
                         updated[idx].label = e.target.value;
                         updateSocial({ links: updated });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2 py-1.5 text-xs font-bold text-[#071B68]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2 py-1.5 text-xs font-bold text-[#102344]"
                     >
                       <option value="Instagram">Instagram</option>
                       <option value="Facebook">Facebook</option>
@@ -1720,7 +1720,7 @@ export default function FooterEditor({
                     </select>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">
                       Profile URL
                     </label>
                     <input
@@ -1731,7 +1731,7 @@ export default function FooterEditor({
                         updated[idx].url = e.target.value;
                         updateSocial({ links: updated });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2 py-1.5 text-xs font-mono text-[#071B68]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2 py-1.5 text-xs font-mono text-[#102344]"
                     />
                   </div>
                 </div>
@@ -1807,11 +1807,11 @@ export default function FooterEditor({
           TAB H: TRUST & HEALTHCARE STATEMENT
       ========================================================================= */}
       {activeTab === "trust" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-[#DCE8F0]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-5">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
             <div>
-              <h3 className="text-base font-bold text-[#071B68]">Trust & Ethical Healthcare</h3>
-              <p className="text-xs text-[#5D6B85] mt-0.5">
+              <h3 className="text-base font-bold text-[#102344]">Trust & Ethical Healthcare</h3>
+              <p className="text-xs text-[#64748B] mt-0.5">
                 Statements highlighting patient safety, ethics, and clinical care integrity.
               </p>
             </div>
@@ -1836,13 +1836,13 @@ export default function FooterEditor({
                     text: "Patient-Centric Clinical Care",
                     icon: "ShieldCheck",
                     textColor: "#EAF8FF",
-                    iconColor: "#10C6C1",
+                    iconColor: "#42B89A",
                     fontSize: "xs",
                     visible: true,
                   };
                   updateTrust({ statements: [...trust.statements, newStmt] });
                 }}
-                className="cursor-pointer inline-flex items-center gap-1 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA]"
+                className="cursor-pointer inline-flex items-center gap-1 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B]"
               >
                 <Plus size={12} />
                 <span>Add Statement</span>
@@ -1852,7 +1852,7 @@ export default function FooterEditor({
 
           {/* Factual Safety Advisory */}
           <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-3.5 text-xs text-blue-900 flex items-start gap-2.5">
-            <span className="font-bold text-[#071B68] shrink-0 mt-0.5">Notice:</span>
+            <span className="font-bold text-[#102344] shrink-0 mt-0.5">Notice:</span>
             <span>
               Medical claims safety: Do not add unsupported accreditations (e.g. NABH/JCI), awards, or unverified clinical efficacy statements without formal documentation.
             </span>
@@ -1862,11 +1862,11 @@ export default function FooterEditor({
             {trust.statements.map((st, idx) => (
               <div
                 key={st.id}
-                className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+                className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
               >
                 <div className="grid gap-3 sm:grid-cols-4 flex-1 w-full">
                   <div className="sm:col-span-2">
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">
                       Statement Text
                     </label>
                     <input
@@ -1877,11 +1877,11 @@ export default function FooterEditor({
                         updated[idx].text = e.target.value;
                         updateTrust({ statements: updated });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs font-bold text-[#071B68]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-bold text-[#102344]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">Icon</label>
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">Icon</label>
                     <select
                       value={st.icon}
                       onChange={(e) => {
@@ -1889,7 +1889,7 @@ export default function FooterEditor({
                         updated[idx].icon = e.target.value;
                         updateTrust({ statements: updated });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2 py-1.5 text-xs text-[#071B68]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2 py-1.5 text-xs text-[#102344]"
                     >
                       <option value="ShieldCheck">Shield Check (Safety)</option>
                       <option value="CheckCircle2">Check Circle (Verified)</option>
@@ -1898,17 +1898,17 @@ export default function FooterEditor({
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-[#5D6B85] uppercase">Icon Color</label>
+                    <label className="text-[10px] font-bold text-[#64748B] uppercase">Icon Color</label>
                     <div className="flex items-center gap-2 mt-1">
                       <input
                         type="color"
-                        value={st.iconColor || "#10C6C1"}
+                        value={st.iconColor || "#42B89A"}
                         onChange={(e) => {
                           const updated = [...trust.statements];
                           updated[idx].iconColor = e.target.value;
                           updateTrust({ statements: updated });
                         }}
-                        className="h-8 w-10 cursor-pointer rounded border border-[#DCE8F0]"
+                        className="h-8 w-10 cursor-pointer rounded border border-[#E2E8F0]"
                       />
                     </div>
                   </div>
@@ -1952,11 +1952,11 @@ export default function FooterEditor({
           TAB I: COPYRIGHT & BOTTOM BAR
       ========================================================================= */}
       {activeTab === "copyright" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-[#DCE8F0]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-5">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
             <div>
-              <h3 className="text-base font-bold text-[#071B68]">Copyright & Bottom Bar</h3>
-              <p className="text-xs text-[#5D6B85] mt-0.5">
+              <h3 className="text-base font-bold text-[#102344]">Copyright & Bottom Bar</h3>
+              <p className="text-xs text-[#64748B] mt-0.5">
                 Configure the bottom legal line, dynamic year, and accreditation links.
               </p>
             </div>
@@ -1976,51 +1976,51 @@ export default function FooterEditor({
 
           <div className="grid gap-4 sm:grid-cols-4">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Prefix</label>
+              <label className="text-xs font-bold text-[#102344]">Prefix</label>
               <input
                 type="text"
                 value={copyright.prefix}
                 onChange={(e) => updateCopyright({ prefix: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Hospital Name</label>
+              <label className="text-xs font-bold text-[#102344]">Hospital Name</label>
               <input
                 type="text"
                 value={copyright.hospitalName}
                 onChange={(e) => updateCopyright({ hospitalName: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Brand Tagline</label>
+              <label className="text-xs font-bold text-[#102344]">Brand Tagline</label>
               <input
                 type="text"
                 value={copyright.tagline}
                 onChange={(e) => updateCopyright({ tagline: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Suffix</label>
+              <label className="text-xs font-bold text-[#102344]">Suffix</label>
               <input
                 type="text"
                 value={copyright.suffix}
                 onChange={(e) => updateCopyright({ suffix: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
 
           {/* Dynamic Year Setting */}
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-4 flex items-center justify-between gap-4">
+            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-4 flex items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-bold text-[#071B68] block">
+                <span className="text-xs font-bold text-[#102344] block">
                   Automatic Dynamic Current Year
                 </span>
-                <p className="text-[11px] text-[#5D6B85] mt-0.5">
+                <p className="text-[11px] text-[#64748B] mt-0.5">
                   Automatically renders current calendar year ({new Date().getFullYear()}) in the copyright string.
                 </p>
               </div>
@@ -2028,18 +2028,18 @@ export default function FooterEditor({
                 type="checkbox"
                 checked={copyright.useDynamicYear}
                 onChange={(e) => updateCopyright({ useDynamicYear: e.target.checked })}
-                className="h-5 w-5 accent-[#087FBA] cursor-pointer"
+                className="h-5 w-5 accent-[#147D85] cursor-pointer"
               />
             </div>
 
             {!copyright.useDynamicYear && (
               <div>
-                <label className="text-xs font-bold text-[#071B68]">Manual Year Override</label>
+                <label className="text-xs font-bold text-[#102344]">Manual Year Override</label>
                 <input
                   type="text"
                   value={copyright.manualYear}
                   onChange={(e) => updateCopyright({ manualYear: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-mono text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-mono text-[#102344]"
                 />
               </div>
             )}
@@ -2048,20 +2048,20 @@ export default function FooterEditor({
           {/* Location & Separator */}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Location Tag</label>
+              <label className="text-xs font-bold text-[#102344]">Location Tag</label>
               <input
                 type="text"
                 value={copyright.locationLabel}
                 onChange={(e) => updateCopyright({ locationLabel: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Link Separator Style</label>
+              <label className="text-xs font-bold text-[#102344]">Link Separator Style</label>
               <select
                 value={copyright.separator || "bullet"}
                 onChange={(e) => updateCopyright({ separator: e.target.value as any })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               >
                 <option value="bullet">Bullet (•)</option>
                 <option value="pipe">Pipe (|)</option>
@@ -2074,7 +2074,7 @@ export default function FooterEditor({
           {/* Bottom Links List */}
           <div className="space-y-3 pt-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#071B68]">
+              <label className="text-xs font-bold uppercase tracking-wider text-[#102344]">
                 Bottom Legal & Auxiliary Links
               </label>
               <button
@@ -2090,7 +2090,7 @@ export default function FooterEditor({
                   };
                   updateCopyright({ links: [...copyright.links, newLink] });
                 }}
-                className="cursor-pointer inline-flex items-center gap-1 text-xs font-bold text-[#087FBA] hover:underline"
+                className="cursor-pointer inline-flex items-center gap-1 text-xs font-bold text-[#147D85] hover:underline"
               >
                 <Plus size={12} />
                 <span>Add Bottom Link</span>
@@ -2101,7 +2101,7 @@ export default function FooterEditor({
               {copyright.links.map((link, idx) => (
                 <div
                   key={link.id}
-                  className="rounded-xl border border-[#DCE8F0] bg-white p-3 flex items-center justify-between gap-2"
+                  className="rounded-xl border border-[#E2E8F0] bg-white p-3 flex items-center justify-between gap-2"
                 >
                   <div className="grid grid-cols-2 gap-2 flex-1">
                     <input
@@ -2112,7 +2112,7 @@ export default function FooterEditor({
                         updated[idx].label = e.target.value;
                         updateCopyright({ links: updated });
                       }}
-                      className="rounded border border-[#DCE8F0] px-2 py-1 text-xs font-bold text-[#071B68]"
+                      className="rounded border border-[#E2E8F0] px-2 py-1 text-xs font-bold text-[#102344]"
                     />
                     <input
                       type="text"
@@ -2122,7 +2122,7 @@ export default function FooterEditor({
                         updated[idx].url = e.target.value;
                         updateCopyright({ links: updated });
                       }}
-                      className="rounded border border-[#DCE8F0] px-2 py-1 text-xs font-mono text-[#071B68]"
+                      className="rounded border border-[#E2E8F0] px-2 py-1 text-xs font-mono text-[#102344]"
                     />
                   </div>
                   <button
@@ -2147,11 +2147,11 @@ export default function FooterEditor({
           TAB J: FOOTER APPEARANCE & DESIGN CONTROLS
       ========================================================================= */}
       {activeTab === "appearance" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-6">
-          <div className="flex items-center justify-between pb-3 border-b border-[#DCE8F0]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-6">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
             <div>
-              <h3 className="text-base font-bold text-[#071B68]">Footer Appearance & Colors</h3>
-              <p className="text-xs text-[#5D6B85] mt-0.5">
+              <h3 className="text-base font-bold text-[#102344]">Footer Appearance & Colors</h3>
+              <p className="text-xs text-[#64748B] mt-0.5">
                 Brand colors, gradients, padding, and typography options.
               </p>
             </div>
@@ -2159,10 +2159,10 @@ export default function FooterEditor({
               type="button"
               onClick={() => {
                 updateAppearance({
-                  bgColor: "#071B68",
+                  bgColor: "#102344",
                   bottomBarBgColor: "#05144f",
                   isGradient: false,
-                  accentColor: "#10C6C1",
+                  accentColor: "#42B89A",
                   bodyTextColor: "#EAF8FF",
                   headingColor: "#FFFFFF",
                 });
@@ -2177,64 +2177,64 @@ export default function FooterEditor({
 
           <div className="grid gap-6 sm:grid-cols-3">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Footer Background Color</label>
+              <label className="text-xs font-bold text-[#102344]">Footer Background Color</label>
               <div className="flex items-center gap-2 mt-1">
                 <input
                   type="color"
-                  value={appearance.bgColor || "#071B68"}
+                  value={appearance.bgColor || "#102344"}
                   onChange={(e) => updateAppearance({ bgColor: e.target.value })}
-                  className="h-8 w-10 cursor-pointer rounded border border-[#DCE8F0]"
+                  className="h-8 w-10 cursor-pointer rounded border border-[#E2E8F0]"
                 />
                 <input
                   type="text"
-                  value={appearance.bgColor || "#071B68"}
+                  value={appearance.bgColor || "#102344"}
                   onChange={(e) => updateAppearance({ bgColor: e.target.value })}
-                  className="w-full text-xs font-mono rounded-lg border border-[#DCE8F0] px-2 py-1.5"
+                  className="w-full text-xs font-mono rounded-lg border border-[#E2E8F0] px-2 py-1.5"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Bottom Bar Background</label>
+              <label className="text-xs font-bold text-[#102344]">Bottom Bar Background</label>
               <div className="flex items-center gap-2 mt-1">
                 <input
                   type="color"
                   value={appearance.bottomBarBgColor || "#05144f"}
                   onChange={(e) => updateAppearance({ bottomBarBgColor: e.target.value })}
-                  className="h-8 w-10 cursor-pointer rounded border border-[#DCE8F0]"
+                  className="h-8 w-10 cursor-pointer rounded border border-[#E2E8F0]"
                 />
                 <input
                   type="text"
                   value={appearance.bottomBarBgColor || "#05144f"}
                   onChange={(e) => updateAppearance({ bottomBarBgColor: e.target.value })}
-                  className="w-full text-xs font-mono rounded-lg border border-[#DCE8F0] px-2 py-1.5"
+                  className="w-full text-xs font-mono rounded-lg border border-[#E2E8F0] px-2 py-1.5"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Turquoise Accent Color</label>
+              <label className="text-xs font-bold text-[#102344]">Turquoise Accent Color</label>
               <div className="flex items-center gap-2 mt-1">
                 <input
                   type="color"
-                  value={appearance.accentColor || "#10C6C1"}
+                  value={appearance.accentColor || "#42B89A"}
                   onChange={(e) => updateAppearance({ accentColor: e.target.value })}
-                  className="h-8 w-10 cursor-pointer rounded border border-[#DCE8F0]"
+                  className="h-8 w-10 cursor-pointer rounded border border-[#E2E8F0]"
                 />
                 <input
                   type="text"
-                  value={appearance.accentColor || "#10C6C1"}
+                  value={appearance.accentColor || "#42B89A"}
                   onChange={(e) => updateAppearance({ accentColor: e.target.value })}
-                  className="w-full text-xs font-mono rounded-lg border border-[#DCE8F0] px-2 py-1.5"
+                  className="w-full text-xs font-mono rounded-lg border border-[#E2E8F0] px-2 py-1.5"
                 />
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-4 flex items-center justify-between gap-4">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-4 flex items-center justify-between gap-4">
             <div>
-              <span className="text-xs font-bold text-[#071B68] block">Gradient Background Mode</span>
-              <p className="text-[11px] text-[#5D6B85] mt-0.5">
+              <span className="text-xs font-bold text-[#102344] block">Gradient Background Mode</span>
+              <p className="text-[11px] text-[#64748B] mt-0.5">
                 Enable subtle luxury diagonal gradient across the top footer section.
               </p>
             </div>
@@ -2242,17 +2242,17 @@ export default function FooterEditor({
               type="checkbox"
               checked={appearance.isGradient}
               onChange={(e) => updateAppearance({ isGradient: e.target.checked })}
-              className="h-5 w-5 accent-[#087FBA] cursor-pointer"
+              className="h-5 w-5 accent-[#147D85] cursor-pointer"
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Top Padding</label>
+              <label className="text-xs font-bold text-[#102344]">Top Padding</label>
               <select
                 value={appearance.topPadding}
                 onChange={(e) => updateAppearance({ topPadding: e.target.value as any })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               >
                 <option value="py-10">Compact (py-10)</option>
                 <option value="py-14">Standard (py-14)</option>
@@ -2262,11 +2262,11 @@ export default function FooterEditor({
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Container Max Width</label>
+              <label className="text-xs font-bold text-[#102344]">Container Max Width</label>
               <select
                 value={appearance.containerMaxWidth}
                 onChange={(e) => updateAppearance({ containerMaxWidth: e.target.value as any })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               >
                 <option value="container">Theme Container (Default)</option>
                 <option value="max-w-7xl">Max 7XL (1280px)</option>
@@ -2282,10 +2282,10 @@ export default function FooterEditor({
           TAB K: ADVANCED VISIBILITY SETTINGS
       ========================================================================= */}
       {activeTab === "advanced" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs space-y-5">
-          <div className="pb-3 border-b border-[#DCE8F0]">
-            <h3 className="text-base font-bold text-[#071B68]">Master Column & Component Visibility</h3>
-            <p className="text-xs text-[#5D6B85] mt-0.5">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs space-y-5">
+          <div className="pb-3 border-b border-[#E2E8F0]">
+            <h3 className="text-base font-bold text-[#102344]">Master Column & Component Visibility</h3>
+            <p className="text-xs text-[#64748B] mt-0.5">
               Control the rendering of entire columns and structural elements with zero empty placeholders.
             </p>
           </div>
@@ -2307,38 +2307,38 @@ export default function FooterEditor({
               return (
                 <label
                   key={item.id}
-                  className="flex items-center justify-between p-3.5 rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] cursor-pointer hover:bg-[#EFFBFC] transition"
+                  className="flex items-center justify-between p-3.5 rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] cursor-pointer hover:bg-[#EFF8F8] transition"
                 >
-                  <span className="text-xs font-bold text-[#071B68]">{item.label}</span>
+                  <span className="text-xs font-bold text-[#102344]">{item.label}</span>
                   <input
                     type="checkbox"
                     checked={isChecked}
                     onChange={(e) => updateVisibility({ [key]: e.target.checked })}
-                    className="h-4 w-4 accent-[#087FBA]"
+                    className="h-4 w-4 accent-[#147D85]"
                   />
                 </label>
               );
             })}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 pt-3 border-t border-[#DCE8F0]">
+          <div className="grid gap-4 sm:grid-cols-2 pt-3 border-t border-[#E2E8F0]">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Mobile Column Stacking Order</label>
+              <label className="text-xs font-bold text-[#102344]">Mobile Column Stacking Order</label>
               <select
                 value={responsive.mobileStackOrder || "brand-first"}
                 onChange={(e) => updateResponsive({ mobileStackOrder: e.target.value as any })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               >
                 <option value="brand-first">Brand First (Standard)</option>
                 <option value="contact-first">Contact & Hours First (Mobile Priority)</option>
               </select>
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Mobile Text Alignment</label>
+              <label className="text-xs font-bold text-[#102344]">Mobile Text Alignment</label>
               <select
                 value={responsive.mobileAlignment || "left"}
                 onChange={(e) => updateResponsive({ mobileAlignment: e.target.value as any })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               >
                 <option value="left">Left Aligned (Cleanest on phone)</option>
                 <option value="center">Centered Alignment</option>
@@ -2354,10 +2354,10 @@ export default function FooterEditor({
       {activeTab === "preview" && (
         <div className="space-y-4">
           {/* Viewport Control Bar */}
-          <div className="card p-4 border border-[#DCE8F0] bg-white rounded-3xl shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div className="card p-4 border border-[#E2E8F0] bg-white rounded-3xl shadow-xs flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#10C6C1] animate-ping" />
-              <span className="text-xs font-bold text-[#071B68]">
+              <span className="h-2 w-2 rounded-full bg-[#42B89A] animate-ping" />
+              <span className="text-xs font-bold text-[#102344]">
                 Real-Time Footer Preview (Draft State)
               </span>
             </div>
@@ -2368,8 +2368,8 @@ export default function FooterEditor({
                 onClick={() => setPreviewViewport("desktop")}
                 className={`cursor-pointer inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition ${
                   previewViewport === "desktop"
-                    ? "bg-white text-[#071B68] shadow-2xs"
-                    : "text-slate-600 hover:text-[#071B68]"
+                    ? "bg-white text-[#102344] shadow-2xs"
+                    : "text-slate-600 hover:text-[#102344]"
                 }`}
               >
                 <Monitor size={12} />
@@ -2380,8 +2380,8 @@ export default function FooterEditor({
                 onClick={() => setPreviewViewport("tablet")}
                 className={`cursor-pointer inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition ${
                   previewViewport === "tablet"
-                    ? "bg-white text-[#071B68] shadow-2xs"
-                    : "text-slate-600 hover:text-[#071B68]"
+                    ? "bg-white text-[#102344] shadow-2xs"
+                    : "text-slate-600 hover:text-[#102344]"
                 }`}
               >
                 <Tablet size={12} />
@@ -2392,8 +2392,8 @@ export default function FooterEditor({
                 onClick={() => setPreviewViewport("mobile")}
                 className={`cursor-pointer inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition ${
                   previewViewport === "mobile"
-                    ? "bg-white text-[#071B68] shadow-2xs"
-                    : "text-slate-600 hover:text-[#071B68]"
+                    ? "bg-white text-[#102344] shadow-2xs"
+                    : "text-slate-600 hover:text-[#102344]"
                 }`}
               >
                 <Smartphone size={12} />
@@ -2404,8 +2404,8 @@ export default function FooterEditor({
                 onClick={() => setPreviewViewport("mobile-sm")}
                 className={`cursor-pointer inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition ${
                   previewViewport === "mobile-sm"
-                    ? "bg-white text-[#071B68] shadow-2xs"
-                    : "text-slate-600 hover:text-[#071B68]"
+                    ? "bg-white text-[#102344] shadow-2xs"
+                    : "text-slate-600 hover:text-[#102344]"
                 }`}
               >
                 <Smartphone size={12} />
@@ -2416,8 +2416,8 @@ export default function FooterEditor({
                 onClick={() => setPreviewViewport("full")}
                 className={`cursor-pointer inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition ${
                   previewViewport === "full"
-                    ? "bg-white text-[#071B68] shadow-2xs"
-                    : "text-slate-600 hover:text-[#071B68]"
+                    ? "bg-white text-[#102344] shadow-2xs"
+                    : "text-slate-600 hover:text-[#102344]"
                 }`}
               >
                 <Maximize2 size={12} />
@@ -2427,7 +2427,7 @@ export default function FooterEditor({
           </div>
 
           {/* Embedded Live Simulation Frame */}
-          <div className="flex justify-center bg-slate-100 p-4 sm:p-6 rounded-3xl border border-[#DCE8F0] overflow-x-auto">
+          <div className="flex justify-center bg-slate-100 p-4 sm:p-6 rounded-3xl border border-[#E2E8F0] overflow-x-auto">
             <div
               className={`transition-all duration-300 rounded-3xl overflow-hidden shadow-2xl border border-slate-300 ${
                 previewViewport === "desktop"
@@ -2468,10 +2468,10 @@ export default function FooterEditor({
                   appearance.isGradient
                     ? {
                         backgroundImage: `linear-gradient(135deg, ${
-                          appearance.gradientStart || "#071B68"
+                          appearance.gradientStart || "#102344"
                         }, ${appearance.gradientEnd || "#05144f"})`,
                       }
-                    : { backgroundColor: appearance.bgColor || "#071B68" }
+                    : { backgroundColor: appearance.bgColor || "#102344" }
                 }
                 className="text-white select-none"
               >
@@ -2507,7 +2507,7 @@ export default function FooterEditor({
                         {brand.taglineVisible !== false && (
                           <p
                             className="text-xs font-semibold tracking-wider uppercase"
-                            style={{ color: brand.taglineColor || "#10C6C1" }}
+                            style={{ color: brand.taglineColor || "#42B89A" }}
                           >
                             {brand.tagline || "CARE • COMPASSION • CURE"}
                           </p>
@@ -2529,7 +2529,7 @@ export default function FooterEditor({
                             <div className="pt-1">
                               <p
                                 className="text-[11px] font-semibold uppercase tracking-wider mb-2"
-                                style={{ color: appearance.accentColor || "#10C6C1" }}
+                                style={{ color: appearance.accentColor || "#42B89A" }}
                               >
                                 {social.heading || "Follow NALVIN HOSPITAL"}
                               </p>
@@ -2557,7 +2557,7 @@ export default function FooterEditor({
                             >
                               <ShieldCheck
                                 size={14}
-                                style={{ color: st.iconColor || "#10C6C1" }}
+                                style={{ color: st.iconColor || "#42B89A" }}
                               />
                               <span style={{ color: st.textColor || "#EAF8FF" }}>{st.text}</span>
                             </div>
@@ -2575,7 +2575,7 @@ export default function FooterEditor({
                           {nav.links
                             .filter((l) => l.isActive)
                             .map((l) => (
-                              <li key={l.id} className="hover:text-[#10C6C1]">
+                              <li key={l.id} className="hover:text-[#42B89A]">
                                 {l.label}
                               </li>
                             ))}
@@ -2593,7 +2593,7 @@ export default function FooterEditor({
                           {specs.items
                             .filter((s) => s.isActive)
                             .map((s) => (
-                              <li key={s.id} className="hover:text-[#10C6C1]">
+                              <li key={s.id} className="hover:text-[#42B89A]">
                                 <span className="font-semibold block">{s.title}</span>
                                 <span className="text-[10px] text-blue-200 line-clamp-1">
                                   {s.description}
@@ -2612,7 +2612,7 @@ export default function FooterEditor({
                         </h4>
                         <div className="space-y-2 text-xs text-blue-100">
                           <div className="flex items-start gap-2">
-                            <MapPin size={14} className="text-[#10C6C1] shrink-0 mt-0.5" />
+                            <MapPin size={14} className="text-[#42B89A] shrink-0 mt-0.5" />
                             <span>
                               {contact.useHospitalInfo
                                 ? HOSPITAL_INFO.address
@@ -2620,15 +2620,15 @@ export default function FooterEditor({
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Phone size={14} className="text-[#10C6C1] shrink-0" />
+                            <Phone size={14} className="text-[#42B89A] shrink-0" />
                             <span>{contact.primaryPhone || HOSPITAL_INFO.phone.primary}</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Mail size={14} className="text-[#10C6C1] shrink-0" />
+                            <Mail size={14} className="text-[#42B89A] shrink-0" />
                             <span>{contact.officialEmail || HOSPITAL_INFO.email.enquiry}</span>
                           </div>
                           <div className="flex items-start gap-2">
-                            <Clock3 size={14} className="text-[#10C6C1] shrink-0 mt-0.5" />
+                            <Clock3 size={14} className="text-[#42B89A] shrink-0 mt-0.5" />
                             <div className="text-[11px] space-y-0.5">
                               <p>Mon – Sat: 8:00 AM – 8:00 PM</p>
                               <p>Sunday: 9:00 AM – 1:00 PM</p>
@@ -2638,7 +2638,7 @@ export default function FooterEditor({
 
                         {contact.whatsappVisible && (
                           <div className="pt-1">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10C6C1] px-3.5 py-1.5 text-xs font-bold text-[#071B68]">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#42B89A] px-3.5 py-1.5 text-xs font-bold text-[#102344]">
                               <MessageCircle size={13} />
                               <span>{contact.whatsappButtonText || "Chat on WhatsApp"}</span>
                             </span>

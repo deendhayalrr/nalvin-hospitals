@@ -83,7 +83,7 @@ export default function SupabaseSetupBanner({ configured }: SupabaseSetupBannerP
                 href="https://supabase.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline font-bold text-[#087FBA] inline-flex items-center gap-1"
+                className="underline font-bold text-[#147D85] inline-flex items-center gap-1"
               >
                 supabase.com <ExternalLink size={12} />
               </a>{" "}

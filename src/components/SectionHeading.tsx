@@ -18,7 +18,7 @@ export default function SectionHeading({
       className={`mb-10 ${centered ? "text-center mx-auto max-w-2xl" : "max-w-3xl"} ${className}`}
     >
       <div className={`inline-flex items-center gap-2 ${centered ? "justify-center" : ""}`}>
-        <span className="h-1.5 w-1.5 rounded-full bg-[#10C6C1]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#42B89A]" />
         <p className="eyebrow">{eyebrow}</p>
       </div>
       <h2 className="section-title">{title}</h2>

@@ -19,28 +19,28 @@ export default function SEOEditor({ seo, setSeo, onOpenMediaLibrary }: SEOEditor
   const alternateNamesStr = (seo.alternateNames || ["NALVIN HOSPITAL", "NALVIN HOSPITAL"]).join(", ");
 
   return (
-    <div className="card p-6 border border-[#DCE8F0] bg-white space-y-6">
+    <div className="card p-6 border border-[#E2E8F0] bg-white space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#DCE8F0]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
         <div>
-          <h3 className="text-lg font-bold text-[#071B68] flex items-center gap-2">
-            <Globe size={18} className="text-[#087FBA]" />
+          <h3 className="text-lg font-bold text-[#102344] flex items-center gap-2">
+            <Globe size={18} className="text-[#147D85]" />
             <span>Search Engine Optimization (SEO) & Brand Metadata Studio</span>
           </h3>
-          <p className="text-xs text-[#5D6B85] mt-0.5">
+          <p className="text-xs text-[#64748B] mt-0.5">
             Manage global search meta tags, registered corporate legal entity data, page-specific titles, and Search Console indexing settings.
           </p>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex flex-wrap gap-1.5 p-1 bg-[#F8FDFF] border border-[#DCE8F0] rounded-xl self-start">
+        <div className="flex flex-wrap gap-1.5 p-1 bg-[#F8FDFF] border border-[#E2E8F0] rounded-xl self-start">
           <button
             type="button"
             onClick={() => setActiveTab("global")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeTab === "global"
-                ? "bg-white text-[#087FBA] shadow-2xs border border-[#DCE8F0]"
-                : "text-[#5D6B85] hover:text-[#071B68]"
+                ? "bg-white text-[#147D85] shadow-2xs border border-[#E2E8F0]"
+                : "text-[#64748B] hover:text-[#102344]"
             }`}
           >
             Global Meta
@@ -50,8 +50,8 @@ export default function SEOEditor({ seo, setSeo, onOpenMediaLibrary }: SEOEditor
             onClick={() => setActiveTab("brand")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeTab === "brand"
-                ? "bg-white text-[#087FBA] shadow-2xs border border-[#DCE8F0]"
-                : "text-[#5D6B85] hover:text-[#071B68]"
+                ? "bg-white text-[#147D85] shadow-2xs border border-[#E2E8F0]"
+                : "text-[#64748B] hover:text-[#102344]"
             }`}
           >
             Brand & Legal Entity
@@ -61,8 +61,8 @@ export default function SEOEditor({ seo, setSeo, onOpenMediaLibrary }: SEOEditor
             onClick={() => setActiveTab("pages")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeTab === "pages"
-                ? "bg-white text-[#087FBA] shadow-2xs border border-[#DCE8F0]"
-                : "text-[#5D6B85] hover:text-[#071B68]"
+                ? "bg-white text-[#147D85] shadow-2xs border border-[#E2E8F0]"
+                : "text-[#64748B] hover:text-[#102344]"
             }`}
           >
             Page-Specific SEO
@@ -72,8 +72,8 @@ export default function SEOEditor({ seo, setSeo, onOpenMediaLibrary }: SEOEditor
             onClick={() => setActiveTab("preview")}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeTab === "preview"
-                ? "bg-white text-[#087FBA] shadow-2xs border border-[#DCE8F0]"
-                : "text-[#5D6B85] hover:text-[#071B68]"
+                ? "bg-white text-[#147D85] shadow-2xs border border-[#E2E8F0]"
+                : "text-[#64748B] hover:text-[#102344]"
             }`}
           >
             Search Preview
@@ -86,48 +86,48 @@ export default function SEOEditor({ seo, setSeo, onOpenMediaLibrary }: SEOEditor
         <div className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Homepage Title</label>
+              <label className="text-xs font-bold text-[#102344]">Homepage Title</label>
               <input
                 type="text"
                 value={seo.siteTitle}
                 onChange={(e) => setSeo({ ...seo, siteTitle: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 placeholder="NALVIN HOSPITAL | Dental, Skin & Hair Care"
               />
-              <p className="text-[11px] text-[#5D6B85] mt-1">
+              <p className="text-[11px] text-[#64748B] mt-1">
                 Length: {seo.siteTitle.length} chars (Recommended: 50–60 chars)
               </p>
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Title Template</label>
+              <label className="text-xs font-bold text-[#102344]">Title Template</label>
               <input
                 type="text"
                 value={seo.titleTemplate}
                 onChange={(e) => setSeo({ ...seo, titleTemplate: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 placeholder="%s | NALVIN HOSPITAL"
               />
-              <p className="text-[11px] text-[#5D6B85] mt-1">
+              <p className="text-[11px] text-[#64748B] mt-1">
                 Used dynamically across subpages: e.g. "Services | NALVIN HOSPITAL"
               </p>
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Default Meta Description</label>
+            <label className="text-xs font-bold text-[#102344]">Default Meta Description</label>
             <textarea
               rows={3}
               value={seo.defaultDescription}
               onChange={(e) => setSeo({ ...seo, defaultDescription: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2.5 text-xs text-[#071B68] leading-relaxed"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#102344] leading-relaxed"
             />
-            <p className="text-[11px] text-[#5D6B85] mt-1">
+            <p className="text-[11px] text-[#64748B] mt-1">
               Length: {seo.defaultDescription.length} characters (Recommended: 140–160 chars)
             </p>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Keywords (Comma Separated)</label>
+            <label className="text-xs font-bold text-[#102344]">Keywords (Comma Separated)</label>
             <input
               type="text"
               value={seo.keywords.join(", ")}
@@ -140,28 +140,28 @@ export default function SEOEditor({ seo, setSeo, onOpenMediaLibrary }: SEOEditor
                     .filter(Boolean),
                 })
               }
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Canonical Base URL</label>
+              <label className="text-xs font-bold text-[#102344]">Canonical Base URL</label>
               <input
                 type="url"
                 value={seo.canonicalBase}
                 onChange={(e) => setSeo({ ...seo, canonicalBase: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68] font-mono text-[11px]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344] font-mono text-[11px]"
                 placeholder="https://nalvinhospital.com"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Google Search Console Verification Token</label>
+              <label className="text-xs font-bold text-[#102344]">Google Search Console Verification Token</label>
               <input
                 type="text"
                 value={seo.googleSiteVerification || ""}
                 onChange={(e) => setSeo({ ...seo, googleSiteVerification: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68] font-mono text-[11px]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344] font-mono text-[11px]"
                 placeholder="e.g. google-site-verification=abc123xyz"
               />
             </div>
@@ -182,48 +182,48 @@ export default function SEOEditor({ seo, setSeo, onOpenMediaLibrary }: SEOEditor
       {/* TAB 2: BRAND & CORPORATE LEGAL ENTITY */}
       {activeTab === "brand" && (
         <div className="space-y-5">
-          <div className="rounded-xl bg-[#EFFBFC]/50 border border-[#DCE8F0] p-4 text-xs text-[#071B68]">
+          <div className="rounded-xl bg-[#EFF8F8]/50 border border-[#E2E8F0] p-4 text-xs text-[#102344]">
             <p className="font-bold flex items-center gap-1.5">
-              <Building2 size={16} className="text-[#087FBA]" />
+              <Building2 size={16} className="text-[#147D85]" />
               <span>Search Engine Entity & Knowledge Graph Configuration</span>
             </p>
-            <p className="text-[#5D6B85] mt-1 leading-relaxed">
+            <p className="text-[#64748B] mt-1 leading-relaxed">
               Google uses Organization & LocalBusiness schema to distinguish between your public brand identity and your registered corporate company name.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Public Healthcare Brand Name</label>
+              <label className="text-xs font-bold text-[#102344]">Public Healthcare Brand Name</label>
               <input
                 type="text"
                 value={orgName}
                 onChange={(e) => setSeo({ ...seo, organizationName: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 placeholder="NALVIN HOSPITAL"
               />
-              <p className="text-[11px] text-[#5D6B85] mt-1">
+              <p className="text-[11px] text-[#64748B] mt-1">
                 Used in Google Search Site Name and public navigation.
               </p>
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Registered Legal Company Name</label>
+              <label className="text-xs font-bold text-[#102344]">Registered Legal Company Name</label>
               <input
                 type="text"
                 value={legalName}
                 onChange={(e) => setSeo({ ...seo, legalName: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 placeholder="NALVIN HOSPITAL"
               />
-              <p className="text-[11px] text-[#5D6B85] mt-1">
+              <p className="text-[11px] text-[#64748B] mt-1">
                 Full legal name incorporated under the Companies Act in India.
               </p>
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Alternative Brand Names (Comma Separated)</label>
+            <label className="text-xs font-bold text-[#102344]">Alternative Brand Names (Comma Separated)</label>
             <input
               type="text"
               value={alternateNamesStr}
@@ -236,10 +236,10 @@ export default function SEOEditor({ seo, setSeo, onOpenMediaLibrary }: SEOEditor
                     .filter(Boolean),
                 })
               }
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               placeholder="NALVIN HOSPITAL, NALVIN HOSPITAL, டிஆர்கே மருத்துவமனை திருத்தணி"
             />
-            <p className="text-[11px] text-[#5D6B85] mt-1">
+            <p className="text-[11px] text-[#64748B] mt-1">
               Common query variants that should resolve to NALVIN HOSPITAL in search.
             </p>
           </div>
@@ -249,88 +249,88 @@ export default function SEOEditor({ seo, setSeo, onOpenMediaLibrary }: SEOEditor
       {/* TAB 3: PAGE-SPECIFIC SEO OVERRIDES */}
       {activeTab === "pages" && (
         <div className="space-y-5">
-          <div className="rounded-xl border border-[#DCE8F0] p-4 bg-white space-y-3">
-            <h4 className="text-xs font-bold text-[#071B68] flex items-center gap-1.5">
-              <FileText size={15} className="text-[#087FBA]" />
+          <div className="rounded-xl border border-[#E2E8F0] p-4 bg-white space-y-3">
+            <h4 className="text-xs font-bold text-[#102344] flex items-center gap-1.5">
+              <FileText size={15} className="text-[#147D85]" />
               <span>About Us Page (/about)</span>
             </h4>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="text-[11px] font-semibold text-[#5D6B85]">Page Title</label>
+                <label className="text-[11px] font-semibold text-[#64748B]">Page Title</label>
                 <input
                   type="text"
                   value={seo.aboutTitle || ""}
                   onChange={(e) => setSeo({ ...seo, aboutTitle: e.target.value })}
                   placeholder="About Us | NALVIN HOSPITAL – Care • Compassion • Cure"
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
               </div>
               <div>
-                <label className="text-[11px] font-semibold text-[#5D6B85]">Meta Description</label>
+                <label className="text-[11px] font-semibold text-[#64748B]">Meta Description</label>
                 <input
                   type="text"
                   value={seo.aboutDescription || ""}
                   onChange={(e) => setSeo({ ...seo, aboutDescription: e.target.value })}
                   placeholder="Learn about NALVIN HOSPITAL in NALVIN HOSPITAL and corporate entity NALVIN HOSPITAL."
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#DCE8F0] p-4 bg-white space-y-3">
-            <h4 className="text-xs font-bold text-[#071B68] flex items-center gap-1.5">
-              <FileText size={15} className="text-[#087FBA]" />
+          <div className="rounded-xl border border-[#E2E8F0] p-4 bg-white space-y-3">
+            <h4 className="text-xs font-bold text-[#102344] flex items-center gap-1.5">
+              <FileText size={15} className="text-[#147D85]" />
               <span>Services Page (/services)</span>
             </h4>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="text-[11px] font-semibold text-[#5D6B85]">Page Title</label>
+                <label className="text-[11px] font-semibold text-[#64748B]">Page Title</label>
                 <input
                   type="text"
                   value={seo.servicesTitle || ""}
                   onChange={(e) => setSeo({ ...seo, servicesTitle: e.target.value })}
                   placeholder="Services | NALVIN HOSPITAL – Dental, Skin & Hair Care"
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
               </div>
               <div>
-                <label className="text-[11px] font-semibold text-[#5D6B85]">Meta Description</label>
+                <label className="text-[11px] font-semibold text-[#64748B]">Meta Description</label>
                 <input
                   type="text"
                   value={seo.servicesDescription || ""}
                   onChange={(e) => setSeo({ ...seo, servicesDescription: e.target.value })}
                   placeholder="Explore NALVIN HOSPITAL' dedicated healthcare specialties in NALVIN HOSPITAL: Dental Care, Skin Care, and Hair Care."
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#DCE8F0] p-4 bg-white space-y-3">
-            <h4 className="text-xs font-bold text-[#071B68] flex items-center gap-1.5">
-              <FileText size={15} className="text-[#087FBA]" />
+          <div className="rounded-xl border border-[#E2E8F0] p-4 bg-white space-y-3">
+            <h4 className="text-xs font-bold text-[#102344] flex items-center gap-1.5">
+              <FileText size={15} className="text-[#147D85]" />
               <span>Contact Page (/contact)</span>
             </h4>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="text-[11px] font-semibold text-[#5D6B85]">Page Title</label>
+                <label className="text-[11px] font-semibold text-[#64748B]">Page Title</label>
                 <input
                   type="text"
                   value={seo.contactTitle || ""}
                   onChange={(e) => setSeo({ ...seo, contactTitle: e.target.value })}
                   placeholder="Contact Us | NALVIN HOSPITAL – Care • Compassion • Cure"
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
               </div>
               <div>
-                <label className="text-[11px] font-semibold text-[#5D6B85]">Meta Description</label>
+                <label className="text-[11px] font-semibold text-[#64748B]">Meta Description</label>
                 <input
                   type="text"
                   value={seo.contactDescription || ""}
                   onChange={(e) => setSeo({ ...seo, contactDescription: e.target.value })}
                   placeholder="Contact NALVIN HOSPITAL in NALVIN HOSPITAL. Access hospital address, phone, and visiting hours."
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
               </div>
             </div>
@@ -341,16 +341,16 @@ export default function SEOEditor({ seo, setSeo, onOpenMediaLibrary }: SEOEditor
       {/* TAB 4: GOOGLE SEARCH SNIPPET PREVIEW */}
       {activeTab === "preview" && (
         <div className="space-y-4">
-          <div className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-5">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#087FBA] mb-3">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-5">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#147D85] mb-3">
               <Search size={14} />
               <span>Live Google Search Result Preview</span>
             </div>
 
-            <div className="bg-white p-4 rounded-xl border border-[#DCE8F0] shadow-2xs max-w-xl">
+            <div className="bg-white p-4 rounded-xl border border-[#E2E8F0] shadow-2xs max-w-xl">
               {/* Google Search Result Header */}
               <div className="flex items-center gap-2 mb-1.5">
-                <div className="w-6 h-6 rounded-full bg-[#071B68] text-white flex items-center justify-center font-bold text-[10px]">
+                <div className="w-6 h-6 rounded-full bg-[#147D85] text-white flex items-center justify-center font-bold text-[10px]">
                   NALVIN
                 </div>
                 <div className="text-xs">
@@ -371,9 +371,9 @@ export default function SEOEditor({ seo, setSeo, onOpenMediaLibrary }: SEOEditor
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-white border border-[#DCE8F0] text-xs text-[#5D6B85] space-y-1">
-            <p className="font-semibold text-[#071B68] flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-[#10C6C1]" />
+          <div className="p-4 rounded-xl bg-white border border-[#E2E8F0] text-xs text-[#64748B] space-y-1">
+            <p className="font-semibold text-[#102344] flex items-center gap-1.5">
+              <CheckCircle2 size={14} className="text-[#42B89A]" />
               <span>Site Name Structured Data Connected:</span>
             </p>
             <p>

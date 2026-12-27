@@ -38,13 +38,13 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
         </div>
 
         {/* Heading & Explanation */}
-        <span className="inline-block rounded-full bg-[#EFFBFC] px-3.5 py-1 text-xs font-bold text-[#087FBA] uppercase tracking-wider mb-3">
+        <span className="inline-block rounded-full bg-[#EFF8F8] px-3.5 py-1 text-xs font-bold text-[#147D85] uppercase tracking-wider mb-3">
           Clinical Portal Notice
         </span>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#071B68] tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#102344] tracking-tight">
           Temporary Experience Interruption
         </h1>
-        <p className="mt-3 text-sm sm:text-base text-[#5D6B85] leading-relaxed max-w-md mx-auto">
+        <p className="mt-3 text-sm sm:text-base text-[#64748B] leading-relaxed max-w-md mx-auto">
           We experienced an unexpected issue loading this page. Our team has been notified. You can refresh the view or return to the main hospital portal.
         </p>
 
@@ -59,7 +59,7 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
           <button
             type="button"
             onClick={() => reset()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#071B68] px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#087FBA] transition-all cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#147D85] px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#0F646B] transition-all cursor-pointer"
           >
             <RefreshCw size={16} />
             <span>Try Again</span>
@@ -67,22 +67,22 @@ export default function ErrorBoundary({ error, reset }: ErrorProps) {
 
           <Link
             href="/"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[#DCE8F0] bg-white px-6 py-3 text-sm font-bold text-[#071B68] hover:bg-[#EFFBFC] transition-all shadow-2xs"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-6 py-3 text-sm font-bold text-[#102344] hover:bg-[#EFF8F8] transition-all shadow-2xs"
           >
-            <Home size={16} className="text-[#087FBA]" />
+            <Home size={16} className="text-[#147D85]" />
             <span>Return to Homepage</span>
           </Link>
         </div>
 
         {/* Hospital Helpline Banner */}
-        <div className="mt-10 pt-6 border-t border-[#DCE8F0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5D6B85] bg-[#F8FDFF] p-4 rounded-2xl">
+        <div className="mt-10 pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B] bg-[#F7FAFC] p-4 rounded-2xl">
           <div className="flex items-center gap-2">
-            <Phone size={14} className="text-[#10C6C1] shrink-0" />
+            <Phone size={14} className="text-[#42B89A] shrink-0" />
             <span>Need immediate clinical assistance?</span>
           </div>
           <a
             href={`tel:${HOSPITAL_INFO.phone.primaryRaw}`}
-            className="font-bold text-[#071B68] hover:text-[#087FBA] inline-flex items-center gap-1 transition"
+            className="font-bold text-[#102344] hover:text-[#147D85] inline-flex items-center gap-1 transition"
           >
             <span>{HOSPITAL_INFO.phone.primary}</span>
             <ArrowRight size={13} />

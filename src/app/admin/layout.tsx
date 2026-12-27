@@ -92,10 +92,10 @@ export default function AdminRootLayout({
   // Loading state while verifying administrator session
   if (checkingAuth) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F7F5EF]">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F7FAFC]">
         <div className="flex flex-col items-center gap-3">
           <Loader2 size={30} className="animate-spin text-[#147D85]" />
-          <p className="text-xs font-bold tracking-wide text-[#101E3A]">
+          <p className="text-xs font-bold tracking-wide text-[#102344]">
             Verifying NALVIN HOSPITAL Administrator Session...
           </p>
         </div>
@@ -104,7 +104,7 @@ export default function AdminRootLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F5EF] flex flex-col">
+    <div className="min-h-screen bg-[#F7FAFC] flex flex-col">
       <AdminSidebar
         mobileOpen={mobileOpen}
         setMobileOpen={setMobileOpen}

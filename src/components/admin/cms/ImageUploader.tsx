@@ -91,18 +91,18 @@ export default function ImageUploader({
 
   return (
     <>
-      <div className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-4 sm:p-5">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#071B68]">
+            <label className="text-xs font-bold uppercase tracking-wider text-[#102344]">
               {label}
             </label>
-            <span className="text-[10px] font-bold text-[#087FBA] bg-white px-2 py-0.5 rounded-full border border-[#DCE8F0]">
+            <span className="text-[10px] font-bold text-[#147D85] bg-white px-2 py-0.5 rounded-full border border-[#E2E8F0]">
               {resolvedPreset.aspectRatioLabel} • {resolvedPreset.recommendedWidth}×{resolvedPreset.recommendedHeight}px
             </span>
           </div>
 
-          <span className="text-[11px] font-semibold text-[#087FBA] bg-[#EFFBFC] px-2.5 py-0.5 rounded-full border border-[#DCE8F0]">
+          <span className="text-[11px] font-semibold text-[#147D85] bg-[#EFF8F8] px-2.5 py-0.5 rounded-full border border-[#E2E8F0]">
             {category}
           </span>
         </div>
@@ -123,9 +123,9 @@ export default function ImageUploader({
                 <button
                   type="button"
                   onClick={handleOpenCropper}
-                  className="cursor-pointer absolute inset-0 bg-[#071B68]/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-1.5 text-white text-xs font-bold"
+                  className="cursor-pointer absolute inset-0 bg-[#147D85]/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-1.5 text-white text-xs font-bold"
                 >
-                  <Crop size={14} className="text-[#10C6C1]" />
+                  <Crop size={14} className="text-[#42B89A]" />
                   <span>Crop & Frame</span>
                 </button>
               </>
@@ -151,16 +151,16 @@ export default function ImageUploader({
                 type="button"
                 disabled={uploading}
                 onClick={() => fileInputRef.current?.click()}
-                className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#071B68] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#087FBA] disabled:opacity-60 shadow-xs"
+                className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#147D85] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0F646B] disabled:opacity-60 shadow-xs"
               >
                 {uploading ? (
                   <>
-                    <Loader2 size={13} className="animate-spin text-[#10C6C1]" />
+                    <Loader2 size={13} className="animate-spin text-[#42B89A]" />
                     <span>Uploading...</span>
                   </>
                 ) : (
                   <>
-                    <Upload size={13} className="text-[#10C6C1]" />
+                    <Upload size={13} className="text-[#42B89A]" />
                     <span>Upload Image</span>
                   </>
                 )}
@@ -170,10 +170,10 @@ export default function ImageUploader({
                 <button
                   type="button"
                   onClick={handleOpenCropper}
-                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#EFFBFC] border border-[#10C6C1]/50 px-3.5 py-2 text-xs font-bold text-[#071B68] transition hover:bg-[#10C6C1]/20 hover:border-[#10C6C1]"
+                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#EFF8F8] border border-[#42B89A]/50 px-3.5 py-2 text-xs font-bold text-[#102344] transition hover:bg-[#42B89A]/20 hover:border-[#42B89A]"
                   title="Crop image and adjust focal point"
                 >
-                  <Crop size={13} className="text-[#087FBA]" />
+                  <Crop size={13} className="text-[#147D85]" />
                   <span>Crop & Position</span>
                 </button>
               )}
@@ -182,9 +182,9 @@ export default function ImageUploader({
                 <button
                   type="button"
                   onClick={onOpenMediaLibrary}
-                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-[#DCE8F0] bg-white px-3.5 py-2 text-xs font-bold text-[#071B68] transition hover:bg-[#EFFBFC] hover:border-[#087FBA]"
+                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-bold text-[#102344] transition hover:bg-[#EFF8F8] hover:border-[#147D85]"
                 >
-                  <ImageIcon size={13} className="text-[#087FBA]" />
+                  <ImageIcon size={13} className="text-[#147D85]" />
                   <span>Media Library</span>
                 </button>
               )}
@@ -197,7 +197,7 @@ export default function ImageUploader({
                     const url = prompt("Enter image URL or local path:", imageSrc);
                     if (url && url.trim()) onImageChange(url.trim());
                   }}
-                  className="cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold text-[#5D6B85] hover:text-[#087FBA] px-2 py-1"
+                  className="cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold text-[#64748B] hover:text-[#147D85] px-2 py-1"
                 >
                   <RefreshCw size={12} />
                   <span>Change URL</span>
@@ -213,12 +213,12 @@ export default function ImageUploader({
                   placeholder="Image description (alt text for accessibility and SEO)..."
                   value={imageAlt}
                   onChange={(e) => onAltChange(e.target.value)}
-                  className="w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-1.5 text-xs text-[#071B68] placeholder:text-[#8896AB] focus:border-[#087FBA] focus:outline-hidden"
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs text-[#102344] placeholder:text-[#8896AB] focus:border-[#147D85] focus:outline-hidden"
                 />
               </div>
             )}
 
-            {hint && <p className="text-[11px] text-[#5D6B85]">{hint}</p>}
+            {hint && <p className="text-[11px] text-[#64748B]">{hint}</p>}
 
             {errorMsg && (
               <p className="text-[11px] font-semibold text-red-600 bg-red-50 p-2 rounded-lg border border-red-200">

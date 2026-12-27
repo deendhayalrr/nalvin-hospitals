@@ -334,31 +334,31 @@ export default function SmartImageCropper({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#071B68]/70 p-3 sm:p-5 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#147D85]/70 p-3 sm:p-5 backdrop-blur-xs overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="relative flex flex-col max-h-[94vh] max-w-6xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-[#DCE8F0]"
+        className="relative flex flex-col max-h-[94vh] max-w-6xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-[#E2E8F0]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* MODAL HEADER */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-6 border-b border-[#DCE8F0] bg-[#F8FDFF]">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-6 border-b border-[#E2E8F0] bg-[#F8FDFF]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#10C6C1]" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#087FBA]">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#42B89A]" />
+              <span className="text-xs font-bold uppercase tracking-wider text-[#147D85]">
                 NALVIN HOSPITAL Media Studio
               </span>
-              <span className="text-[11px] font-semibold text-[#071B68] bg-[#EFFBFC] px-2.5 py-0.5 rounded-full border border-[#DCE8F0]">
+              <span className="text-[11px] font-semibold text-[#102344] bg-[#EFF8F8] px-2.5 py-0.5 rounded-full border border-[#E2E8F0]">
                 {activePreset.label}
               </span>
             </div>
-            <h2 className="text-lg sm:text-2xl font-extrabold text-[#071B68] mt-1">
+            <h2 className="text-lg sm:text-2xl font-extrabold text-[#102344] mt-1">
               Smart Image Cropper & Focal Positioning
             </h2>
-            <p className="text-xs text-[#5D6B85] mt-0.5">
-              Editing: <strong className="text-[#071B68]">{contextTitle}</strong> • Recommended:{" "}
-              <span className="font-semibold text-[#087FBA]">
+            <p className="text-xs text-[#64748B] mt-0.5">
+              Editing: <strong className="text-[#102344]">{contextTitle}</strong> • Recommended:{" "}
+              <span className="font-semibold text-[#147D85]">
                 {activePreset.aspectRatioLabel} ({activePreset.recommendedWidth} × {activePreset.recommendedHeight}px)
               </span>
             </p>
@@ -367,7 +367,7 @@ export default function SmartImageCropper({
           <div className="flex items-center gap-2">
             {/* Desktop / Mobile Dual-Crop Toggle */}
             {allowMobileDualCrop && (
-              <div className="inline-flex rounded-full bg-white p-1 border border-[#DCE8F0] shadow-2xs">
+              <div className="inline-flex rounded-full bg-white p-1 border border-[#E2E8F0] shadow-2xs">
                 <button
                   type="button"
                   onClick={() => {
@@ -376,8 +376,8 @@ export default function SmartImageCropper({
                   }}
                   className={`cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition ${
                     cropMode === "desktop"
-                      ? "bg-[#071B68] text-white shadow-2xs"
-                      : "text-[#5D6B85] hover:text-[#071B68]"
+                      ? "bg-[#147D85] text-white shadow-2xs"
+                      : "text-[#64748B] hover:text-[#102344]"
                   }`}
                 >
                   <Monitor size={13} />
@@ -391,8 +391,8 @@ export default function SmartImageCropper({
                   }}
                   className={`cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition ${
                     cropMode === "mobile"
-                      ? "bg-[#071B68] text-white shadow-2xs"
-                      : "text-[#5D6B85] hover:text-[#071B68]"
+                      ? "bg-[#147D85] text-white shadow-2xs"
+                      : "text-[#64748B] hover:text-[#102344]"
                   }`}
                 >
                   <Smartphone size={13} />
@@ -404,7 +404,7 @@ export default function SmartImageCropper({
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer rounded-full p-2 text-[#5D6B85] hover:bg-slate-100 hover:text-[#071B68] transition"
+              className="cursor-pointer rounded-full p-2 text-[#64748B] hover:bg-slate-100 hover:text-[#102344] transition"
               title="Close editor"
             >
               <X size={20} />
@@ -428,7 +428,7 @@ export default function SmartImageCropper({
             <div className="relative w-full h-[320px] sm:h-[420px] lg:h-[480px] rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 flex items-center justify-center">
               {!imageLoaded ? (
                 <div className="flex flex-col items-center justify-center text-slate-400">
-                  <Loader2 size={32} className="animate-spin text-[#10C6C1] mb-2" />
+                  <Loader2 size={32} className="animate-spin text-[#42B89A] mb-2" />
                   <p className="text-xs">Loading image matrix...</p>
                 </div>
               ) : (
@@ -459,7 +459,7 @@ export default function SmartImageCropper({
                   </div>
 
                   {/* CROP OVERLAY (Rule of Thirds Grid & Mask) */}
-                  <div className="absolute inset-0 pointer-events-none border-4 border-dashed border-[#10C6C1]/80 rounded-xl m-4 sm:m-6 shadow-2xl">
+                  <div className="absolute inset-0 pointer-events-none border-4 border-dashed border-[#42B89A]/80 rounded-xl m-4 sm:m-6 shadow-2xl">
                     {/* 3x3 Grid Lines */}
                     <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 pointer-events-none">
                       <div className="border-r border-b border-white/25" />
@@ -479,8 +479,8 @@ export default function SmartImageCropper({
                       style={{ left: `${focalPoint.x}%`, top: `${focalPoint.y}%` }}
                     >
                       <div className="relative flex items-center justify-center">
-                        <span className="animate-ping absolute inline-flex h-8 w-8 rounded-full bg-[#10C6C1] opacity-75" />
-                        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#10C6C1] text-[#071B68] shadow-lg border-2 border-white">
+                        <span className="animate-ping absolute inline-flex h-8 w-8 rounded-full bg-[#42B89A] opacity-75" />
+                        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#42B89A] text-[#102344] shadow-lg border-2 border-white">
                           <Compass size={14} className="stroke-[2.5]" />
                         </div>
                       </div>
@@ -488,8 +488,8 @@ export default function SmartImageCropper({
                   </div>
 
                   {/* Corner dimension label */}
-                  <div className="absolute bottom-3 left-3 bg-[#071B68]/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-md backdrop-blur-xs border border-white/10 flex items-center gap-1.5 pointer-events-none">
-                    <Maximize2 size={11} className="text-[#10C6C1]" />
+                  <div className="absolute bottom-3 left-3 bg-[#147D85]/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-md backdrop-blur-xs border border-white/10 flex items-center gap-1.5 pointer-events-none">
+                    <Maximize2 size={11} className="text-[#42B89A]" />
                     <span>
                       {naturalWidth} × {naturalHeight} px ({activePreset.aspectRatioLabel})
                     </span>
@@ -497,7 +497,7 @@ export default function SmartImageCropper({
 
                   {/* Drag to pan helper hint */}
                   <div className="absolute top-3 left-3 bg-black/60 text-white/90 text-[10px] font-semibold px-2.5 py-1 rounded-md backdrop-blur-xs flex items-center gap-1 pointer-events-none">
-                    <Move size={11} className="text-[#10C6C1]" />
+                    <Move size={11} className="text-[#42B89A]" />
                     <span>Drag image to position • Click to place focal point</span>
                   </div>
                 </div>
@@ -523,7 +523,7 @@ export default function SmartImageCropper({
                   step="0.05"
                   value={zoom}
                   onChange={(e) => setZoom(parseFloat(e.target.value))}
-                  className="w-24 sm:w-32 accent-[#10C6C1] cursor-pointer"
+                  className="w-24 sm:w-32 accent-[#42B89A] cursor-pointer"
                 />
                 <button
                   type="button"
@@ -533,7 +533,7 @@ export default function SmartImageCropper({
                 >
                   <ZoomIn size={16} />
                 </button>
-                <span className="text-xs font-bold text-[#10C6C1] ml-1 w-10 text-right">
+                <span className="text-xs font-bold text-[#42B89A] ml-1 w-10 text-right">
                   {Math.round(zoom * 100)}%
                 </span>
               </div>
@@ -546,7 +546,7 @@ export default function SmartImageCropper({
                   className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-slate-900/80 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800 border border-slate-800 transition"
                   title="Rotate 90 degrees clockwise"
                 >
-                  <RotateCw size={14} className="text-[#10C6C1]" />
+                  <RotateCw size={14} className="text-[#42B89A]" />
                   <span>Rotate {rotation}°</span>
                 </button>
 
@@ -564,17 +564,17 @@ export default function SmartImageCropper({
           </div>
 
           {/* RIGHT: CONTROLS & LIVE MULTI-VIEWPORT PREVIEW (5 COLS) */}
-          <div className="lg:col-span-5 p-4 sm:p-6 bg-white border-l border-[#DCE8F0] flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-5 p-4 sm:p-6 bg-white border-l border-[#E2E8F0] flex flex-col justify-between space-y-6">
             <div className="space-y-5">
               {/* 1. Section Preset Selector */}
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-[#071B68] block mb-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#102344] block mb-2">
                   Website Section Crop Preset
                 </label>
                 <select
                   value={currentPresetKey}
                   onChange={(e) => setCurrentPresetKey(e.target.value as CropPresetKey)}
-                  className="w-full rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] px-3.5 py-2.5 text-xs font-bold text-[#071B68] focus:border-[#087FBA] focus:outline-hidden"
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] px-3.5 py-2.5 text-xs font-bold text-[#102344] focus:border-[#147D85] focus:outline-hidden"
                 >
                   <optgroup label="Hero & Banners">
                     <option value="homepage-hero-desktop">Homepage Hero Desktop (16:9 • 1920×1080)</option>
@@ -601,14 +601,14 @@ export default function SmartImageCropper({
                     <option value="free">Custom / Free Crop</option>
                   </optgroup>
                 </select>
-                <p className="mt-1 text-[11px] text-[#5D6B85] leading-relaxed">
+                <p className="mt-1 text-[11px] text-[#64748B] leading-relaxed">
                   {activePreset.description}
                 </p>
               </div>
 
               {/* 2. Focal Point Position Controls */}
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-[#071B68] block mb-2">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#102344] block mb-2">
                   Image Focal Point & Subject Alignment
                 </label>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
@@ -620,8 +620,8 @@ export default function SmartImageCropper({
                         onClick={() => handleFocalSelect(pos)}
                         className={`cursor-pointer rounded-lg py-1.5 text-[11px] font-bold capitalize transition border ${
                           focalPreset === pos
-                            ? "bg-[#071B68] text-white border-[#071B68] shadow-2xs"
-                            : "bg-[#F8FDFF] text-[#5D6B85] border-[#DCE8F0] hover:text-[#071B68] hover:border-[#087FBA]"
+                            ? "bg-[#147D85] text-white border-[#102344] shadow-2xs"
+                            : "bg-[#F8FDFF] text-[#64748B] border-[#E2E8F0] hover:text-[#102344] hover:border-[#147D85]"
                         }`}
                       >
                         {pos.replace("-", " ")}
@@ -629,7 +629,7 @@ export default function SmartImageCropper({
                     )
                   )}
                 </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] text-[#5D6B85]">
+                <div className="mt-2 flex items-center justify-between text-[11px] text-[#64748B]">
                   <span>Focal X: {focalPoint.x}%</span>
                   <span>Focal Y: {focalPoint.y}%</span>
                 </div>
@@ -638,11 +638,11 @@ export default function SmartImageCropper({
               {/* 3. Live Preview Tabs */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-[#071B68]">
+                  <label className="text-xs font-bold uppercase tracking-wider text-[#102344]">
                     Live Output Preview
                   </label>
                   {generatingPreview && (
-                    <span className="inline-flex items-center gap-1 text-[11px] text-[#087FBA]">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-[#147D85]">
                       <Loader2 size={11} className="animate-spin" />
                       <span>Updating...</span>
                     </span>
@@ -650,14 +650,14 @@ export default function SmartImageCropper({
                 </div>
 
                 {/* Preview Viewport Switcher */}
-                <div className="flex items-center gap-1 mb-3 border-b border-[#DCE8F0] pb-2 text-xs">
+                <div className="flex items-center gap-1 mb-3 border-b border-[#E2E8F0] pb-2 text-xs">
                   <button
                     type="button"
                     onClick={() => setPreviewTab("crop")}
                     className={`cursor-pointer px-2.5 py-1 rounded-lg font-bold transition ${
                       previewTab === "crop"
-                        ? "bg-[#EFFBFC] text-[#087FBA]"
-                        : "text-[#5D6B85] hover:text-[#071B68]"
+                        ? "bg-[#EFF8F8] text-[#147D85]"
+                        : "text-[#64748B] hover:text-[#102344]"
                     }`}
                   >
                     Output Card
@@ -667,8 +667,8 @@ export default function SmartImageCropper({
                     onClick={() => setPreviewTab("desktop")}
                     className={`cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold transition ${
                       previewTab === "desktop"
-                        ? "bg-[#EFFBFC] text-[#087FBA]"
-                        : "text-[#5D6B85] hover:text-[#071B68]"
+                        ? "bg-[#EFF8F8] text-[#147D85]"
+                        : "text-[#64748B] hover:text-[#102344]"
                     }`}
                   >
                     <Monitor size={12} />
@@ -679,8 +679,8 @@ export default function SmartImageCropper({
                     onClick={() => setPreviewTab("mobile")}
                     className={`cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold transition ${
                       previewTab === "mobile"
-                        ? "bg-[#EFFBFC] text-[#087FBA]"
-                        : "text-[#5D6B85] hover:text-[#071B68]"
+                        ? "bg-[#EFF8F8] text-[#147D85]"
+                        : "text-[#64748B] hover:text-[#102344]"
                     }`}
                   >
                     <Smartphone size={12} />
@@ -691,8 +691,8 @@ export default function SmartImageCropper({
                     onClick={() => setPreviewTab("section")}
                     className={`cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold transition ${
                       previewTab === "section"
-                        ? "bg-[#EFFBFC] text-[#087FBA]"
-                        : "text-[#5D6B85] hover:text-[#071B68]"
+                        ? "bg-[#EFF8F8] text-[#147D85]"
+                        : "text-[#64748B] hover:text-[#102344]"
                     }`}
                   >
                     <Sparkles size={12} />
@@ -701,7 +701,7 @@ export default function SmartImageCropper({
                 </div>
 
                 {/* Preview Container Rendering */}
-                <div className="relative rounded-2xl border border-[#DCE8F0] bg-slate-100 p-2 overflow-hidden flex items-center justify-center min-h-[170px]">
+                <div className="relative rounded-2xl border border-[#E2E8F0] bg-slate-100 p-2 overflow-hidden flex items-center justify-center min-h-[170px]">
                   {previewDataUrl ? (
                     <>
                       {/* 1. Default Output Card Preview */}
@@ -752,15 +752,15 @@ export default function SmartImageCropper({
 
                       {/* 4. Section Context Live Simulation (e.g. Services Hero) */}
                       {previewTab === "section" && (
-                        <div className="relative w-full rounded-xl overflow-hidden aspect-[16/9] bg-[#071B68]">
+                        <div className="relative w-full rounded-xl overflow-hidden aspect-[16/9] bg-[#147D85]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={previewDataUrl}
                             alt="Section Simulation"
                             className="absolute inset-0 h-full w-full object-cover opacity-60"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#071B68] via-[#071B68]/40 to-transparent p-3 flex flex-col justify-end text-white">
-                            <span className="text-[8px] font-bold text-[#10C6C1] uppercase tracking-wider">
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#102344] via-[#102344]/40 to-transparent p-3 flex flex-col justify-end text-white">
+                            <span className="text-[8px] font-bold text-[#42B89A] uppercase tracking-wider">
                               Specialized Disciplines
                             </span>
                             <p className="text-xs font-extrabold leading-tight">
@@ -774,7 +774,7 @@ export default function SmartImageCropper({
                       )}
                     </>
                   ) : (
-                    <div className="text-center text-[#5D6B85] text-xs">
+                    <div className="text-center text-[#64748B] text-xs">
                       <ImageIcon size={24} className="mx-auto mb-1 text-slate-400" />
                       <span>Adjust controls to render live preview</span>
                     </div>
@@ -784,11 +784,11 @@ export default function SmartImageCropper({
             </div>
 
             {/* MODAL FOOTER ACTIONS */}
-            <div className="pt-4 border-t border-[#DCE8F0] flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="cursor-pointer rounded-full border border-[#DCE8F0] bg-white px-4 py-2 text-xs font-bold text-[#5D6B85] hover:bg-slate-100 transition"
+                className="cursor-pointer rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#64748B] hover:bg-slate-100 transition"
               >
                 Cancel
               </button>
@@ -797,16 +797,16 @@ export default function SmartImageCropper({
                 type="button"
                 disabled={saving || !imageLoaded}
                 onClick={handleSave}
-                className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#071B68] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#087FBA] transition shadow-md disabled:opacity-60"
+                className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#147D85] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#0F646B] transition shadow-md disabled:opacity-60"
               >
                 {saving ? (
                   <>
-                    <Loader2 size={14} className="animate-spin text-[#10C6C1]" />
+                    <Loader2 size={14} className="animate-spin text-[#42B89A]" />
                     <span>Processing & Uploading...</span>
                   </>
                 ) : (
                   <>
-                    <Check size={14} className="text-[#10C6C1]" />
+                    <Check size={14} className="text-[#42B89A]" />
                     <span>Save & Apply Cropped Asset</span>
                   </>
                 )}

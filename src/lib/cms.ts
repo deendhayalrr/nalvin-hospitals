@@ -28,6 +28,8 @@ export function getDefaultContentForSection(sectionKey: string): unknown {
       return defaults.DEFAULT_HOMEPAGE_JOURNEY;
     case "homepage_cta":
       return defaults.DEFAULT_HOMEPAGE_CTA;
+    case "homepage_layout":
+      return defaults.DEFAULT_HOMEPAGE_LAYOUT;
     case "about_hero":
       return defaults.DEFAULT_ABOUT_HERO;
     case "about_founder":
@@ -114,7 +116,11 @@ export async function getPublishedSection<T>(sectionKey: string, fallback?: T): 
       .eq("is_published", true)
       .maybeSingle();
 
-    if (error || !data || !data.content) {
+    if (error) {
+      console.warn(`[CMS] Supabase error fetching '${sectionKey}':`, error.message);
+      return sanitizePublishedContent(sectionKey, defaultFallback);
+    }
+    if (!data || !data.content) {
       return sanitizePublishedContent(sectionKey, defaultFallback);
     }
 
@@ -144,7 +150,9 @@ export async function getAllPublishedSections(): Promise<Record<string, unknown>
       .select("section_key, content")
       .eq("is_published", true);
 
-    if (!error && data) {
+    if (error) {
+      console.warn("[CMS] Supabase error fetching all published sections:", error.message);
+    } else if (data) {
       for (const row of data) {
         if (row.section_key && row.content) {
           result[row.section_key] = sanitizePublishedContent(row.section_key, row.content);
@@ -197,7 +205,11 @@ export async function getAdminSection<T>(
       .eq("section_key", sectionKey)
       .maybeSingle();
 
-    if (error || !data) {
+    if (error) {
+      console.warn(`[CMS] Admin error fetching '${sectionKey}':`, error.message);
+      return initialRecord;
+    }
+    if (!data) {
       return initialRecord;
     }
 
@@ -239,7 +251,14 @@ export async function saveSectionDraft<T>(
   }
 
   try {
-    const currentLiveContent = existingContent || getDefaultContentForSection(sectionKey);
+    const { data: existingRow } = await supabase
+      .from("website_content")
+      .select("content, is_published")
+      .eq("section_key", sectionKey)
+      .maybeSingle();
+
+    const currentLiveContent =
+      existingContent ?? existingRow?.content ?? getDefaultContentForSection(sectionKey);
 
     const payload = {
       section_key: sectionKey,
@@ -248,6 +267,7 @@ export async function saveSectionDraft<T>(
       content: currentLiveContent,
       draft_content: draftContent,
       has_draft: true,
+      is_published: existingRow ? existingRow.is_published !== false : false,
       updated_at: new Date().toISOString(),
       updated_by: updatedBy,
     };
@@ -390,24 +410,15 @@ export async function uploadWebsiteMedia(
     const cleanFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
     const storagePath = `cms/${category.toLowerCase().replace(/\s+/g, "-")}/${timestamp}-${cleanFileName}`;
 
-    // Upload to website-media bucket (or gallery-images with cms/ prefix fallback)
-    let uploadBucket = "website-media";
-    let uploadRes = await supabase.storage.from(uploadBucket).upload(storagePath, file, {
+    // Upload strictly to website-media bucket (never silently fallback to hospital-gallery)
+    const uploadBucket = "website-media";
+    const uploadRes = await supabase.storage.from(uploadBucket).upload(storagePath, file, {
       cacheControl: "3600",
       upsert: false,
     });
 
-    if (uploadRes.error && uploadRes.error.message.includes("Bucket not found")) {
-      // Fallback to gallery-images bucket if website-media has not yet been created in Supabase SQL editor
-      uploadBucket = "gallery-images";
-      uploadRes = await supabase.storage.from(uploadBucket).upload(`cms-media/${storagePath}`, file, {
-        cacheControl: "3600",
-        upsert: false,
-      });
-    }
-
     if (uploadRes.error) {
-      return { success: false, error: `Storage upload failed: ${uploadRes.error.message}` };
+      return { success: false, error: `Storage upload failed (${uploadBucket}): ${uploadRes.error.message}` };
     }
 
     const { data: publicUrlData } = supabase.storage
@@ -478,15 +489,60 @@ export async function getWebsiteMediaList(
 
 export async function deleteWebsiteMedia(
   id: string,
-  storagePath: string
+  storagePath: string,
+  publicUrl?: string
 ): Promise<{ success: boolean; error?: string }> {
   const supabase = getSupabaseClient();
   if (!supabase) return { success: false, error: "Supabase not configured" };
 
   try {
-    // Determine bucket
-    const bucket = storagePath.startsWith("cms-media/") ? "gallery-images" : "website-media";
-    await supabase.storage.from(bucket).remove([storagePath]);
+    let targetUrl = publicUrl;
+    if (!targetUrl) {
+      const { data: mediaRow } = await supabase
+        .from("website_media")
+        .select("public_url")
+        .eq("id", id)
+        .maybeSingle();
+      targetUrl = mediaRow?.public_url;
+    }
+
+    if (targetUrl) {
+      const [docRef, deptRef, treatRef, facRef, galRef, contentRows] = await Promise.all([
+        supabase.from("doctors").select("id").eq("image_url", targetUrl).limit(1),
+        supabase.from("departments").select("id").eq("image_url", targetUrl).limit(1),
+        supabase.from("treatments").select("id").eq("image_url", targetUrl).limit(1),
+        supabase.from("facilities").select("id").eq("image_url", targetUrl).limit(1),
+        supabase.from("gallery_images").select("id").eq("public_url", targetUrl).limit(1),
+        supabase.from("website_content").select("section_key, content, draft_content"),
+      ]);
+
+      const inEntityTable =
+        (docRef.data && docRef.data.length > 0) ||
+        (deptRef.data && deptRef.data.length > 0) ||
+        (treatRef.data && treatRef.data.length > 0) ||
+        (facRef.data && facRef.data.length > 0) ||
+        (galRef.data && galRef.data.length > 0);
+
+      const inWebsiteContent = (contentRows.data || []).some((row) => {
+        const serialized = JSON.stringify({ c: row.content, d: row.draft_content });
+        return serialized.includes(targetUrl as string);
+      });
+
+      if (inEntityTable || inWebsiteContent) {
+        return {
+          success: false,
+          error:
+            "Cannot delete: this image is currently referenced by a CMS record. Remove it from that section first.",
+        };
+      }
+    }
+
+    const { error: storageError } = await supabase.storage
+      .from("website-media")
+      .remove([storagePath]);
+    if (storageError) {
+      return { success: false, error: `Storage delete failed: ${storageError.message}` };
+    }
 
     const { error } = await supabase.from("website_media").delete().eq("id", id);
     if (error) return { success: false, error: error.message };

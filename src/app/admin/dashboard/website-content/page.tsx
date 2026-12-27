@@ -15,6 +15,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { revalidatePublicContentAction } from "@/app/actions/revalidate";
 import {
   getAdminSection,
   saveSectionDraft,
@@ -32,6 +33,7 @@ import {
   HomepageFacilitiesContent,
   HomepageJourneyContent,
   HomepageCTAContent,
+  HomepageLayoutContent,
   AboutHeroContent,
   AboutFounderContent,
   AboutStoryContent,
@@ -136,6 +138,9 @@ function WebsiteContentStudio() {
     defaults.DEFAULT_HOMEPAGE_JOURNEY
   );
   const [cta, setCta] = useState<HomepageCTAContent>(defaults.DEFAULT_HOMEPAGE_CTA);
+  const [homepageLayout, setHomepageLayout] = useState<HomepageLayoutContent>(
+    defaults.DEFAULT_HOMEPAGE_LAYOUT
+  );
 
   // About Page
   const [aboutHero, setAboutHero] = useState<AboutHeroContent>(defaults.DEFAULT_ABOUT_HERO);
@@ -236,6 +241,7 @@ function WebsiteContentStudio() {
       facRec,
       jrnyRec,
       ctaRec,
+      layoutRec,
       abtHeroRec,
       abtFounderRec,
       abtStoryRec,
@@ -275,6 +281,7 @@ function WebsiteContentStudio() {
         "homepage"
       ),
       getAdminSection<HomepageCTAContent>("homepage_cta", "Homepage CTA", "homepage"),
+      getAdminSection<HomepageLayoutContent>("homepage_layout", "Homepage Layout", "homepage"),
       getAdminSection<AboutHeroContent>("about_hero", "About Hero", "about"),
       getAdminSection<AboutFounderContent>("about_founder", "Founder Profile", "about"),
       getAdminSection<AboutStoryContent>("about_story", "Our Story", "about"),
@@ -320,6 +327,7 @@ function WebsiteContentStudio() {
     setFacilities((facRec.draft_content || facRec.content) as HomepageFacilitiesContent);
     setJourney((jrnyRec.draft_content || jrnyRec.content) as HomepageJourneyContent);
     setCta((ctaRec.draft_content || ctaRec.content) as HomepageCTAContent);
+    setHomepageLayout((layoutRec.draft_content || layoutRec.content) as HomepageLayoutContent);
 
     setAboutHero((abtHeroRec.draft_content || abtHeroRec.content) as AboutHeroContent);
     setAboutFounder((abtFounderRec.draft_content || abtFounderRec.content) as AboutFounderContent);
@@ -347,12 +355,28 @@ function WebsiteContentStudio() {
     const sm: Record<string, { isPublished: boolean; hasDraft: boolean; updatedAt?: string }> = {
       homepage: {
         isPublished: heroRec.is_published,
-        hasDraft: heroRec.has_draft || specsRec.has_draft,
+        hasDraft:
+          heroRec.has_draft ||
+          specsRec.has_draft ||
+          abtPrevRec.has_draft ||
+          whyRec.has_draft ||
+          facRec.has_draft ||
+          jrnyRec.has_draft ||
+          ctaRec.has_draft ||
+          layoutRec.has_draft,
         updatedAt: heroRec.updated_at,
       },
       about: {
         isPublished: abtHeroRec.is_published,
-        hasDraft: abtHeroRec.has_draft || abtStoryRec.has_draft,
+        hasDraft:
+          abtHeroRec.has_draft ||
+          abtStoryRec.has_draft ||
+          phRec.has_draft ||
+          abtFounderRec.has_draft ||
+          vmRec.has_draft ||
+          valRec.has_draft ||
+          stdRec.has_draft ||
+          abtFacRec.has_draft,
         updatedAt: abtHeroRec.updated_at,
       },
       services: {
@@ -420,8 +444,10 @@ function WebsiteContentStudio() {
       );
       const r6 = await saveSectionDraft("homepage_journey", "Patient Journey", "homepage", journey);
       const r7 = await saveSectionDraft("homepage_cta", "Homepage CTA", "homepage", cta);
-      success = r1.success && r2.success && r3.success && r4.success && r5.success && r6.success && r7.success;
-      err = r1.error || r2.error;
+      const r8 = await saveSectionDraft("homepage_layout", "Homepage Layout", "homepage", homepageLayout);
+      const results = [r1, r2, r3, r4, r5, r6, r7, r8];
+      success = results.every((r) => r.success);
+      err = results.find((r) => !r.success)?.error;
     } else if (activeSection === "about") {
       const r0 = await saveSectionDraft("about_founder", "Founder Profile", "about", aboutFounder);
       const r1 = await saveSectionDraft("about_hero", "About Hero", "about", aboutHero);
@@ -496,8 +522,10 @@ function WebsiteContentStudio() {
       const r5 = await publishSection("homepage_facilities", "Hospital Facilities", "homepage", facilities);
       const r6 = await publishSection("homepage_journey", "Patient Journey", "homepage", journey);
       const r7 = await publishSection("homepage_cta", "Homepage CTA", "homepage", cta);
-      success = r1.success && r2.success && r3.success && r4.success && r5.success && r6.success && r7.success;
-      err = r1.error || r2.error;
+      const r8 = await publishSection("homepage_layout", "Homepage Layout", "homepage", homepageLayout);
+      const results = [r1, r2, r3, r4, r5, r6, r7, r8];
+      success = results.every((r) => r.success);
+      err = results.find((r) => !r.success)?.error;
     } else if (activeSection === "about") {
       const r0 = await publishSection("about_founder", "Founder Profile", "about", aboutFounder);
       const r1 = await publishSection("about_hero", "About Hero", "about", aboutHero);
@@ -546,6 +574,38 @@ function WebsiteContentStudio() {
     setPublishing(false);
 
     if (success) {
+      const supabase = getSupabaseClient();
+      if (supabase) {
+        if (
+          activeSection === "about" &&
+          aboutFounder.photoUrl &&
+          aboutFounder.photoUrl.trim() &&
+          aboutFounder.photoUrl !== "/images/nalvin-hospital-logo.png"
+        ) {
+          // Keep primary doctor record's image_url synced with About Founder photo
+          const { data: primaryDocs } = await supabase
+            .from("doctors")
+            .select("id")
+            .order("is_featured", { ascending: false })
+            .order("display_order", { ascending: true })
+            .limit(1);
+          if (primaryDocs && primaryDocs[0]?.id) {
+            await supabase
+              .from("doctors")
+              .update({
+                image_url: aboutFounder.photoUrl.trim(),
+                image_alt: aboutFounder.photoAlt || null,
+              })
+              .eq("id", primaryDocs[0].id);
+          }
+        }
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+        if (session?.access_token) {
+          await revalidatePublicContentAction(session.access_token);
+        }
+      }
       showToast("success", "Published to live website! Visitors will now see the updated content.");
       loadAllData();
     } else {
@@ -557,10 +617,27 @@ function WebsiteContentStudio() {
   const handleDiscardDraft = async () => {
     if (!confirm("Are you sure you want to discard your draft changes?")) return;
     if (activeSection === "homepage") {
-      await discardSectionDraft("homepage_hero");
+      await Promise.all([
+        discardSectionDraft("homepage_hero"),
+        discardSectionDraft("homepage_specialties"),
+        discardSectionDraft("homepage_about"),
+        discardSectionDraft("homepage_why_nalvin"),
+        discardSectionDraft("homepage_facilities"),
+        discardSectionDraft("homepage_journey"),
+        discardSectionDraft("homepage_cta"),
+        discardSectionDraft("homepage_layout"),
+      ]);
     } else if (activeSection === "about") {
-      await discardSectionDraft("about_hero");
-      await discardSectionDraft("about_founder");
+      await Promise.all([
+        discardSectionDraft("about_hero"),
+        discardSectionDraft("about_story"),
+        discardSectionDraft("about_philosophy"),
+        discardSectionDraft("about_founder"),
+        discardSectionDraft("about_vision_mission"),
+        discardSectionDraft("about_values"),
+        discardSectionDraft("about_clinical_standards"),
+        discardSectionDraft("about_facilities"),
+      ]);
     } else if (activeSection === "services") {
       await discardSectionDraft("services_hero");
     } else if (activeSection === "contact") {
@@ -583,7 +660,16 @@ function WebsiteContentStudio() {
   const getPreviewPayload = () => {
     switch (activeSection) {
       case "homepage":
-        return { hero, specialties, aboutPreview, whyNalvin, facilities, journey, cta };
+        return {
+          hero,
+          specialties,
+          aboutPreview,
+          whyNalvin,
+          facilities,
+          journey,
+          cta,
+          layout: homepageLayout,
+        };
       case "about":
         return { aboutHero, aboutFounder, aboutStory, visionMission, philosophy, coreValues, standards, aboutFacilities };
       case "services":
@@ -606,25 +692,25 @@ function WebsiteContentStudio() {
   return (
     <div className="space-y-6 w-full">
       {/* Navigation Breadcrumb & Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#DCE8F0]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Link
               href="/admin/dashboard"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#5D6B85] hover:text-[#087FBA] transition"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B] hover:text-[#147D85] transition"
             >
               <ArrowLeft size={13} />
               <span>Admin Dashboard</span>
             </Link>
             <span className="text-slate-300">•</span>
-            <span className="text-xs font-bold text-[#087FBA] uppercase tracking-wider">
+            <span className="text-xs font-bold text-[#147D85] uppercase tracking-wider">
               CMS Content Studio
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#071B68]">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#102344]">
             Website Content Manager
           </h1>
-          <p className="text-xs sm:text-sm text-[#5D6B85] mt-0.5">
+          <p className="text-xs sm:text-sm text-[#64748B] mt-0.5">
             Edit homepage sections, clinical specialties, hospital information, and images with live preview and publishing controls.
           </p>
         </div>
@@ -636,20 +722,20 @@ function WebsiteContentStudio() {
               setMediaModalCategory("All");
               setShowMediaModal(true);
             }}
-            className="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-[#DCE8F0] bg-white px-4 py-2 text-xs font-bold text-[#071B68] hover:bg-[#EFFBFC] hover:border-[#087FBA] transition shadow-2xs"
+            className="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold text-[#102344] hover:bg-[#EFF8F8] hover:border-[#147D85] transition shadow-2xs"
           >
-            <ImageIcon size={14} className="text-[#087FBA]" />
+            <ImageIcon size={14} className="text-[#147D85]" />
             <span>Media Library</span>
           </button>
 
           <a
-            href={process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:8000"}
+            href={process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-4 py-2 text-xs font-bold text-white hover:bg-[#087FBA] transition shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F646B] transition shadow-xs"
           >
             <span>View Live Website</span>
-            <ExternalLink size={13} className="text-[#10C6C1]" />
+            <ExternalLink size={13} className="text-[#42B89A]" />
           </a>
         </div>
       </div>
@@ -724,9 +810,9 @@ function WebsiteContentStudio() {
       {/* Main Content Layout: Active Section Editor (Full Width) */}
       <div className="w-full">
         {loading ? (
-          <div className="card p-16 text-center bg-white border border-[#DCE8F0] rounded-2xl shadow-2xs">
-            <Loader2 size={36} className="animate-spin text-[#087FBA] mx-auto mb-3" />
-            <p className="text-sm font-bold text-[#071B68]">Loading CMS configuration...</p>
+          <div className="card p-16 text-center bg-white border border-[#E2E8F0] rounded-2xl shadow-2xs">
+            <Loader2 size={36} className="animate-spin text-[#147D85] mx-auto mb-3" />
+            <p className="text-sm font-bold text-[#102344]">Loading CMS configuration...</p>
           </div>
         ) : (
           <div className="space-y-6">
@@ -790,6 +876,8 @@ function WebsiteContentStudio() {
                 setJourney={setJourney}
                 cta={cta}
                 setCta={setCta}
+                layout={homepageLayout}
+                setLayout={setHomepageLayout}
                 onOpenMediaLibrary={(cat) => {
                   setMediaModalCategory(cat || "All");
                   setShowMediaModal(true);
@@ -880,16 +968,16 @@ function WebsiteContentStudio() {
             )}
 
             {activeSection === "media" && (
-              <div className="card p-8 border border-[#DCE8F0] bg-white rounded-2xl shadow-2xs space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#DCE8F0]">
+              <div className="card p-8 border border-[#E2E8F0] bg-white rounded-2xl shadow-2xs space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#087FBA] bg-[#EFFBFC] border border-[#DCE8F0] mb-2">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#147D85] bg-[#EFF8F8] border border-[#E2E8F0] mb-2">
                       MEDIA ASSET LIBRARY
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-[#071B68]">
+                    <h3 className="text-xl sm:text-2xl font-black text-[#102344]">
                       Hospital Media & Photography Assets
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#5D6B85] mt-1">
+                    <p className="text-xs sm:text-sm text-[#64748B] mt-1">
                       Browse, upload, and organize clinical photos, doctor portraits, infrastructure photos, and logos stored securely in Supabase Storage.
                     </p>
                   </div>
@@ -899,36 +987,36 @@ function WebsiteContentStudio() {
                       setMediaModalCategory("All");
                       setShowMediaModal(true);
                     }}
-                    className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#071B68] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#087FBA] transition shadow-xs shrink-0"
+                    className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#147D85] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#0F646B] transition shadow-xs shrink-0"
                   >
-                    <ImageIcon size={15} className="text-[#10C6C1]" />
+                    <ImageIcon size={15} className="text-[#42B89A]" />
                     <span>Open Media Library</span>
                   </button>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="p-4 rounded-xl border border-[#DCE8F0] bg-[#EFFBFC]/40">
-                    <p className="text-xs font-bold text-[#087FBA]">Supported Formats</p>
-                    <p className="text-xs text-[#5D6B85] mt-1">JPG, PNG, WebP, SVG up to 5MB</p>
+                  <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#EFF8F8]/40">
+                    <p className="text-xs font-bold text-[#147D85]">Supported Formats</p>
+                    <p className="text-xs text-[#64748B] mt-1">JPG, PNG, WebP, SVG up to 5MB</p>
                   </div>
-                  <div className="p-4 rounded-xl border border-[#DCE8F0] bg-[#EFFBFC]/40">
-                    <p className="text-xs font-bold text-[#087FBA]">Storage Engine</p>
-                    <p className="text-xs text-[#5D6B85] mt-1">Supabase Storage Bucket: website-media</p>
+                  <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#EFF8F8]/40">
+                    <p className="text-xs font-bold text-[#147D85]">Storage Engine</p>
+                    <p className="text-xs text-[#64748B] mt-1">Supabase Storage Bucket: website-media</p>
                   </div>
-                  <div className="p-4 rounded-xl border border-[#DCE8F0] bg-[#EFFBFC]/40">
-                    <p className="text-xs font-bold text-[#087FBA]">CDN Delivery</p>
-                    <p className="text-xs text-[#5D6B85] mt-1">Fast global delivery with Next.js image optimization</p>
+                  <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#EFF8F8]/40">
+                    <p className="text-xs font-bold text-[#147D85]">CDN Delivery</p>
+                    <p className="text-xs text-[#64748B] mt-1">Fast global delivery with Next.js image optimization</p>
                   </div>
-                  <div className="p-4 rounded-xl border border-[#DCE8F0] bg-[#EFFBFC]/40">
-                    <p className="text-xs font-bold text-[#087FBA]">Alt Text Compliance</p>
-                    <p className="text-xs text-[#5D6B85] mt-1">Hospital accessibility standards supported</p>
+                  <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#EFF8F8]/40">
+                    <p className="text-xs font-bold text-[#147D85]">Alt Text Compliance</p>
+                    <p className="text-xs text-[#64748B] mt-1">Hospital accessibility standards supported</p>
                   </div>
                 </div>
 
-                <div className="text-center py-10 border-2 border-dashed border-[#DCE8F0] rounded-2xl bg-[#F8FDFF]">
-                  <ImageIcon size={44} className="text-[#087FBA] mx-auto mb-3" />
-                  <h4 className="text-base font-bold text-[#071B68]">Manage All Assets in One Modal</h4>
-                  <p className="text-xs text-[#5D6B85] max-w-md mx-auto mt-1 mb-5">
+                <div className="text-center py-10 border-2 border-dashed border-[#E2E8F0] rounded-2xl bg-[#F8FDFF]">
+                  <ImageIcon size={44} className="text-[#147D85] mx-auto mb-3" />
+                  <h4 className="text-base font-bold text-[#102344]">Manage All Assets in One Modal</h4>
+                  <p className="text-xs text-[#64748B] max-w-md mx-auto mt-1 mb-5">
                     Filter assets by clinical departments (Dental, Skin, Hair, About Hospital, Infrastructure), upload new photography, or copy direct image URLs.
                   </p>
                   <button
@@ -937,7 +1025,7 @@ function WebsiteContentStudio() {
                       setMediaModalCategory("All");
                       setShowMediaModal(true);
                     }}
-                    className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-[#087FBA] bg-white px-5 py-2.5 text-xs font-bold text-[#087FBA] hover:bg-[#EFFBFC] transition shadow-2xs"
+                    className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-[#147D85] bg-white px-5 py-2.5 text-xs font-bold text-[#147D85] hover:bg-[#EFF8F8] transition shadow-2xs"
                   >
                     <ImageIcon size={14} />
                     <span>Launch Media Asset Manager</span>
@@ -972,8 +1060,8 @@ export default function WebsiteContentManagerPage() {
     <Suspense
       fallback={
         <div className="min-h-[80vh] bg-[#F8FDFF] p-12 flex flex-col items-center justify-center gap-3">
-          <Loader2 size={32} className="animate-spin text-[#087FBA]" />
-          <p className="text-xs font-bold text-[#071B68]">Loading NALVIN HOSPITAL Website Content Studio...</p>
+          <Loader2 size={32} className="animate-spin text-[#147D85]" />
+          <p className="text-xs font-bold text-[#102344]">Loading NALVIN HOSPITAL Website Content Studio...</p>
         </div>
       }
     >

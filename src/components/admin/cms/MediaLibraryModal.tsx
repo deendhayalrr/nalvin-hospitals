@@ -97,7 +97,12 @@ export default function MediaLibraryModal({
 
   const handleDelete = async (item: WebsiteMediaItem) => {
     if (!confirm(`Are you sure you want to delete "${item.title}"?`)) return;
-    await deleteWebsiteMedia(item.id, item.storage_path);
+    setUploadError(null);
+    const res = await deleteWebsiteMedia(item.id, item.storage_path, item.public_url);
+    if (!res.success) {
+      setUploadError(res.error || "Failed to delete media item.");
+      return;
+    }
     loadMedia();
   };
 
@@ -113,23 +118,23 @@ export default function MediaLibraryModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#071B68]/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#147D85]/60 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="relative flex flex-col max-h-[92vh] max-w-5xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-[#DCE8F0]"
+        className="relative flex flex-col max-h-[92vh] max-w-5xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-[#E2E8F0]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between p-5 sm:p-6 border-b border-[#DCE8F0] bg-[#F8FDFF]">
+        <div className="flex items-center justify-between p-5 sm:p-6 border-b border-[#E2E8F0] bg-[#F8FDFF]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#10C6C1]" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#087FBA]">
+              <span className="h-2 w-2 rounded-full bg-[#42B89A]" />
+              <span className="text-xs font-bold uppercase tracking-wider text-[#147D85]">
                 NALVIN HOSPITAL Media Asset Repository
               </span>
             </div>
-            <h3 className="text-lg sm:text-xl font-extrabold text-[#071B68] mt-0.5">
+            <h3 className="text-lg sm:text-xl font-extrabold text-[#102344] mt-0.5">
               Website Media Library
             </h3>
           </div>
@@ -147,16 +152,16 @@ export default function MediaLibraryModal({
               type="button"
               disabled={uploading}
               onClick={() => fileInputRef.current?.click()}
-              className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#071B68] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#087FBA] disabled:opacity-50 shadow-xs"
+              className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#147D85] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0F646B] disabled:opacity-50 shadow-xs"
             >
               {uploading ? (
                 <>
-                  <Loader2 size={14} className="animate-spin text-[#10C6C1]" />
+                  <Loader2 size={14} className="animate-spin text-[#42B89A]" />
                   <span>Uploading...</span>
                 </>
               ) : (
                 <>
-                  <Upload size={14} className="text-[#10C6C1]" />
+                  <Upload size={14} className="text-[#42B89A]" />
                   <span>Upload Images</span>
                 </>
               )}
@@ -165,7 +170,7 @@ export default function MediaLibraryModal({
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer rounded-full p-2 text-[#5D6B85] hover:bg-slate-100 hover:text-[#071B68] transition"
+              className="cursor-pointer rounded-full p-2 text-[#64748B] hover:bg-slate-100 hover:text-[#102344] transition"
             >
               <X size={20} />
             </button>
@@ -173,25 +178,25 @@ export default function MediaLibraryModal({
         </div>
 
         {/* Search & Category Filter Bar */}
-        <div className="p-4 sm:p-5 border-b border-[#DCE8F0] bg-white flex flex-col sm:flex-row items-center gap-3">
+        <div className="p-4 sm:p-5 border-b border-[#E2E8F0] bg-white flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5D6B85]" />
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748B]" />
             <input
               type="text"
               placeholder="Search images by title..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && loadMedia()}
-              className="w-full rounded-xl border border-[#DCE8F0] bg-white py-2 pl-9 pr-4 text-xs text-[#071B68] placeholder:text-[#8896AB] focus:border-[#087FBA] focus:outline-hidden"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-white py-2 pl-9 pr-4 text-xs text-[#102344] placeholder:text-[#8896AB] focus:border-[#147D85] focus:outline-hidden"
             />
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <Filter size={14} className="text-[#087FBA] shrink-0" />
+            <Filter size={14} className="text-[#147D85] shrink-0" />
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value as any)}
-              className="w-full sm:w-auto rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-semibold text-[#071B68] focus:border-[#087FBA] focus:outline-hidden"
+              className="w-full sm:w-auto rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#102344] focus:border-[#147D85] focus:outline-hidden"
             >
               {CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -212,22 +217,22 @@ export default function MediaLibraryModal({
         <div className="flex-1 overflow-y-auto p-5 sm:p-6">
           {loading ? (
             <div className="p-16 text-center">
-              <Loader2 size={32} className="animate-spin text-[#087FBA] mx-auto mb-3" />
-              <p className="text-xs font-bold text-[#071B68]">Loading Media Library assets...</p>
+              <Loader2 size={32} className="animate-spin text-[#147D85] mx-auto mb-3" />
+              <p className="text-xs font-bold text-[#102344]">Loading Media Library assets...</p>
             </div>
           ) : mediaList.length === 0 ? (
-            <div className="p-16 text-center border-2 border-dashed border-[#DCE8F0] rounded-2xl">
-              <ImageIcon size={36} className="text-[#087FBA] mx-auto mb-3" />
-              <h4 className="text-base font-bold text-[#071B68]">No images in this category</h4>
-              <p className="text-xs text-[#5D6B85] mt-1 max-w-sm mx-auto">
+            <div className="p-16 text-center border-2 border-dashed border-[#E2E8F0] rounded-2xl">
+              <ImageIcon size={36} className="text-[#147D85] mx-auto mb-3" />
+              <h4 className="text-base font-bold text-[#102344]">No images in this category</h4>
+              <p className="text-xs text-[#64748B] mt-1 max-w-sm mx-auto">
                 Upload image assets here to use them across homepage hero, services, about, and facility sections.
               </p>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="mt-4 cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#071B68] px-5 py-2 text-xs font-bold text-white hover:bg-[#087FBA] transition"
+                className="mt-4 cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#147D85] px-5 py-2 text-xs font-bold text-white hover:bg-[#0F646B] transition"
               >
-                <Upload size={14} className="text-[#10C6C1]" />
+                <Upload size={14} className="text-[#42B89A]" />
                 <span>Upload First Image</span>
               </button>
             </div>
@@ -236,7 +241,7 @@ export default function MediaLibraryModal({
               {mediaList.map((item) => (
                 <div
                   key={item.id}
-                  className="group relative flex flex-col rounded-2xl border border-[#DCE8F0] bg-white overflow-hidden shadow-2xs hover:border-[#087FBA] transition"
+                  className="group relative flex flex-col rounded-2xl border border-[#E2E8F0] bg-white overflow-hidden shadow-2xs hover:border-[#147D85] transition"
                 >
                   <div className="relative aspect-[4/3] w-full bg-slate-100">
                     <SafeImage
@@ -246,23 +251,23 @@ export default function MediaLibraryModal({
                       className="object-cover"
                       sizes="220px"
                     />
-                    <span className="absolute top-2 left-2 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold text-[#071B68] shadow-2xs">
+                    <span className="absolute top-2 left-2 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold text-[#102344] shadow-2xs">
                       {item.category}
                     </span>
                   </div>
 
                   <div className="p-3 flex-1 flex flex-col justify-between">
                     <div>
-                      <p className="font-bold text-[#071B68] text-xs truncate" title={item.title}>
+                      <p className="font-bold text-[#102344] text-xs truncate" title={item.title}>
                         {item.title}
                       </p>
-                      <p className="text-[10px] text-[#5D6B85] mt-0.5">
+                      <p className="text-[10px] text-[#64748B] mt-0.5">
                         {item.file_size ? formatBytes(item.file_size) : "Standard"} •{" "}
                         {new Date(item.created_at).toLocaleDateString()}
                       </p>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between gap-1.5 pt-2 border-t border-[#DCE8F0]">
+                    <div className="mt-3 flex items-center justify-between gap-1.5 pt-2 border-t border-[#E2E8F0]">
                       {onSelectImage ? (
                         <button
                           type="button"
@@ -270,7 +275,7 @@ export default function MediaLibraryModal({
                             onSelectImage(item.public_url, item.alt_text || item.title);
                             onClose();
                           }}
-                          className="cursor-pointer flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-[#071B68] py-1.5 px-2 text-[11px] font-bold text-white hover:bg-[#087FBA] transition"
+                          className="cursor-pointer flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-[#147D85] py-1.5 px-2 text-[11px] font-bold text-white hover:bg-[#0F646B] transition"
                         >
                           <Check size={12} />
                           <span>Use</span>
@@ -279,7 +284,7 @@ export default function MediaLibraryModal({
                         <button
                           type="button"
                           onClick={() => handleCopy(item.public_url, item.id)}
-                          className="cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold text-[#087FBA] hover:underline"
+                          className="cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold text-[#147D85] hover:underline"
                         >
                           <Copy size={12} />
                           <span>{copiedId === item.id ? "Copied!" : "Copy"}</span>
@@ -290,9 +295,9 @@ export default function MediaLibraryModal({
                         type="button"
                         onClick={() => setCropTargetItem(item)}
                         title="Crop & create positioned derivative"
-                        className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#DCE8F0] bg-white px-2 py-1 text-[11px] font-semibold text-[#071B68] hover:bg-[#EFFBFC] hover:border-[#087FBA] transition"
+                        className="cursor-pointer inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2 py-1 text-[11px] font-semibold text-[#102344] hover:bg-[#EFF8F8] hover:border-[#147D85] transition"
                       >
-                        <Crop size={12} className="text-[#087FBA]" />
+                        <Crop size={12} className="text-[#147D85]" />
                         <span>Crop</span>
                       </button>
 

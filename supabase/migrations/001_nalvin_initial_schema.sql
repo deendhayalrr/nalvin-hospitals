@@ -488,9 +488,6 @@ CREATE TRIGGER trg_enquiries_updated_at
 ALTER TABLE public.enquiries ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "Public can submit enquiries" ON public.enquiries;
-CREATE POLICY "Public can submit enquiries"
-  ON public.enquiries FOR INSERT
-  WITH CHECK (true);
 
 DROP POLICY IF EXISTS "Only active admins can view and manage enquiries" ON public.enquiries;
 CREATE POLICY "Only active admins can view and manage enquiries"

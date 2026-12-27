@@ -1,3 +1,4 @@
+import { createBrowserClient } from "@supabase/ssr";
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -22,20 +23,28 @@ export function isSupabaseConfigured(): boolean {
 
 /**
  * Retrieves the singleton Supabase client instance, or null if not configured.
+ * Uses @supabase/ssr createBrowserClient in browser contexts so auth sessions
+ * persist in standard sb-*-auth-token cookies for Next.js middleware.
  */
 export function getSupabaseClient(): SupabaseClient | null {
   if (!isSupabaseConfigured()) {
     return null;
   }
-  if (!clientInstance && supabaseUrl && supabaseAnonKey) {
-    clientInstance = createClient(supabaseUrl, supabaseAnonKey, {
+  if (typeof window !== "undefined") {
+    if (!clientInstance && supabaseUrl && supabaseAnonKey) {
+      clientInstance = createBrowserClient(supabaseUrl, supabaseAnonKey);
+    }
+    return clientInstance;
+  }
+  if (supabaseUrl && supabaseAnonKey) {
+    return createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
-        persistSession: true,
-        autoRefreshToken: true,
+        persistSession: false,
+        autoRefreshToken: false,
       },
     });
   }
-  return clientInstance;
+  return null;
 }
 
 /**

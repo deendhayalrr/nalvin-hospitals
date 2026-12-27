@@ -139,6 +139,27 @@ export interface HomepageCTAContent {
   backgroundImage?: string;
 }
 
+export type HomepageSectionKey =
+  | "hero"
+  | "doctor_spotlight"
+  | "about"
+  | "specialties"
+  | "treatments"
+  | "facilities"
+  | "why_nalvin"
+  | "gallery"
+  | "cta";
+
+export interface HomepageSectionConfigItem {
+  key: HomepageSectionKey;
+  label: string;
+  visible: boolean;
+}
+
+export interface HomepageLayoutContent {
+  sections: HomepageSectionConfigItem[];
+}
+
 // ==========================================
 // 3. Module 3: About Us Page Models
 // ==========================================

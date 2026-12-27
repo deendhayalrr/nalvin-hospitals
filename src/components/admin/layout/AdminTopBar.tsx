@@ -75,7 +75,7 @@ export default function AdminTopBar({
 
   return (
     <header
-      className={`sticky top-0 z-30 flex h-18 items-center justify-between border-b border-[#E8E5DC] bg-white/95 px-4 sm:px-8 backdrop-blur-xs transition-all duration-300 ${
+      className={`sticky top-0 z-30 flex h-18 items-center justify-between border-b border-[#E2E8F0] bg-white/95 px-4 sm:px-8 backdrop-blur-xs transition-all duration-300 ${
         collapsed ? "lg:ml-20" : "lg:ml-64"
       }`}
     >
@@ -83,7 +83,7 @@ export default function AdminTopBar({
         <button
           type="button"
           onClick={onOpenMobileSidebar}
-          className="flex lg:hidden h-9 w-9 items-center justify-center rounded-md border border-[#E8E5DC] bg-[#F7F5EF] text-[#101E3A]"
+          className="flex lg:hidden h-9 w-9 items-center justify-center rounded-md border border-[#E2E8F0] bg-[#F1F5F9] text-[#102344] hover:border-[#147D85] hover:text-[#147D85] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#147D85]/40"
           title="Open Navigation"
         >
           <Menu size={18} />
@@ -92,7 +92,7 @@ export default function AdminTopBar({
         <div>
           <nav
             aria-label="Breadcrumb"
-            className="hidden sm:flex items-center gap-1.5 text-[11px] font-semibold text-[#26354A]/70"
+            className="hidden sm:flex items-center gap-1.5 text-[11px] font-semibold text-[#64748B]"
           >
             <span>NALVIN Admin</span>
             <ChevronRight size={12} />
@@ -100,7 +100,7 @@ export default function AdminTopBar({
             <ChevronRight size={12} />
             <span className="text-[#147D85]">{pageTitle}</span>
           </nav>
-          <h1 className="text-base sm:text-lg font-bold text-[#101E3A]">{pageTitle}</h1>
+          <h1 className="text-base sm:text-lg font-bold text-[#102344]">{pageTitle}</h1>
         </div>
       </div>
 
@@ -109,18 +109,18 @@ export default function AdminTopBar({
           href={publicWebsiteUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-[#E8E5DC] bg-[#F7F5EF] px-3.5 py-2 text-xs font-bold text-[#101E3A] hover:border-[#147D85] transition-colors"
+          className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-3.5 py-2 text-xs font-bold text-[#102344] hover:border-[#147D85] hover:bg-[#EFF8F8] hover:text-[#147D85] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#147D85]/40"
         >
           <span>Public Site</span>
           <ExternalLink size={13} />
         </a>
 
-        <div className="flex items-center gap-2.5 rounded-md border border-[#E8E5DC] bg-[#F7F5EF] px-3 py-1.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded bg-[#101E3A] text-[11px] font-bold text-white">
+        <div className="flex items-center gap-2.5 rounded-md border border-[#E2E8F0] bg-[#F7FAFC] px-3 py-1.5">
+          <div className="flex h-7 w-7 items-center justify-center rounded bg-[#102344] text-[11px] font-bold text-white">
             {initials}
           </div>
           <div className="hidden md:block">
-            <p className="text-xs font-bold text-[#101E3A] leading-none">{adminEmail}</p>
+            <p className="text-xs font-bold text-[#17243B] leading-none">{adminEmail}</p>
             <p className="mt-0.5 flex items-center gap-1 text-[10px] font-semibold text-[#147D85]">
               <ShieldCheck size={11} />
               <span>Authorized Admin</span>

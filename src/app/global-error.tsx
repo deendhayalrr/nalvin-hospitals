@@ -36,8 +36,8 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             textAlign: "center",
             padding: "36px 28px",
             borderRadius: "20px",
-            border: "1px solid #DCE8F0",
-            backgroundColor: "#F8FDFF",
+            border: "1px solid #E2E8F0",
+            backgroundColor: "#F7FAFC",
             boxShadow: "0 4px 20px rgba(7, 27, 104, 0.06)",
           }}
         >
@@ -47,8 +47,8 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
               height: "60px",
               margin: "0 auto 20px",
               borderRadius: "16px",
-              backgroundColor: "#EFFBFC",
-              color: "#087FBA",
+              backgroundColor: "#EFF8F8",
+              color: "#147D85",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -63,7 +63,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             style={{
               fontSize: "22px",
               fontWeight: 800,
-              color: "#071B68",
+              color: "#102344",
               margin: "0 0 10px",
             }}
           >
@@ -72,7 +72,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
           <p
             style={{
               fontSize: "14px",
-              color: "#5D6B85",
+              color: "#64748B",
               lineHeight: 1.6,
               margin: "0 0 24px",
             }}
@@ -100,7 +100,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
               style={{
                 padding: "12px 24px",
                 borderRadius: "9999px",
-                backgroundColor: "#071B68",
+                backgroundColor: "#102344",
                 color: "#FFFFFF",
                 fontWeight: 700,
                 fontSize: "14px",
@@ -117,10 +117,10 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
                 padding: "11px 24px",
                 borderRadius: "9999px",
                 backgroundColor: "#FFFFFF",
-                color: "#071B68",
+                color: "#102344",
                 fontWeight: 700,
                 fontSize: "13px",
-                border: "1px solid #DCE8F0",
+                border: "1px solid #E2E8F0",
                 textDecoration: "none",
                 display: "inline-block",
               }}
@@ -133,9 +133,9 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
             style={{
               marginTop: "24px",
               paddingTop: "16px",
-              borderTop: "1px solid #DCE8F0",
+              borderTop: "1px solid #E2E8F0",
               fontSize: "12px",
-              color: "#5D6B85",
+              color: "#64748B",
               margin: "24px 0 0",
             }}
           >

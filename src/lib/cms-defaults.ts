@@ -15,6 +15,7 @@ import {
   HomepageFacilitiesContent,
   HomepageJourneyContent,
   HomepageCTAContent,
+  HomepageLayoutContent,
   AboutHeroContent,
   AboutFounderContent,
   AboutStoryContent,
@@ -226,7 +227,21 @@ export const DEFAULT_HOMEPAGE_CTA: HomepageCTAContent = {
   primaryBtnText: "Send an Enquiry",
   primaryBtnHref: "/contact",
   secondaryBtnText: "View Specialities",
-  secondaryBtnHref: "/services",
+  secondaryBtnHref: "/treatments",
+};
+
+export const DEFAULT_HOMEPAGE_LAYOUT: HomepageLayoutContent = {
+  sections: [
+    { key: "hero", label: "Hero Banner", visible: true },
+    { key: "doctor_spotlight", label: "Dr. M. Venkatesh Spotlight", visible: true },
+    { key: "about", label: "Hospital Introduction", visible: true },
+    { key: "specialties", label: "Orthopaedic Specialities", visible: true },
+    { key: "treatments", label: "Treatment Highlights", visible: true },
+    { key: "facilities", label: "Facilities Preview", visible: true },
+    { key: "why_nalvin", label: "Why Choose NALVIN HOSPITAL", visible: true },
+    { key: "gallery", label: "Hospital Gallery Preview", visible: true },
+    { key: "cta", label: "Contact & Enquiry CTA", visible: true },
+  ],
 };
 
 export const DEFAULT_ABOUT_HERO: AboutHeroContent = {

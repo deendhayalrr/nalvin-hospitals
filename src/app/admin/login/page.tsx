@@ -209,6 +209,19 @@ function AdminLoginForm() {
           // Account authenticated in Supabase, but NOT authorized in admin_users table
           await signOutAdmin();
 
+          if (serverCheck.connectionError) {
+            setErrorDetails({
+              category: "network",
+              title: "Supabase Connection Failure",
+              message:
+                serverCheck.error ||
+                "Unable to establish a connection from the Next.js server to Supabase.",
+              suggestion:
+                "Verify outbound network access from the Next.js server and confirm NEXT_PUBLIC_SUPABASE_URL in .env.local.",
+            });
+            return;
+          }
+
           if (serverCheck.tableMissing) {
             setErrorDetails({
               category: "network",
@@ -216,7 +229,7 @@ function AdminLoginForm() {
               message:
                 "The 'admin_users' authorization table has not been initialized in Supabase yet.",
               suggestion:
-                "Open your Supabase Dashboard -> SQL Editor and execute the provided 'supabase-admin-schema.sql' script to enable administrator access control.",
+                "Open your Supabase Dashboard -> SQL Editor and execute 'supabase/migrations/001_nalvin_initial_schema.sql' to enable administrator access control.",
             });
             return;
           }
@@ -242,12 +255,6 @@ function AdminLoginForm() {
             suggestion: `To grant admin access to "${cleanEmail}", open Supabase SQL Editor and execute: SELECT public.authorize_admin_user('${cleanEmail}');`,
           });
           return;
-        }
-
-        // Set session cookie for Next.js middleware detection
-        if (typeof document !== "undefined") {
-          document.cookie =
-            "nalvin_admin_token=active; path=/; max-age=86400; SameSite=Lax";
         }
 
         router.push("/admin/dashboard");
@@ -294,7 +301,7 @@ function AdminLoginForm() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#F7F5EF] px-4 py-8 overflow-x-hidden">
+    <div className="min-h-screen flex flex-col justify-between bg-[#F7FAFC] px-4 py-8 overflow-x-hidden">
       {/* Top Header */}
       <header className="container max-w-5xl flex items-center justify-between py-3">
         <div className="relative h-12 w-44">
@@ -321,7 +328,7 @@ function AdminLoginForm() {
       <main className="w-full max-w-md mx-auto my-auto py-8">
         {!configured && <SupabaseSetupBanner configured={false} />}
 
-        <div className="p-8 sm:p-10 bg-white border border-[#E8E5DC] rounded-xl shadow-sm">
+        <div className="p-8 sm:p-10 bg-white border border-[#E2E8F0] rounded-xl shadow-sm">
           <div className="text-center">
             <div className="inline-flex items-center gap-1.5 rounded bg-[#DCECE8] px-3 py-1 text-xs font-bold text-[#147D85]">
               <ShieldCheck size={14} />
@@ -378,7 +385,7 @@ function AdminLoginForm() {
                   placeholder="admin@nalvinhospital.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-md border border-[#E8E5DC] bg-white py-2.5 pl-10 pr-4 text-sm text-[#101E3A] placeholder:text-[#26354A]/45 focus:border-[#147D85] focus:outline-none"
+                  className="w-full rounded-md border border-[#E2E8F0] bg-white py-2.5 pl-10 pr-4 text-sm text-[#17243B] placeholder:text-[#64748B] focus:border-[#147D85] focus:outline-none focus:ring-2 focus:ring-[#147D85]/20"
                 />
               </div>
             </div>
@@ -402,7 +409,7 @@ function AdminLoginForm() {
                   placeholder="••••••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-md border border-[#E8E5DC] bg-white py-2.5 pl-10 pr-11 text-sm text-[#101E3A] placeholder:text-[#26354A]/45 focus:border-[#147D85] focus:outline-none"
+                  className="w-full rounded-md border border-[#E2E8F0] bg-white py-2.5 pl-10 pr-11 text-sm text-[#17243B] placeholder:text-[#64748B] focus:border-[#147D85] focus:outline-none focus:ring-2 focus:ring-[#147D85]/20"
                 />
                 <button
                   type="button"
@@ -434,7 +441,7 @@ function AdminLoginForm() {
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-[#E8E5DC] text-center text-[11px] text-[#26354A]/70">
+          <div className="mt-6 pt-5 border-t border-[#E2E8F0] text-center text-[11px] text-[#64748B]">
             <p>Protected Healthcare Admin Portal. Authorized personnel only.</p>
           </div>
         </div>
@@ -451,7 +458,7 @@ export default function AdminLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#F7F5EF]">
+        <div className="min-h-screen flex items-center justify-center bg-[#F7FAFC]">
           <Loader2 size={32} className="animate-spin text-[#147D85]" />
         </div>
       }

@@ -5,14 +5,12 @@ import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { useCMSSection } from "@/lib/useCMS";
 import * as defaults from "@/lib/cms-defaults";
-import { ContactInfoContent, FooterSettingsContent } from "@/types/cms";
+import { ContactInfoContent, FooterSettingsContent, SocialMediaContent } from "@/types/cms";
 import { HOSPITAL_INFO } from "@/lib/hospital-info";
 
 const exploreLinks = [
   { label: "Home", href: "/" },
   { label: "About Hospital", href: "/about" },
-  { label: "Doctors", href: "/doctors" },
-  { label: "Hospital Facilities", href: "/facilities" },
   { label: "Visual Gallery", href: "/gallery" },
   { label: "Privacy Policy", href: "/privacy-policy" },
 ];
@@ -25,6 +23,16 @@ const specialityLinks = [
   { label: "Knee Replacement Surgery", href: "/treatments/knee-replacement-surgery" },
 ];
 
+function isSafeHttpsUrl(raw?: string): boolean {
+  if (!raw || !raw.trim()) return false;
+  try {
+    const u = new URL(raw.trim());
+    return u.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const contact = useCMSSection<ContactInfoContent>("contact_info", defaults.DEFAULT_CONTACT_INFO);
@@ -32,6 +40,10 @@ export default function Footer() {
     "footer_settings",
     defaults.DEFAULT_FOOTER_SETTINGS
   );
+  const social = useCMSSection<SocialMediaContent>("social_media", defaults.DEFAULT_SOCIAL_MEDIA);
+  const activeSocialLinks = (social.links || [])
+    .filter((l) => l.isActive && isSafeHttpsUrl(l.url))
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const primaryPhone =
     contact.phoneNumbers?.find((p) => p.isPrimary && p.isActive) ||
@@ -41,20 +53,21 @@ export default function Footer() {
     contact.emails?.[0];
   const hasAddress = Boolean(contact.address || contact.city || contact.state);
 
+  const brandLogoUrl =
+    footerSettings.brand?.logoUrl && footerSettings.brand.logoUrl.trim()
+      ? footerSettings.brand.logoUrl.trim()
+      : "/images/nalvin-hospital-logo.png";
+
   return (
-    <footer className="bg-[#101E3A] text-white border-t border-[#147D85]/30">
+    <footer className="bg-[#F8FAFC] text-[#475569] border-t border-[#E5E7EB]">
       <div className="container-editorial py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link
-              href="/"
-              className="inline-block rounded-md bg-white px-4 py-2.5"
-              aria-label="NALVIN HOSPITAL"
-            >
+            <Link href="/" className="inline-block" aria-label="NALVIN HOSPITAL">
               <div className="relative h-12 w-44">
                 <Image
-                  src="/images/nalvin-hospital-logo.png"
+                  src={brandLogoUrl}
                   alt="NALVIN HOSPITAL – CARE • COMPASSION • CURE"
                   fill
                   className="object-contain object-left"
@@ -63,11 +76,11 @@ export default function Footer() {
               </div>
             </Link>
 
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#42B89A]">
-              {HOSPITAL_INFO.tagline}
+            <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#147D85]">
+              {footerSettings.brand?.tagline || HOSPITAL_INFO.tagline}
             </p>
 
-            <p className="text-sm leading-relaxed text-[#DCECE8]/85 max-w-sm">
+            <p className="text-sm leading-relaxed text-[#475569] max-w-sm">
               {footerSettings.description?.mainText ||
                 "NALVIN HOSPITAL — Dedicated orthopaedic trauma, arthroscopic, and joint replacement care led by Dr. M. Venkatesh (MS Ortho)."}
             </p>
@@ -75,15 +88,15 @@ export default function Footer() {
 
           {/* Explore Column */}
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#C59B62]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#101E3A]">
               Hospital
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#DCECE8]/85">
+            <ul className="space-y-2.5 text-sm text-[#475569]">
               {exploreLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="hover:text-[#42B89A] transition-colors"
+                    className="inline-block hover:text-[#147D85] hover:translate-x-0.5 transition-all duration-150"
                   >
                     {link.label}
                   </Link>
@@ -94,15 +107,15 @@ export default function Footer() {
 
           {/* Specialities Column */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#C59B62]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#101E3A]">
               Orthopaedic Specialities
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#DCECE8]/85">
+            <ul className="space-y-2.5 text-sm text-[#475569]">
               {specialityLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="hover:text-[#42B89A] transition-colors"
+                    className="inline-block hover:text-[#147D85] hover:translate-x-0.5 transition-all duration-150"
                   >
                     {link.label}
                   </Link>
@@ -113,14 +126,14 @@ export default function Footer() {
 
           {/* Contact Column */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#C59B62]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#101E3A]">
               Contact &amp; Enquiries
             </h3>
 
-            <div className="space-y-3 text-sm text-[#DCECE8]/85">
+            <div className="space-y-3 text-sm text-[#475569]">
               {hasAddress && (
                 <div className="flex items-start gap-2.5">
-                  <MapPin size={16} className="text-[#42B89A] shrink-0 mt-0.5" />
+                  <MapPin size={16} className="text-[#147D85] shrink-0 mt-0.5" />
                   <span>
                     {contact.address ||
                       [contact.locality, contact.city, contact.state, contact.pincode]
@@ -133,9 +146,9 @@ export default function Footer() {
               {primaryPhone?.number && (
                 <a
                   href={`tel:${primaryPhone.raw || primaryPhone.number}`}
-                  className="flex items-center gap-2.5 hover:text-[#42B89A] transition-colors"
+                  className="flex items-center gap-2.5 text-[#101E3A] font-semibold hover:text-[#147D85] transition-colors"
                 >
-                  <Phone size={16} className="text-[#42B89A] shrink-0" />
+                  <Phone size={16} className="text-[#147D85] shrink-0" />
                   <span>{primaryPhone.number}</span>
                 </a>
               )}
@@ -143,15 +156,15 @@ export default function Footer() {
               {primaryEmail?.email && (
                 <a
                   href={`mailto:${primaryEmail.email}`}
-                  className="flex items-center gap-2.5 hover:text-[#42B89A] transition-colors"
+                  className="flex items-center gap-2.5 text-[#101E3A] font-semibold hover:text-[#147D85] transition-colors"
                 >
-                  <Mail size={16} className="text-[#42B89A] shrink-0" />
+                  <Mail size={16} className="text-[#147D85] shrink-0" />
                   <span>{primaryEmail.email}</span>
                 </a>
               )}
 
               {!hasAddress && !primaryPhone?.number && !primaryEmail?.email && (
-                <p className="text-xs text-[#DCECE8]/70 leading-relaxed">
+                <p className="text-xs text-[#64748B] leading-relaxed">
                   Hospital address and helpline details are managed through the Admin CMS. Use our enquiry page to reach our team.
                 </p>
               )}
@@ -159,28 +172,45 @@ export default function Footer() {
               <div className="pt-2">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-md border border-[#42B89A]/50 bg-[#147D85]/25 px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#147D85] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#147D85] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0F646B] transition-colors"
                 >
-                  <span>Contact &amp; Enquiry Form</span>
+                  <span>Contact Hospital</span>
                   <ArrowUpRight size={14} />
                 </Link>
               </div>
+
+              {activeSocialLinks.length > 0 && (
+                <div className="pt-2 flex flex-wrap gap-2">
+                  {activeSocialLinks.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.url.trim()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-semibold text-[#101E3A] hover:border-[#147D85] hover:text-[#147D85] transition-colors"
+                    >
+                      <span>{item.label || item.platform}</span>
+                      <ArrowUpRight size={12} />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Legal Bar */}
-      <div className="border-t border-white/10 bg-[#0A1429]">
-        <div className="container-editorial flex flex-col sm:flex-row items-center justify-between gap-3 py-5 text-xs text-[#DCECE8]/70">
-          <p>
+      {/* Bottom White Legal Bar */}
+      <div className="border-t border-[#E5E7EB] bg-white">
+        <div className="container-editorial flex flex-col sm:flex-row items-center justify-between gap-3 py-5 text-xs text-[#64748B]">
+          <p className="text-[#101E3A] font-medium">
             &copy; {currentYear} NALVIN HOSPITAL. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">
+            <Link href="/privacy-policy" className="hover:text-[#147D85] transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/contact" className="hover:text-white transition-colors">
+            <Link href="/contact" className="hover:text-[#147D85] transition-colors">
               Contact Us
             </Link>
           </div>

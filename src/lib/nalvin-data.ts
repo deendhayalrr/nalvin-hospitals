@@ -246,6 +246,90 @@ export const DEFAULT_FACILITIES: FacilityRecord[] = [
 ];
 
 // ---------------------------------------------------------------------------
+// Record Normalization & Validation Helpers
+// ---------------------------------------------------------------------------
+
+function normalizeImageUrl(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+function normalizeStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is string => typeof item === "string" && item.trim().length > 0);
+}
+
+function normalizeDoctor(raw: Partial<DoctorRecord>): DoctorRecord | null {
+  if (!raw.id || !raw.name || !raw.slug) return null;
+  return {
+    id: String(raw.id),
+    name: String(raw.name),
+    slug: String(raw.slug),
+    qualification: typeof raw.qualification === "string" ? raw.qualification : "",
+    specialities: normalizeStringArray(raw.specialities),
+    bio: typeof raw.bio === "string" ? raw.bio : null,
+    image_url: normalizeImageUrl(raw.image_url),
+    image_alt: typeof raw.image_alt === "string" ? raw.image_alt : null,
+    is_featured: Boolean(raw.is_featured),
+    display_order: typeof raw.display_order === "number" ? raw.display_order : 0,
+    is_published: Boolean(raw.is_published),
+    created_at: raw.created_at,
+    updated_at: raw.updated_at,
+  };
+}
+
+function normalizeDepartment(raw: Partial<DepartmentRecord>): DepartmentRecord | null {
+  if (!raw.id || !raw.name || !raw.slug) return null;
+  return {
+    id: String(raw.id),
+    name: String(raw.name),
+    slug: String(raw.slug),
+    tagline: typeof raw.tagline === "string" ? raw.tagline : null,
+    description: typeof raw.description === "string" ? raw.description : null,
+    image_url: normalizeImageUrl(raw.image_url),
+    image_alt: typeof raw.image_alt === "string" ? raw.image_alt : null,
+    display_order: typeof raw.display_order === "number" ? raw.display_order : 0,
+    is_published: Boolean(raw.is_published),
+    created_at: raw.created_at,
+    updated_at: raw.updated_at,
+  };
+}
+
+function normalizeTreatment(raw: Partial<TreatmentRecord>): TreatmentRecord | null {
+  if (!raw.id || !raw.title || !raw.slug) return null;
+  return {
+    id: String(raw.id),
+    department_id: typeof raw.department_id === "string" ? raw.department_id : null,
+    title: String(raw.title),
+    slug: String(raw.slug),
+    summary: typeof raw.summary === "string" ? raw.summary : null,
+    description: typeof raw.description === "string" ? raw.description : null,
+    highlights: normalizeStringArray(raw.highlights),
+    image_url: normalizeImageUrl(raw.image_url),
+    image_alt: typeof raw.image_alt === "string" ? raw.image_alt : null,
+    display_order: typeof raw.display_order === "number" ? raw.display_order : 0,
+    is_published: Boolean(raw.is_published),
+    created_at: raw.created_at,
+    updated_at: raw.updated_at,
+  };
+}
+
+function normalizeFacility(raw: Partial<FacilityRecord>): FacilityRecord | null {
+  if (!raw.id || !raw.title) return null;
+  return {
+    id: String(raw.id),
+    title: String(raw.title),
+    category: typeof raw.category === "string" ? raw.category : null,
+    description: typeof raw.description === "string" ? raw.description : null,
+    image_url: normalizeImageUrl(raw.image_url),
+    image_alt: typeof raw.image_alt === "string" ? raw.image_alt : null,
+    display_order: typeof raw.display_order === "number" ? raw.display_order : 0,
+    is_published: Boolean(raw.is_published),
+    created_at: raw.created_at,
+    updated_at: raw.updated_at,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Public Read Queries (Published Records Only)
 // ---------------------------------------------------------------------------
 
@@ -259,9 +343,17 @@ export async function getPublishedDoctors(): Promise<DoctorRecord[]> {
       .select("*")
       .eq("is_published", true)
       .order("display_order", { ascending: true });
-    if (error || !data || data.length === 0) return DEFAULT_DOCTORS;
-    return data as DoctorRecord[];
-  } catch {
+    if (error) {
+      console.warn("[Data] Error fetching published doctors:", error.message);
+      return DEFAULT_DOCTORS;
+    }
+    if (!data || data.length === 0) return DEFAULT_DOCTORS;
+    const normalized = data
+      .map((row) => normalizeDoctor(row as Partial<DoctorRecord>))
+      .filter((row): row is DoctorRecord => row !== null);
+    return normalized.length > 0 ? normalized : DEFAULT_DOCTORS;
+  } catch (err) {
+    console.warn("[Data] Unexpected error fetching doctors:", err);
     return DEFAULT_DOCTORS;
   }
 }
@@ -269,6 +361,16 @@ export async function getPublishedDoctors(): Promise<DoctorRecord[]> {
 export async function getPublishedDoctorBySlug(slug: string): Promise<DoctorRecord | null> {
   const doctors = await getPublishedDoctors();
   return doctors.find((d) => d.slug === slug) || null;
+}
+
+export async function getPublishedPrimaryDoctor(): Promise<DoctorRecord> {
+  const doctors = await getPublishedDoctors();
+  return (
+    doctors.find((d) => d.slug === "dr-m-venkatesh") ||
+    doctors.find((d) => d.is_featured) ||
+    doctors[0] ||
+    DEFAULT_DOCTORS[0]
+  );
 }
 
 export async function getPublishedDepartments(): Promise<DepartmentRecord[]> {
@@ -281,9 +383,17 @@ export async function getPublishedDepartments(): Promise<DepartmentRecord[]> {
       .select("*")
       .eq("is_published", true)
       .order("display_order", { ascending: true });
-    if (error || !data || data.length === 0) return DEFAULT_DEPARTMENTS;
-    return data as DepartmentRecord[];
-  } catch {
+    if (error) {
+      console.warn("[Data] Error fetching published departments:", error.message);
+      return DEFAULT_DEPARTMENTS;
+    }
+    if (!data || data.length === 0) return DEFAULT_DEPARTMENTS;
+    const normalized = data
+      .map((row) => normalizeDepartment(row as Partial<DepartmentRecord>))
+      .filter((row): row is DepartmentRecord => row !== null);
+    return normalized.length > 0 ? normalized : DEFAULT_DEPARTMENTS;
+  } catch (err) {
+    console.warn("[Data] Unexpected error fetching departments:", err);
     return DEFAULT_DEPARTMENTS;
   }
 }
@@ -303,9 +413,17 @@ export async function getPublishedTreatments(): Promise<TreatmentRecord[]> {
       .select("*")
       .eq("is_published", true)
       .order("display_order", { ascending: true });
-    if (error || !data || data.length === 0) return DEFAULT_TREATMENTS;
-    return data as TreatmentRecord[];
-  } catch {
+    if (error) {
+      console.warn("[Data] Error fetching published treatments:", error.message);
+      return DEFAULT_TREATMENTS;
+    }
+    if (!data || data.length === 0) return DEFAULT_TREATMENTS;
+    const normalized = data
+      .map((row) => normalizeTreatment(row as Partial<TreatmentRecord>))
+      .filter((row): row is TreatmentRecord => row !== null);
+    return normalized.length > 0 ? normalized : DEFAULT_TREATMENTS;
+  } catch (err) {
+    console.warn("[Data] Unexpected error fetching treatments:", err);
     return DEFAULT_TREATMENTS;
   }
 }
@@ -325,9 +443,17 @@ export async function getPublishedFacilities(): Promise<FacilityRecord[]> {
       .select("*")
       .eq("is_published", true)
       .order("display_order", { ascending: true });
-    if (error || !data || data.length === 0) return DEFAULT_FACILITIES;
-    return data as FacilityRecord[];
-  } catch {
+    if (error) {
+      console.warn("[Data] Error fetching published facilities:", error.message);
+      return DEFAULT_FACILITIES;
+    }
+    if (!data || data.length === 0) return DEFAULT_FACILITIES;
+    const normalized = data
+      .map((row) => normalizeFacility(row as Partial<FacilityRecord>))
+      .filter((row): row is FacilityRecord => row !== null);
+    return normalized.length > 0 ? normalized : DEFAULT_FACILITIES;
+  } catch (err) {
+    console.warn("[Data] Unexpected error fetching facilities:", err);
     return DEFAULT_FACILITIES;
   }
 }

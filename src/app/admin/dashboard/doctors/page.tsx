@@ -17,7 +17,7 @@ export default function AdminDoctorsPage() {
         { key: "qualification", label: "Qualification", type: "text", required: true, placeholder: "MS Ortho" },
         { key: "specialities", label: "Confirmed Specialities", type: "tags", placeholder: "Orthopaedic Trauma Surgery, Knee Arthroscopic Surgery" },
         { key: "bio", label: "Profile Summary", type: "textarea", placeholder: "Verified clinical overview" },
-        { key: "image_url", label: "Portrait Image URL", type: "text", placeholder: "Supabase Storage URL" },
+        { key: "image_url", label: "Doctor Photograph", type: "image", placeholder: "Supabase Storage URL" },
         { key: "display_order", label: "Display Order", type: "number" },
         { key: "is_featured", label: "Feature on Homepage", type: "checkbox" },
         { key: "is_published", label: "Published", type: "checkbox" },

@@ -17,13 +17,23 @@ const PLATFORMS: SocialPlatformType[] = [
   "Other",
 ];
 
+function isValidHttpsUrl(raw: string): boolean {
+  if (!raw.trim()) return true;
+  try {
+    const u = new URL(raw.trim());
+    return u.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export default function SocialEditor({ social, setSocial }: SocialEditorProps) {
   const handleAddPlatform = () => {
     const newItem: SocialMediaItem = {
       id: `soc-${Date.now()}`,
       platform: "Instagram",
       label: "Instagram",
-      url: "https://instagram.com/nalvinhospital",
+      url: "",
       icon: "Instagram",
       isActive: true,
       displayOrder: social.links.length + 1,
@@ -39,18 +49,18 @@ export default function SocialEditor({ social, setSocial }: SocialEditorProps) {
   };
 
   return (
-    <div className="card p-6 border border-[#DCE8F0] bg-white space-y-6">
+    <div className="card p-6 border border-[#E2E8F0] bg-white space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-bold text-[#071B68]">Social Media Links</h3>
-          <p className="text-xs text-[#5D6B85]">
+          <h3 className="text-lg font-bold text-[#102344]">Social Media Links</h3>
+          <p className="text-xs text-[#64748B]">
             Configure social media profiles. Active platforms automatically appear in the website footer.
           </p>
         </div>
         <button
           type="button"
           onClick={handleAddPlatform}
-          className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA]"
+          className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B]"
         >
           <Plus size={14} />
           <span>Add Platform</span>
@@ -61,11 +71,11 @@ export default function SocialEditor({ social, setSocial }: SocialEditorProps) {
         {social.links.map((link, idx) => (
           <div
             key={link.id}
-            className="p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+            className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
           >
             <div className="grid gap-3 sm:grid-cols-3 flex-1 w-full">
               <div>
-                <label className="text-[11px] font-bold text-[#071B68]">Platform</label>
+                <label className="text-[11px] font-bold text-[#102344]">Platform</label>
                 <select
                   value={link.platform}
                   onChange={(e) => {
@@ -75,7 +85,7 @@ export default function SocialEditor({ social, setSocial }: SocialEditorProps) {
                     list[idx].label = val;
                     setSocial({ ...social, links: list });
                   }}
-                  className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs font-bold text-[#071B68]"
+                  className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-bold text-[#102344]"
                 >
                   {PLATFORMS.map((p) => (
                     <option key={p} value={p}>
@@ -86,7 +96,7 @@ export default function SocialEditor({ social, setSocial }: SocialEditorProps) {
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#071B68]">Display Label</label>
+                <label className="text-[11px] font-bold text-[#102344]">Display Label</label>
                 <input
                   type="text"
                   value={link.label}
@@ -95,12 +105,12 @@ export default function SocialEditor({ social, setSocial }: SocialEditorProps) {
                     list[idx].label = e.target.value;
                     setSocial({ ...social, links: list });
                   }}
-                  className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#102344]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[#071B68]">Profile URL</label>
+                <label className="text-[11px] font-bold text-[#102344]">Profile URL (HTTPS only)</label>
                 <input
                   type="url"
                   placeholder="https://..."
@@ -110,13 +120,20 @@ export default function SocialEditor({ social, setSocial }: SocialEditorProps) {
                     list[idx].url = e.target.value;
                     setSocial({ ...social, links: list });
                   }}
-                  className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#071B68]"
+                  className={`mt-1 w-full rounded-lg border bg-white px-2.5 py-1.5 text-xs text-[#102344] ${
+                    isValidHttpsUrl(link.url) ? "border-[#E2E8F0]" : "border-red-300"
+                  }`}
                 />
+                {!isValidHttpsUrl(link.url) && (
+                  <p className="mt-1 text-[10px] font-semibold text-red-600">
+                    Only valid https:// URLs are permitted publicly.
+                  </p>
+                )}
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <label className="flex items-center gap-1.5 text-xs text-[#071B68] cursor-pointer">
+              <label className="flex items-center gap-1.5 text-xs text-[#102344] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={link.isActive}
@@ -134,7 +151,7 @@ export default function SocialEditor({ social, setSocial }: SocialEditorProps) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#087FBA] hover:text-[#071B68] p-1"
+                  className="text-[#147D85] hover:text-[#102344] p-1"
                   title="Test link"
                 >
                   <ExternalLink size={14} />

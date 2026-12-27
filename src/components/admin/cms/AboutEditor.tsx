@@ -149,7 +149,7 @@ export default function AboutEditor({
   return (
     <div className="space-y-6">
       {/* Sub-tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#DCE8F0] pb-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#E2E8F0] pb-3">
         {[
           { id: "hero", label: "A. About Hero" },
           { id: "founder", label: "B. Founder Profile Management" },
@@ -166,8 +166,8 @@ export default function AboutEditor({
             onClick={() => setActiveTab(tab.id as any)}
             className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition ${
               activeTab === tab.id
-                ? "bg-[#071B68] text-white shadow-xs"
-                : "bg-white text-[#5D6B85] hover:bg-[#EFFBFC] hover:text-[#071B68] border border-[#DCE8F0]"
+                ? "bg-[#147D85] text-white shadow-xs"
+                : "bg-white text-[#64748B] hover:bg-[#EFF8F8] hover:text-[#102344] border border-[#E2E8F0]"
             }`}
           >
             {tab.label}
@@ -177,47 +177,47 @@ export default function AboutEditor({
 
       {/* A. ABOUT HERO */}
       {activeTab === "hero" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
-          <h3 className="text-lg font-bold text-[#071B68]">About Page Hero Banner</h3>
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
+          <h3 className="text-lg font-bold text-[#102344]">About Page Hero Banner</h3>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Eyebrow</label>
+              <label className="text-xs font-bold text-[#102344]">Eyebrow</label>
               <input
                 type="text"
                 value={hero.eyebrow}
                 onChange={(e) => setHero({ ...hero, eyebrow: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Subtitle</label>
+              <label className="text-xs font-bold text-[#102344]">Subtitle</label>
               <input
                 type="text"
                 value={hero.subtitle}
                 onChange={(e) => setHero({ ...hero, subtitle: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Main Heading</label>
+            <label className="text-xs font-bold text-[#102344]">Main Heading</label>
             <input
               type="text"
               value={hero.heading}
               onChange={(e) => setHero({ ...hero, heading: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-sm font-bold text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-sm font-bold text-[#102344]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Description</label>
+            <label className="text-xs font-bold text-[#102344]">Description</label>
             <textarea
               rows={3}
               value={hero.description}
               onChange={(e) => setHero({ ...hero, description: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-3 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs text-[#102344]"
             />
           </div>
 
@@ -237,15 +237,15 @@ export default function AboutEditor({
       {/* B. FOUNDER PROFILE MANAGEMENT */}
       {activeTab === "founder" && (
         <div className="space-y-6">
-          <div className="card p-6 border border-[#DCE8F0] bg-white space-y-6">
+          <div className="card p-6 border border-[#E2E8F0] bg-white space-y-6">
             {/* Module Header Bar */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DCE8F0]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#10C6C1]" />
-                  <h3 className="text-lg font-bold text-[#071B68]">Founder Profile Management</h3>
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#42B89A]" />
+                  <h3 className="text-lg font-bold text-[#102344]">Founder Profile Management</h3>
                 </div>
-                <p className="text-xs text-[#5D6B85] mt-1">
+                <p className="text-xs text-[#64748B] mt-1">
                   Manage the prominent hospital founder section displayed on the About page.
                 </p>
               </div>
@@ -266,13 +266,13 @@ export default function AboutEditor({
             </div>
 
             {/* Display Order / Placement Notice */}
-            <div className="rounded-2xl border border-blue-200 bg-[#EFFBFC] p-4 text-xs text-[#071B68] flex items-start gap-3">
-              <span className="font-extrabold text-[#087FBA] shrink-0 mt-0.5">Placement:</span>
+            <div className="rounded-2xl border border-blue-200 bg-[#EFF8F8] p-4 text-xs text-[#102344] flex items-start gap-3">
+              <span className="font-extrabold text-[#147D85] shrink-0 mt-0.5">Placement:</span>
               <div className="space-y-1">
                 <p className="font-semibold">
                   Displayed at the very top of the public About page, immediately below the Hero Banner and above &ldquo;How We Began&rdquo;.
                 </p>
-                <p className="text-[#5D6B85] text-[11px]">
+                <p className="text-[#64748B] text-[11px]">
                   When enabled, public visitors immediately see Dr. M. Venkatesh&apos;s leadership introduction upon landing on the About page.
                 </p>
               </div>
@@ -281,29 +281,29 @@ export default function AboutEditor({
             {/* Section Headings */}
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="text-xs font-bold text-[#071B68]">Section Eyebrow</label>
+                <label className="text-xs font-bold text-[#102344]">Section Eyebrow</label>
                 <input
                   type="text"
                   value={founder.sectionEyebrow}
                   onChange={(e) => setFounder({ ...founder, sectionEyebrow: e.target.value })}
                   placeholder="Leadership & Vision"
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#071B68]">Section Heading</label>
+                <label className="text-xs font-bold text-[#102344]">Section Heading</label>
                 <input
                   type="text"
                   value={founder.sectionHeading}
                   onChange={(e) => setFounder({ ...founder, sectionHeading: e.target.value })}
                   placeholder="Our Founder"
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#071B68]">
+                <label className="text-xs font-bold text-[#102344]">
                   Optional Subheading
                 </label>
                 <input
@@ -311,37 +311,37 @@ export default function AboutEditor({
                   value={founder.sectionSubheading || ""}
                   onChange={(e) => setFounder({ ...founder, sectionSubheading: e.target.value })}
                   placeholder="Care • Compassion • Cure"
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
               </div>
             </div>
 
             {/* Founder Personal & Professional Information */}
-            <div className="grid gap-4 sm:grid-cols-2 pt-2 border-t border-[#DCE8F0]">
+            <div className="grid gap-4 sm:grid-cols-2 pt-2 border-t border-[#E2E8F0]">
               <div>
-                <label className="text-xs font-bold text-[#071B68]">Founder Name *</label>
+                <label className="text-xs font-bold text-[#102344]">Founder Name *</label>
                 <input
                   type="text"
                   value={founder.founderName}
                   onChange={(e) => setFounder({ ...founder, founderName: e.target.value })}
                   placeholder="Dr. M. Venkatesh"
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
                 />
-                <span className="text-[10px] text-[#5D6B85] mt-0.5 block">
+                <span className="text-[10px] text-[#64748B] mt-0.5 block">
                   Official name displayed prominently on the About page.
                 </span>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#071B68]">Founder Designation *</label>
+                <label className="text-xs font-bold text-[#102344]">Founder Designation *</label>
                 <input
                   type="text"
                   value={founder.founderDesignation}
                   onChange={(e) => setFounder({ ...founder, founderDesignation: e.target.value })}
                   placeholder="Founder"
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
                 />
-                <span className="text-[10px] text-[#5D6B85] mt-0.5 block">
+                <span className="text-[10px] text-[#64748B] mt-0.5 block">
                   Designation badge (e.g. Founder • NALVIN HOSPITAL & RRK Hospitals).
                 </span>
               </div>
@@ -350,10 +350,10 @@ export default function AboutEditor({
             {/* Founder Statement */}
             <div className="space-y-1 pt-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-[#071B68]">
+                <label className="text-xs font-bold text-[#102344]">
                   Founder Statement / Quote *
                 </label>
-                <span className="text-[10px] text-[#087FBA] font-semibold">
+                <span className="text-[10px] text-[#147D85] font-semibold">
                   Primary vision quote
                 </span>
               </div>
@@ -362,16 +362,16 @@ export default function AboutEditor({
                 value={founder.founderStatement}
                 onChange={(e) => setFounder({ ...founder, founderStatement: e.target.value })}
                 placeholder="Dr. M. Venkatesh is the Founder of NALVIN HOSPITAL and RRK Hospitals, driven by a commitment to patient-centred and ethical healthcare."
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-3 text-xs text-[#071B68] leading-relaxed"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs text-[#102344] leading-relaxed"
               />
-              <span className="text-[10px] text-[#5D6B85] block">
+              <span className="text-[10px] text-[#64748B] block">
                 Highlighted as a dedicated quotation statement block on the public About page.
               </span>
             </div>
 
             {/* Additional Bio (Optional) */}
             <div className="space-y-1">
-              <label className="text-xs font-bold text-[#071B68]">
+              <label className="text-xs font-bold text-[#102344]">
                 Additional Bio / Leadership Message (Optional)
               </label>
               <textarea
@@ -379,20 +379,20 @@ export default function AboutEditor({
                 value={founder.additionalBio || ""}
                 onChange={(e) => setFounder({ ...founder, additionalBio: e.target.value })}
                 placeholder="Optional secondary paragraph detailing background, clinical ethics, or regional healthcare focus."
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-3 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs text-[#102344]"
               />
             </div>
 
             {/* Educational Qualifications Management */}
-            <div className="pt-2 border-t border-[#DCE8F0] space-y-3">
+            <div className="pt-2 border-t border-[#E2E8F0] space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <GraduationCap size={16} className="text-[#087FBA]" />
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#071B68]">
+                  <GraduationCap size={16} className="text-[#147D85]" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#102344]">
                     Educational Qualifications ({currentQualifications.length})
                   </h4>
                 </div>
-                <span className="text-[11px] text-[#5D6B85]">
+                <span className="text-[11px] text-[#64748B]">
                   Display qualifications exactly as supplied (BDS, FICOI, MDS, etc.)
                 </span>
               </div>
@@ -410,12 +410,12 @@ export default function AboutEditor({
                     }
                   }}
                   placeholder="e.g. D.Ortho (New Delhi), LL.B. (Hons.), etc."
-                  className="flex-1 rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="flex-1 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
                 <button
                   type="button"
                   onClick={handleAddQualification}
-                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#071B68] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#087FBA] transition"
+                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#147D85] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0F646B] transition"
                 >
                   <Plus size={13} />
                   <span>Add</span>
@@ -427,17 +427,17 @@ export default function AboutEditor({
                 {currentQualifications.map((qual, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF]"
+                    className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF]"
                   >
                     <div className="flex items-center gap-2 flex-1">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white border border-[#DCE8F0] text-[10px] font-bold text-[#087FBA]">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white border border-[#E2E8F0] text-[10px] font-bold text-[#147D85]">
                         {idx + 1}
                       </span>
                       <input
                         type="text"
                         value={qual}
                         onChange={(e) => handleUpdateQualification(idx, e.target.value)}
-                        className="flex-1 rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#071B68]"
+                        className="flex-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#102344]"
                       />
                     </div>
                     <div className="flex items-center gap-1">
@@ -446,7 +446,7 @@ export default function AboutEditor({
                         onClick={() => handleMoveQualification(idx, "up")}
                         disabled={idx === 0}
                         title="Move Up"
-                        className="p-1 rounded-lg hover:bg-white text-[#5D6B85] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                        className="p-1 rounded-lg hover:bg-white text-[#64748B] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowUp size={13} />
                       </button>
@@ -455,7 +455,7 @@ export default function AboutEditor({
                         onClick={() => handleMoveQualification(idx, "down")}
                         disabled={idx === currentQualifications.length - 1}
                         title="Move Down"
-                        className="p-1 rounded-lg hover:bg-white text-[#5D6B85] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                        className="p-1 rounded-lg hover:bg-white text-[#64748B] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowDown size={13} />
                       </button>
@@ -474,15 +474,15 @@ export default function AboutEditor({
             </div>
 
             {/* Professional Specialisations Management */}
-            <div className="pt-2 border-t border-[#DCE8F0] space-y-3">
+            <div className="pt-2 border-t border-[#E2E8F0] space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Stethoscope size={16} className="text-[#10C6C1]" />
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#071B68]">
+                  <Stethoscope size={16} className="text-[#42B89A]" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#102344]">
                     Professional Specialisations ({currentSpecialisations.length})
                   </h4>
                 </div>
-                <span className="text-[11px] text-[#5D6B85]">
+                <span className="text-[11px] text-[#64748B]">
                   Clinical specialisations displayed in the profile grid
                 </span>
               </div>
@@ -500,12 +500,12 @@ export default function AboutEditor({
                     }
                   }}
                   placeholder="e.g. Implant Surgeon, Maxillofacial Surgeon, etc."
-                  className="flex-1 rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="flex-1 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
                 <button
                   type="button"
                   onClick={handleAddSpecialisation}
-                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#087FBA] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#071B68] transition"
+                  className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#147D85] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#147D85] transition"
                 >
                   <Plus size={13} />
                   <span>Add</span>
@@ -517,17 +517,17 @@ export default function AboutEditor({
                 {currentSpecialisations.map((spec, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF]"
+                    className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF]"
                   >
                     <div className="flex items-center gap-2 flex-1">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white border border-[#DCE8F0] text-[10px] font-bold text-[#10C6C1]">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white border border-[#E2E8F0] text-[10px] font-bold text-[#42B89A]">
                         {idx + 1}
                       </span>
                       <input
                         type="text"
                         value={spec}
                         onChange={(e) => handleUpdateSpecialisation(idx, e.target.value)}
-                        className="flex-1 rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#071B68]"
+                        className="flex-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-bold text-[#102344]"
                       />
                     </div>
                     <div className="flex items-center gap-1">
@@ -536,7 +536,7 @@ export default function AboutEditor({
                         onClick={() => handleMoveSpecialisation(idx, "up")}
                         disabled={idx === 0}
                         title="Move Up"
-                        className="p-1 rounded-lg hover:bg-white text-[#5D6B85] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                        className="p-1 rounded-lg hover:bg-white text-[#64748B] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowUp size={13} />
                       </button>
@@ -545,7 +545,7 @@ export default function AboutEditor({
                         onClick={() => handleMoveSpecialisation(idx, "down")}
                         disabled={idx === currentSpecialisations.length - 1}
                         title="Move Down"
-                        className="p-1 rounded-lg hover:bg-white text-[#5D6B85] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                        className="p-1 rounded-lg hover:bg-white text-[#64748B] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowDown size={13} />
                       </button>
@@ -564,8 +564,8 @@ export default function AboutEditor({
             </div>
 
             {/* Photograph Upload, Replace, Remove & Smart Cropping */}
-            <div className="pt-2 border-t border-[#DCE8F0]">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#071B68] mb-3">
+            <div className="pt-2 border-t border-[#E2E8F0]">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#102344] mb-3">
                 Founder Photograph & Positioning
               </h4>
 
@@ -583,9 +583,9 @@ export default function AboutEditor({
             </div>
 
             {/* Layout & Visibility Configuration */}
-            <div className="grid gap-4 sm:grid-cols-2 pt-2 border-t border-[#DCE8F0]">
-              <div className="rounded-2xl border border-[#DCE8F0] p-4 bg-[#F8FDFF] space-y-2">
-                <label className="text-xs font-bold text-[#071B68] block">
+            <div className="grid gap-4 sm:grid-cols-2 pt-2 border-t border-[#E2E8F0]">
+              <div className="rounded-2xl border border-[#E2E8F0] p-4 bg-[#F8FDFF] space-y-2">
+                <label className="text-xs font-bold text-[#102344] block">
                   Photo Column Alignment
                 </label>
                 <select
@@ -596,22 +596,22 @@ export default function AboutEditor({
                       photoAlignment: e.target.value as "left" | "right",
                     })
                   }
-                  className="w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
                 >
                   <option value="left">Left (Photo Left, Text Right — Default)</option>
                   <option value="right">Right (Text Left, Photo Right)</option>
                 </select>
-                <p className="text-[11px] text-[#5D6B85]">
+                <p className="text-[11px] text-[#64748B]">
                   Controls whether the portrait appears on the left or right side on desktop screens.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#DCE8F0] p-4 bg-[#F8FDFF] flex items-center justify-between gap-4">
+              <div className="rounded-2xl border border-[#E2E8F0] p-4 bg-[#F8FDFF] flex items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs font-bold text-[#071B68] block">
+                  <span className="text-xs font-bold text-[#102344] block">
                     Placeholder Behavior (If No Photo Uploaded)
                   </span>
-                  <p className="text-[11px] text-[#5D6B85] mt-0.5">
+                  <p className="text-[11px] text-[#64748B] mt-0.5">
                     {founder.hidePhotoIfEmpty
                       ? "Hide the photo column completely if no portrait is uploaded."
                       : "Show a clean, professional executive placeholder if no portrait is uploaded."}
@@ -623,33 +623,33 @@ export default function AboutEditor({
                   onChange={(e) =>
                     setFounder({ ...founder, hidePhotoIfEmpty: e.target.checked })
                   }
-                  className="h-5 w-5 accent-[#087FBA] cursor-pointer"
+                  className="h-5 w-5 accent-[#147D85] cursor-pointer"
                 />
               </div>
             </div>
           </div>
 
           {/* Live Preview Studio Card */}
-          <div className="card p-6 border border-[#DCE8F0] bg-white space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#DCE8F0]">
+          <div className="card p-6 border border-[#E2E8F0] bg-white space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E2E8F0]">
               <div>
-                <h4 className="text-sm font-bold text-[#071B68]">
+                <h4 className="text-sm font-bold text-[#102344]">
                   Live Preview: Founder Profile Section
                 </h4>
-                <p className="text-xs text-[#5D6B85]">
+                <p className="text-xs text-[#64748B]">
                   Real-time preview of public rendering reflecting unsaved draft values.
                 </p>
               </div>
 
               {/* Viewport switch */}
-              <div className="inline-flex items-center gap-1 rounded-full border border-[#DCE8F0] bg-[#F8FDFF] p-1">
+              <div className="inline-flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#F8FDFF] p-1">
                 <button
                   type="button"
                   onClick={() => setPreviewDevice("desktop")}
                   className={`cursor-pointer inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition ${
                     previewDevice === "desktop"
-                      ? "bg-[#071B68] text-white"
-                      : "text-[#5D6B85] hover:text-[#071B68]"
+                      ? "bg-[#147D85] text-white"
+                      : "text-[#64748B] hover:text-[#102344]"
                   }`}
                 >
                   <Monitor size={12} />
@@ -660,8 +660,8 @@ export default function AboutEditor({
                   onClick={() => setPreviewDevice("mobile")}
                   className={`cursor-pointer inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold transition ${
                     previewDevice === "mobile"
-                      ? "bg-[#071B68] text-white"
-                      : "text-[#5D6B85] hover:text-[#071B68]"
+                      ? "bg-[#147D85] text-white"
+                      : "text-[#64748B] hover:text-[#102344]"
                   }`}
                 >
                   <Smartphone size={12} />
@@ -671,11 +671,11 @@ export default function AboutEditor({
             </div>
 
             {/* Simulated Public Container */}
-            <div className="overflow-hidden rounded-2xl border border-[#DCE8F0] bg-slate-50 p-4 sm:p-6 flex justify-center">
+            <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-slate-50 p-4 sm:p-6 flex justify-center">
               <div
                 className={`w-full transition-all duration-300 ${
                   previewDevice === "mobile" ? "max-w-sm" : "max-w-4xl"
-                } bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-[#DCE8F0]`}
+                } bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-[#E2E8F0]`}
               >
                 {!founder.enabled ? (
                   <div className="p-8 text-center text-slate-400 italic text-xs">
@@ -685,14 +685,14 @@ export default function AboutEditor({
                   <div className="space-y-6">
                     {/* Eyebrow and Heading */}
                     <div className="text-center">
-                      <div className="inline-block bg-[#EFFBFC] text-[#087FBA] px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2 border border-[#DCE8F0]">
+                      <div className="inline-block bg-[#EFF8F8] text-[#147D85] px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2 border border-[#E2E8F0]">
                         {founder.sectionEyebrow || "Leadership & Vision"}
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-[#071B68]">
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-[#102344]">
                         {founder.sectionHeading || "Hospital Leadership"}
                       </h3>
                       {founder.sectionSubheading && (
-                        <p className="text-xs text-[#5D6B85] mt-0.5">
+                        <p className="text-xs text-[#64748B] mt-0.5">
                           {founder.sectionSubheading}
                         </p>
                       )}
@@ -730,12 +730,12 @@ export default function AboutEditor({
                                 fallbackSrc="/images/hero-clinic.jpg"
                               />
                             ) : (
-                              <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#EFFBFC] to-[#EAF8FF]">
-                                <UserCheck size={32} className="text-[#087FBA]" />
-                                <span className="text-xs font-bold text-[#071B68] mt-2">
+                              <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#EFF8F8] to-[#EAF8FF]">
+                                <UserCheck size={32} className="text-[#147D85]" />
+                                <span className="text-xs font-bold text-[#102344] mt-2">
                                   {founder.founderName}
                                 </span>
-                                <span className="text-[10px] text-[#5D6B85]">
+                                <span className="text-[10px] text-[#64748B]">
                                   {founder.founderDesignation}
                                 </span>
                               </div>
@@ -757,17 +757,17 @@ export default function AboutEditor({
                             : "order-2"
                         } space-y-3`}
                       >
-                        <div className="inline-block rounded-full bg-[#071B68] text-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
+                        <div className="inline-block rounded-full bg-[#147D85] text-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
                           {founder.founderDesignation || "Founder"}
                         </div>
-                        <h4 className="text-xl font-extrabold text-[#071B68]">
+                        <h4 className="text-xl font-extrabold text-[#102344]">
                           {founder.founderName}
                         </h4>
-                        <div className="rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] p-3 text-xs italic text-[#14234B] leading-relaxed">
+                        <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] p-3 text-xs italic text-[#14234B] leading-relaxed">
                           &ldquo;{founder.founderStatement}&rdquo;
                         </div>
                         {founder.additionalBio && (
-                          <p className="text-xs text-[#5D6B85] leading-relaxed">
+                          <p className="text-xs text-[#64748B] leading-relaxed">
                             {founder.additionalBio}
                           </p>
                         )}
@@ -775,14 +775,14 @@ export default function AboutEditor({
                         {/* Qualifications preview */}
                         {currentQualifications.length > 0 && (
                           <div className="space-y-1 pt-1">
-                            <span className="text-[10px] font-bold text-[#087FBA] uppercase tracking-wider block">
+                            <span className="text-[10px] font-bold text-[#147D85] uppercase tracking-wider block">
                               Qualifications:
                             </span>
                             <div className="flex flex-wrap gap-1">
                               {currentQualifications.map((q) => (
                                 <span
                                   key={q}
-                                  className="rounded-md border border-[#DCE8F0] bg-white px-2 py-0.5 text-[9px] font-bold text-[#071B68]"
+                                  className="rounded-md border border-[#E2E8F0] bg-white px-2 py-0.5 text-[9px] font-bold text-[#102344]"
                                 >
                                   {q}
                                 </span>
@@ -794,16 +794,16 @@ export default function AboutEditor({
                         {/* Specialisations preview */}
                         {currentSpecialisations.length > 0 && (
                           <div className="space-y-1 pt-1">
-                            <span className="text-[10px] font-bold text-[#10C6C1] uppercase tracking-wider block">
+                            <span className="text-[10px] font-bold text-[#42B89A] uppercase tracking-wider block">
                               Specialisations:
                             </span>
                             <div className="grid grid-cols-2 gap-1">
                               {currentSpecialisations.map((s) => (
                                 <div
                                   key={s}
-                                  className="flex items-center gap-1 rounded-md border border-[#DCE8F0] bg-white p-1 text-[9px] font-bold text-[#071B68]"
+                                  className="flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-white p-1 text-[9px] font-bold text-[#102344]"
                                 >
-                                  <span className="h-1 w-1 rounded-full bg-[#10C6C1] shrink-0" />
+                                  <span className="h-1 w-1 rounded-full bg-[#42B89A] shrink-0" />
                                   <span className="truncate">{s}</span>
                                 </div>
                               ))}
@@ -822,22 +822,22 @@ export default function AboutEditor({
 
       {/* C. OUR STORY */}
       {activeTab === "story" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
-          <h3 className="text-lg font-bold text-[#071B68]">Our Healthcare Story</h3>
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
+          <h3 className="text-lg font-bold text-[#102344]">Our Healthcare Story</h3>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Section Title</label>
+            <label className="text-xs font-bold text-[#102344]">Section Title</label>
             <input
               type="text"
               value={story.sectionTitle}
               onChange={(e) => setStory({ ...story, sectionTitle: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
             />
           </div>
 
           {story.paragraphs.map((p, idx) => (
             <div key={idx}>
-              <label className="text-xs font-bold text-[#071B68]">Paragraph {idx + 1}</label>
+              <label className="text-xs font-bold text-[#102344]">Paragraph {idx + 1}</label>
               <textarea
                 rows={2}
                 value={p}
@@ -846,7 +846,7 @@ export default function AboutEditor({
                   arr[idx] = e.target.value;
                   setStory({ ...story, paragraphs: arr });
                 }}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2 text-xs text-[#102344]"
               />
             </div>
           ))}
@@ -866,40 +866,40 @@ export default function AboutEditor({
 
       {/* C. VISION & MISSION */}
       {activeTab === "vision" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
-          <h3 className="text-lg font-bold text-[#071B68]">Vision and Mission</h3>
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
+          <h3 className="text-lg font-bold text-[#102344]">Vision and Mission</h3>
 
-          <div className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-4 space-y-3">
-            <label className="text-xs font-bold text-[#071B68]">Vision Heading</label>
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-4 space-y-3">
+            <label className="text-xs font-bold text-[#102344]">Vision Heading</label>
             <input
               type="text"
               value={visionMission.visionHeading}
               onChange={(e) => setVisionMission({ ...visionMission, visionHeading: e.target.value })}
-              className="w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
             />
-            <label className="text-xs font-bold text-[#071B68]">Vision Statement</label>
+            <label className="text-xs font-bold text-[#102344]">Vision Statement</label>
             <textarea
               rows={3}
               value={visionMission.visionText}
               onChange={(e) => setVisionMission({ ...visionMission, visionText: e.target.value })}
-              className="w-full rounded-xl border border-[#DCE8F0] bg-white p-2 text-xs text-[#071B68]"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-white p-2 text-xs text-[#102344]"
             />
           </div>
 
-          <div className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-4 space-y-3">
-            <label className="text-xs font-bold text-[#071B68]">Mission Heading</label>
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-4 space-y-3">
+            <label className="text-xs font-bold text-[#102344]">Mission Heading</label>
             <input
               type="text"
               value={visionMission.missionHeading}
               onChange={(e) => setVisionMission({ ...visionMission, missionHeading: e.target.value })}
-              className="w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
             />
-            <label className="text-xs font-bold text-[#071B68]">Mission Statement</label>
+            <label className="text-xs font-bold text-[#102344]">Mission Statement</label>
             <textarea
               rows={3}
               value={visionMission.missionText}
               onChange={(e) => setVisionMission({ ...visionMission, missionText: e.target.value })}
-              className="w-full rounded-xl border border-[#DCE8F0] bg-white p-2 text-xs text-[#071B68]"
+              className="w-full rounded-xl border border-[#E2E8F0] bg-white p-2 text-xs text-[#102344]"
             />
           </div>
         </div>
@@ -907,9 +907,9 @@ export default function AboutEditor({
 
       {/* D. PHILOSOPHY */}
       {activeTab === "philosophy" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-[#071B68]">Healthcare Philosophy</h3>
+            <h3 className="text-lg font-bold text-[#102344]">Healthcare Philosophy</h3>
             <button
               type="button"
               onClick={() => {
@@ -921,7 +921,7 @@ export default function AboutEditor({
                 };
                 setPhilosophy({ ...philosophy, points: [...philosophy.points, newPoint] });
               }}
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA]"
+              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B]"
             >
               <Plus size={14} />
               <span>Add Point</span>
@@ -930,7 +930,7 @@ export default function AboutEditor({
 
           <div className="grid gap-3">
             {philosophy.points.map((pt, idx) => (
-              <div key={pt.id} className="p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] space-y-2">
+              <div key={pt.id} className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] space-y-2">
                 <div className="flex items-center justify-between">
                   <input
                     type="text"
@@ -940,7 +940,7 @@ export default function AboutEditor({
                       list[idx].title = e.target.value;
                       setPhilosophy({ ...philosophy, points: list });
                     }}
-                    className="font-bold text-xs text-[#071B68] rounded border border-[#DCE8F0] px-2 py-1 w-full max-w-sm bg-white"
+                    className="font-bold text-xs text-[#102344] rounded border border-[#E2E8F0] px-2 py-1 w-full max-w-sm bg-white"
                   />
                   <button
                     type="button"
@@ -963,7 +963,7 @@ export default function AboutEditor({
                     list[idx].desc = e.target.value;
                     setPhilosophy({ ...philosophy, points: list });
                   }}
-                  className="w-full text-xs text-[#5D6B85] rounded border border-[#DCE8F0] p-2 bg-white"
+                  className="w-full text-xs text-[#64748B] rounded border border-[#E2E8F0] p-2 bg-white"
                 />
               </div>
             ))}
@@ -973,9 +973,9 @@ export default function AboutEditor({
 
       {/* E. CORE VALUES */}
       {activeTab === "values" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-[#071B68]">Core Values</h3>
+            <h3 className="text-lg font-bold text-[#102344]">Core Values</h3>
             <button
               type="button"
               onClick={() => {
@@ -987,7 +987,7 @@ export default function AboutEditor({
                 };
                 setCoreValues({ ...coreValues, values: [...coreValues.values, newVal] });
               }}
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA]"
+              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B]"
             >
               <Plus size={14} />
               <span>Add Value</span>
@@ -996,7 +996,7 @@ export default function AboutEditor({
 
           <div className="grid gap-3">
             {coreValues.values.map((v, idx) => (
-              <div key={v.id} className="p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] space-y-2">
+              <div key={v.id} className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] space-y-2">
                 <div className="flex items-center justify-between">
                   <input
                     type="text"
@@ -1006,7 +1006,7 @@ export default function AboutEditor({
                       list[idx].title = e.target.value;
                       setCoreValues({ ...coreValues, values: list });
                     }}
-                    className="font-bold text-xs text-[#071B68] rounded border border-[#DCE8F0] px-2 py-1 w-full max-w-sm bg-white"
+                    className="font-bold text-xs text-[#102344] rounded border border-[#E2E8F0] px-2 py-1 w-full max-w-sm bg-white"
                   />
                   <button
                     type="button"
@@ -1029,7 +1029,7 @@ export default function AboutEditor({
                     list[idx].desc = e.target.value;
                     setCoreValues({ ...coreValues, values: list });
                   }}
-                  className="w-full text-xs text-[#5D6B85] rounded border border-[#DCE8F0] p-2 bg-white"
+                  className="w-full text-xs text-[#64748B] rounded border border-[#E2E8F0] p-2 bg-white"
                 />
               </div>
             ))}
@@ -1039,26 +1039,26 @@ export default function AboutEditor({
 
       {/* F. CLINICAL STANDARDS */}
       {activeTab === "standards" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
-          <h3 className="text-lg font-bold text-[#071B68]">Clinical & Sterilization Standards</h3>
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
+          <h3 className="text-lg font-bold text-[#102344]">Clinical & Sterilization Standards</h3>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Heading</label>
+            <label className="text-xs font-bold text-[#102344]">Heading</label>
             <input
               type="text"
               value={standards.heading}
               onChange={(e) => setStandards({ ...standards, heading: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Description</label>
+            <label className="text-xs font-bold text-[#102344]">Description</label>
             <textarea
               rows={2}
               value={standards.description}
               onChange={(e) => setStandards({ ...standards, description: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2 text-xs text-[#102344]"
             />
           </div>
 
@@ -1074,9 +1074,9 @@ export default function AboutEditor({
           />
 
           <div className="space-y-3 pt-2">
-            <label className="text-xs font-bold text-[#071B68]">Standards List</label>
+            <label className="text-xs font-bold text-[#102344]">Standards List</label>
             {standards.standards.map((std, idx) => (
-              <div key={std.id} className="p-3 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] space-y-1">
+              <div key={std.id} className="p-3 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] space-y-1">
                 <input
                   type="text"
                   value={std.title}
@@ -1085,7 +1085,7 @@ export default function AboutEditor({
                     list[idx].title = e.target.value;
                     setStandards({ ...standards, standards: list });
                   }}
-                  className="font-bold text-xs text-[#071B68] rounded border border-[#DCE8F0] px-2 py-1 w-full bg-white"
+                  className="font-bold text-xs text-[#102344] rounded border border-[#E2E8F0] px-2 py-1 w-full bg-white"
                 />
                 <textarea
                   rows={2}
@@ -1095,7 +1095,7 @@ export default function AboutEditor({
                     list[idx].desc = e.target.value;
                     setStandards({ ...standards, standards: list });
                   }}
-                  className="w-full text-xs text-[#5D6B85] rounded border border-[#DCE8F0] p-1.5 bg-white"
+                  className="w-full text-xs text-[#64748B] rounded border border-[#E2E8F0] p-1.5 bg-white"
                 />
               </div>
             ))}
@@ -1105,9 +1105,9 @@ export default function AboutEditor({
 
       {/* G. INFRASTRUCTURE */}
       {activeTab === "facilities" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-[#071B68]">About Modern Infrastructure</h3>
+            <h3 className="text-lg font-bold text-[#102344]">About Modern Infrastructure</h3>
             <button
               type="button"
               onClick={() => {
@@ -1120,7 +1120,7 @@ export default function AboutEditor({
                 };
                 setFacilities({ ...facilities, items: [...facilities.items, newItem] });
               }}
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA]"
+              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B]"
             >
               <Plus size={14} />
               <span>Add Facility Space</span>
@@ -1129,9 +1129,9 @@ export default function AboutEditor({
 
           <div className="grid gap-4 sm:grid-cols-2">
             {facilities.items.map((item, idx) => (
-              <div key={item.id} className="p-4 rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] space-y-3">
+              <div key={item.id} className="p-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#071B68]">Space #{idx + 1}</span>
+                  <span className="text-xs font-bold text-[#102344]">Space #{idx + 1}</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -1154,7 +1154,7 @@ export default function AboutEditor({
                     list[idx].title = e.target.value;
                     setFacilities({ ...facilities, items: list });
                   }}
-                  className="w-full text-xs font-bold rounded-lg border border-[#DCE8F0] p-2 bg-white"
+                  className="w-full text-xs font-bold rounded-lg border border-[#E2E8F0] p-2 bg-white"
                 />
 
                 <textarea
@@ -1165,7 +1165,7 @@ export default function AboutEditor({
                     list[idx].desc = e.target.value;
                     setFacilities({ ...facilities, items: list });
                   }}
-                  className="w-full text-xs rounded-lg border border-[#DCE8F0] p-2 bg-white text-[#5D6B85]"
+                  className="w-full text-xs rounded-lg border border-[#E2E8F0] p-2 bg-white text-[#64748B]"
                 />
 
                 <ImageUploader

@@ -193,8 +193,8 @@ export default function ServicesEditor({
     return (
       <div className="space-y-6">
         {/* Category Header Card */}
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-2xl shadow-2xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#DCE8F0]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-2xl shadow-2xs space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
             <div>
               <div
                 className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1.5"
@@ -202,10 +202,10 @@ export default function ServicesEditor({
               >
                 Specialty Category
               </div>
-              <h3 className="text-xl font-black text-[#071B68]">
+              <h3 className="text-xl font-black text-[#102344]">
                 {categoryLabel} Management
               </h3>
-              <p className="text-xs text-[#5D6B85] mt-0.5">
+              <p className="text-xs text-[#64748B] mt-0.5">
                 Configure department overview, suite imagery, and individual treatments ({dept.services?.length || 0} treatments).
               </p>
             </div>
@@ -214,7 +214,7 @@ export default function ServicesEditor({
               <button
                 type="button"
                 onClick={() => handleAddNewService(cat)}
-                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#071B68] px-4 py-2 text-xs font-bold text-white hover:bg-[#087FBA] transition shadow-xs"
+                className="cursor-pointer inline-flex items-center gap-1.5 rounded-xl bg-[#147D85] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F646B] transition shadow-xs"
               >
                 <Plus size={15} />
                 <span>Add Treatment</span>
@@ -224,32 +224,32 @@ export default function ServicesEditor({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Department Heading</label>
+              <label className="text-xs font-bold text-[#102344]">Department Heading</label>
               <input
                 type="text"
                 value={dept.departmentHeading}
                 onChange={(e) => setDept({ ...dept, departmentHeading: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Department Tagline</label>
+              <label className="text-xs font-bold text-[#102344]">Department Tagline</label>
               <input
                 type="text"
                 value={dept.tagline}
                 onChange={(e) => setDept({ ...dept, tagline: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Department Overview</label>
+            <label className="text-xs font-bold text-[#102344]">Department Overview</label>
             <textarea
               rows={2}
               value={dept.description}
               onChange={(e) => setDept({ ...dept, description: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2.5 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#102344]"
             />
           </div>
 
@@ -272,17 +272,17 @@ export default function ServicesEditor({
         </div>
 
         {/* Treatment List Table/Cards */}
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-2xl shadow-2xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#DCE8F0]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-2xl shadow-2xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
             <div>
-              <h4 className="text-base font-bold text-[#071B68]">
+              <h4 className="text-base font-bold text-[#102344]">
                 Official Treatment Catalogue ({dept.services?.length || 0})
               </h4>
-              <p className="text-xs text-[#5D6B85]">
+              <p className="text-xs text-[#64748B]">
                 Order, visibility, descriptions, and SEO for every published treatment.
               </p>
             </div>
-            <span className="text-xs font-bold text-[#087FBA]">
+            <span className="text-xs font-bold text-[#147D85]">
               {dept.services.filter((s) => s.is_published !== false).length} Published
             </span>
           </div>
@@ -293,25 +293,25 @@ export default function ServicesEditor({
                 key={srv.id}
                 className={`p-4 rounded-xl border transition ${
                   srv.is_published !== false
-                    ? "border-[#DCE8F0] bg-[#F8FDFF]"
+                    ? "border-[#E2E8F0] bg-[#F8FDFF]"
                     : "border-slate-200 bg-slate-50 opacity-70"
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white border border-[#DCE8F0] text-xs font-black text-[#087FBA]">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white border border-[#E2E8F0] text-xs font-black text-[#147D85]">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <div>
-                      <h5 className="text-sm font-bold text-[#071B68] flex items-center gap-2">
+                      <h5 className="text-sm font-bold text-[#102344] flex items-center gap-2">
                         <span>{srv.title}</span>
                         {srv.slug && (
-                          <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-white border border-[#DCE8F0] text-[#5D6B85]">
+                          <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded bg-white border border-[#E2E8F0] text-[#64748B]">
                             /{srv.slug}
                           </span>
                         )}
                       </h5>
-                      <p className="text-xs text-[#5D6B85] line-clamp-1 mt-0.5">
+                      <p className="text-xs text-[#64748B] line-clamp-1 mt-0.5">
                         {srv.desc}
                       </p>
                     </div>
@@ -323,7 +323,7 @@ export default function ServicesEditor({
                       type="button"
                       disabled={idx === 0}
                       onClick={() => handleMoveService(cat, idx, "up")}
-                      className="p-1.5 rounded-lg border border-[#DCE8F0] bg-white text-slate-600 hover:text-[#087FBA] disabled:opacity-30 disabled:cursor-not-allowed"
+                      className="p-1.5 rounded-lg border border-[#E2E8F0] bg-white text-slate-600 hover:text-[#147D85] disabled:opacity-30 disabled:cursor-not-allowed"
                       title="Move Up"
                     >
                       <ArrowUp size={13} />
@@ -332,7 +332,7 @@ export default function ServicesEditor({
                       type="button"
                       disabled={idx === dept.services.length - 1}
                       onClick={() => handleMoveService(cat, idx, "down")}
-                      className="p-1.5 rounded-lg border border-[#DCE8F0] bg-white text-slate-600 hover:text-[#087FBA] disabled:opacity-30 disabled:cursor-not-allowed"
+                      className="p-1.5 rounded-lg border border-[#E2E8F0] bg-white text-slate-600 hover:text-[#147D85] disabled:opacity-30 disabled:cursor-not-allowed"
                       title="Move Down"
                     >
                       <ArrowDown size={13} />
@@ -362,7 +362,7 @@ export default function ServicesEditor({
                           index: idx,
                         })
                       }
-                      className="cursor-pointer inline-flex items-center gap-1 text-xs font-bold text-[#087FBA] bg-white border border-[#DCE8F0] px-2.5 py-1 rounded-lg hover:bg-[#EFFBFC]"
+                      className="cursor-pointer inline-flex items-center gap-1 text-xs font-bold text-[#147D85] bg-white border border-[#E2E8F0] px-2.5 py-1 rounded-lg hover:bg-[#EFF8F8]"
                     >
                       <Edit3 size={13} />
                       <span>Edit</span>
@@ -409,7 +409,7 @@ export default function ServicesEditor({
   return (
     <div className="space-y-6">
       {/* Tab Navigation Bar */}
-      <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F8FDFF] border border-[#DCE8F0] rounded-2xl">
+      <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#F8FDFF] border border-[#E2E8F0] rounded-2xl">
         {[
           { id: "overview", label: `Overview (${totalCount})`, icon: Layers },
           { id: "dental", label: `Dental Care (${dentalCount})`, icon: Smile },
@@ -427,8 +427,8 @@ export default function ServicesEditor({
               onClick={() => setActiveTab(tab.id as TabType)}
               className={`cursor-pointer inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
                 activeTab === tab.id
-                  ? "bg-[#071B68] text-white shadow-xs"
-                  : "bg-white text-[#5D6B85] hover:bg-[#EFFBFC] hover:text-[#071B68] border border-[#DCE8F0]"
+                  ? "bg-[#147D85] text-white shadow-xs"
+                  : "bg-white text-[#64748B] hover:bg-[#EFF8F8] hover:text-[#102344] border border-[#E2E8F0]"
               }`}
             >
               <Icon size={14} />
@@ -442,63 +442,63 @@ export default function ServicesEditor({
       {activeTab === "overview" && (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="card p-5 border border-[#DCE8F0] bg-white rounded-2xl shadow-2xs">
+            <div className="card p-5 border border-[#E2E8F0] bg-white rounded-2xl shadow-2xs">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#087FBA] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#147D85] uppercase tracking-wider">
                   Dental Sciences
                 </span>
-                <Smile size={18} className="text-[#087FBA]" />
+                <Smile size={18} className="text-[#147D85]" />
               </div>
-              <p className="mt-2 text-2xl font-black text-[#071B68]">{dentalCount} Treatments</p>
-              <p className="text-xs text-[#5D6B85] mt-1">
+              <p className="mt-2 text-2xl font-black text-[#102344]">{dentalCount} Treatments</p>
+              <p className="text-xs text-[#64748B] mt-1">
                 Root canal, implant, braces, fixed replacement, disimpaction, etc.
               </p>
               <button
                 type="button"
                 onClick={() => setActiveTab("dental")}
-                className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#087FBA] hover:underline"
+                className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#147D85] hover:underline"
               >
                 <span>Manage Dental Care</span>
                 <ExternalLink size={12} />
               </button>
             </div>
 
-            <div className="card p-5 border border-[#DCE8F0] bg-white rounded-2xl shadow-2xs">
+            <div className="card p-5 border border-[#E2E8F0] bg-white rounded-2xl shadow-2xs">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#10C6C1] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#42B89A] uppercase tracking-wider">
                   Dermatology & Skin
                 </span>
-                <Sparkles size={18} className="text-[#10C6C1]" />
+                <Sparkles size={18} className="text-[#42B89A]" />
               </div>
-              <p className="mt-2 text-2xl font-black text-[#071B68]">{skinCount} Treatments</p>
-              <p className="text-xs text-[#5D6B85] mt-1">
+              <p className="mt-2 text-2xl font-black text-[#102344]">{skinCount} Treatments</p>
+              <p className="text-xs text-[#64748B] mt-1">
                 Carbon laser, acne, whitening, hydrafacial, fillers, allergy, etc.
               </p>
               <button
                 type="button"
                 onClick={() => setActiveTab("skin")}
-                className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#10C6C1] hover:underline"
+                className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#42B89A] hover:underline"
               >
                 <span>Manage Skin Care</span>
                 <ExternalLink size={12} />
               </button>
             </div>
 
-            <div className="card p-5 border border-[#DCE8F0] bg-white rounded-2xl shadow-2xs">
+            <div className="card p-5 border border-[#E2E8F0] bg-white rounded-2xl shadow-2xs">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#071B68] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#102344] uppercase tracking-wider">
                   Trichology & Hair
                 </span>
-                <Scissors size={18} className="text-[#071B68]" />
+                <Scissors size={18} className="text-[#102344]" />
               </div>
-              <p className="mt-2 text-2xl font-black text-[#071B68]">{hairCount} Treatments</p>
-              <p className="text-xs text-[#5D6B85] mt-1">
+              <p className="mt-2 text-2xl font-black text-[#102344]">{hairCount} Treatments</p>
+              <p className="text-xs text-[#64748B] mt-1">
                 PRP, GFC, tricho analysis, regrowth, dandruff, laser therapy.
               </p>
               <button
                 type="button"
                 onClick={() => setActiveTab("hair")}
-                className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#071B68] hover:underline"
+                className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#102344] hover:underline"
               >
                 <span>Manage Hair Care</span>
                 <ExternalLink size={12} />
@@ -506,13 +506,13 @@ export default function ServicesEditor({
             </div>
           </div>
 
-          <div className="card p-6 border border-[#DCE8F0] bg-white rounded-2xl shadow-2xs space-y-4">
+          <div className="card p-6 border border-[#E2E8F0] bg-white rounded-2xl shadow-2xs space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-bold text-[#071B68]">
+                <h3 className="text-lg font-bold text-[#102344]">
                   Complete Official Services Catalogue
                 </h3>
-                <p className="text-xs text-[#5D6B85]">
+                <p className="text-xs text-[#64748B]">
                   Sourced from official hospital signboards: 13 Dental + 16 Skin + 7 Hair = 36 Total Entries.
                 </p>
               </div>
@@ -524,7 +524,7 @@ export default function ServicesEditor({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#DCE8F0] text-[#5D6B85] uppercase tracking-wider font-bold">
+                  <tr className="border-b border-[#E2E8F0] text-[#64748B] uppercase tracking-wider font-bold">
                     <th className="py-2.5 px-3">#</th>
                     <th className="py-2.5 px-3">Service Name</th>
                     <th className="py-2.5 px-3">Specialty</th>
@@ -533,7 +533,7 @@ export default function ServicesEditor({
                     <th className="py-2.5 px-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DCE8F0]">
+                <tbody className="divide-y divide-[#E2E8F0]">
                   {[
                     ...dental.services.map((s, idx) => ({ ...s, cat: "dental-care" as const, catName: "Dental Care", idx })),
                     ...skin.services.map((s, idx) => ({ ...s, cat: "skin-care" as const, catName: "Skin Care", idx })),
@@ -541,7 +541,7 @@ export default function ServicesEditor({
                   ].map((item, index) => (
                     <tr key={item.id} className="hover:bg-[#F8FDFF]">
                       <td className="py-2.5 px-3 font-mono text-slate-400">{index + 1}</td>
-                      <td className="py-2.5 px-3 font-bold text-[#071B68]">{item.title}</td>
+                      <td className="py-2.5 px-3 font-bold text-[#102344]">{item.title}</td>
                       <td className="py-2.5 px-3">
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -555,7 +555,7 @@ export default function ServicesEditor({
                           {item.catName}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[#5D6B85]">
+                      <td className="py-2.5 px-3 font-mono text-[#64748B]">
                         /{item.slug || item.id}
                       </td>
                       <td className="py-2.5 px-3">
@@ -579,7 +579,7 @@ export default function ServicesEditor({
                               index: item.idx,
                             })
                           }
-                          className="cursor-pointer text-xs font-bold text-[#087FBA] hover:underline"
+                          className="cursor-pointer text-xs font-bold text-[#147D85] hover:underline"
                         >
                           Edit Details
                         </button>
@@ -595,25 +595,25 @@ export default function ServicesEditor({
 
       {/* 2. DENTAL TAB */}
       {activeTab === "dental" &&
-        renderDepartmentTab("dental-care", dental, setDental, "Dental Care", "#087FBA")}
+        renderDepartmentTab("dental-care", dental, setDental, "Dental Care", "#147D85")}
 
       {/* 3. SKIN TAB */}
       {activeTab === "skin" &&
-        renderDepartmentTab("skin-care", skin, setSkin, "Skin Care", "#10C6C1")}
+        renderDepartmentTab("skin-care", skin, setSkin, "Skin Care", "#42B89A")}
 
       {/* 4. HAIR TAB */}
       {activeTab === "hair" &&
-        renderDepartmentTab("hair-care", hair, setHair, "Hair Care", "#071B68")}
+        renderDepartmentTab("hair-care", hair, setHair, "Hair Care", "#102344")}
 
       {/* 5. TREATMENT DIRECTORY TAB */}
       {activeTab === "treatments" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-2xl shadow-2xs space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#DCE8F0]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-2xl shadow-2xs space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
             <div>
-              <h3 className="text-lg font-bold text-[#071B68]">
+              <h3 className="text-lg font-bold text-[#102344]">
                 Searchable Treatment Directory
               </h3>
-              <p className="text-xs text-[#5D6B85]">
+              <p className="text-xs text-[#64748B]">
                 Quickly locate and configure any treatment across all three medical departments.
               </p>
             </div>
@@ -625,7 +625,7 @@ export default function ServicesEditor({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search treatments..."
-                className="w-full rounded-xl border border-[#DCE8F0] pl-9 pr-3 py-1.5 text-xs text-[#071B68] bg-white"
+                className="w-full rounded-xl border border-[#E2E8F0] pl-9 pr-3 py-1.5 text-xs text-[#102344] bg-white"
               />
             </div>
           </div>
@@ -645,11 +645,11 @@ export default function ServicesEditor({
               .map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] flex flex-col justify-between space-y-3"
+                  className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] flex flex-col justify-between space-y-3"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#087FBA]">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#147D85]">
                         {item.catName}
                       </span>
                       <span
@@ -662,12 +662,12 @@ export default function ServicesEditor({
                         {item.is_published !== false ? "Live" : "Hidden"}
                       </span>
                     </div>
-                    <h4 className="text-sm font-bold text-[#071B68] mt-1">{item.title}</h4>
-                    <p className="text-xs text-[#5D6B85] mt-1 line-clamp-2">{item.desc}</p>
+                    <h4 className="text-sm font-bold text-[#102344] mt-1">{item.title}</h4>
+                    <p className="text-xs text-[#64748B] mt-1 line-clamp-2">{item.desc}</p>
                   </div>
 
-                  <div className="pt-2 border-t border-[#DCE8F0] flex items-center justify-between text-xs">
-                    <span className="font-mono text-[11px] text-[#5D6B85]">
+                  <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
+                    <span className="font-mono text-[11px] text-[#64748B]">
                       /{item.slug || item.id}
                     </span>
                     <button
@@ -679,7 +679,7 @@ export default function ServicesEditor({
                           index: item.idx,
                         })
                       }
-                      className="cursor-pointer font-bold text-[#087FBA] hover:underline"
+                      className="cursor-pointer font-bold text-[#147D85] hover:underline"
                     >
                       Edit Treatment Details →
                     </button>
@@ -692,38 +692,38 @@ export default function ServicesEditor({
 
       {/* 6. SEO SETTINGS TAB */}
       {activeTab === "seo" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white rounded-2xl shadow-2xs space-y-6">
-          <div className="border-b border-[#DCE8F0] pb-4">
-            <h3 className="text-lg font-bold text-[#071B68]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white rounded-2xl shadow-2xs space-y-6">
+          <div className="border-b border-[#E2E8F0] pb-4">
+            <h3 className="text-lg font-bold text-[#102344]">
               Specialty & Local Search Optimization (NALVIN HOSPITAL)
             </h3>
-            <p className="text-xs text-[#5D6B85] mt-0.5">
+            <p className="text-xs text-[#64748B] mt-0.5">
               Targeted local keywords and canonical indexing configurations for Dental, Skin, and Hair care in NALVIN HOSPITAL and surrounding service areas.
             </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-3">
-            <div className="p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] space-y-3">
-              <h4 className="font-bold text-sm text-[#071B68]">Dental Specialty SEO</h4>
-              <div className="text-xs text-[#5D6B85] space-y-2">
+            <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] space-y-3">
+              <h4 className="font-bold text-sm text-[#102344]">Dental Specialty SEO</h4>
+              <div className="text-xs text-[#64748B] space-y-2">
                 <p><strong>Route:</strong> <code>/services/dental-care</code></p>
                 <p><strong>Target Queries:</strong> Dental hospital in NALVIN HOSPITAL, Dentist in NALVIN HOSPITAL, Root canal treatment, Dental implant surgery, Braces.</p>
                 <p><strong>Canonical:</strong> <code>https://nalvinhospital.com/services/dental-care</code></p>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] space-y-3">
-              <h4 className="font-bold text-sm text-[#071B68]">Skin Specialty SEO</h4>
-              <div className="text-xs text-[#5D6B85] space-y-2">
+            <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] space-y-3">
+              <h4 className="font-bold text-sm text-[#102344]">Skin Specialty SEO</h4>
+              <div className="text-xs text-[#64748B] space-y-2">
                 <p><strong>Route:</strong> <code>/services/skin-care</code></p>
                 <p><strong>Target Queries:</strong> Skin hospital in NALVIN HOSPITAL, Dermatology clinic, Pimple & acne care, Carbon peel laser, HydraFacial.</p>
                 <p><strong>Canonical:</strong> <code>https://nalvinhospital.com/services/skin-care</code></p>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] space-y-3">
-              <h4 className="font-bold text-sm text-[#071B68]">Hair Specialty SEO</h4>
-              <div className="text-xs text-[#5D6B85] space-y-2">
+            <div className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] space-y-3">
+              <h4 className="font-bold text-sm text-[#102344]">Hair Specialty SEO</h4>
+              <div className="text-xs text-[#64748B] space-y-2">
                 <p><strong>Route:</strong> <code>/services/hair-care</code></p>
                 <p><strong>Target Queries:</strong> Hair treatment in NALVIN HOSPITAL, Trichology clinic, PRP hair treatment, GFC therapy, Dandruff care.</p>
                 <p><strong>Canonical:</strong> <code>https://nalvinhospital.com/services/hair-care</code></p>
@@ -736,47 +736,47 @@ export default function ServicesEditor({
       {/* 7. HERO & APPROACH TAB */}
       {activeTab === "hero_approach" && (
         <div className="space-y-6">
-          <div className="card p-6 border border-[#DCE8F0] bg-white rounded-2xl shadow-2xs space-y-5">
-            <h3 className="text-lg font-bold text-[#071B68]">Services Hero Banner</h3>
+          <div className="card p-6 border border-[#E2E8F0] bg-white rounded-2xl shadow-2xs space-y-5">
+            <h3 className="text-lg font-bold text-[#102344]">Services Hero Banner</h3>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="text-xs font-bold text-[#071B68]">Eyebrow</label>
+                <label className="text-xs font-bold text-[#102344]">Eyebrow</label>
                 <input
                   type="text"
                   value={hero.eyebrow}
                   onChange={(e) => setHero({ ...hero, eyebrow: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-[#071B68]">Subtitle</label>
+                <label className="text-xs font-bold text-[#102344]">Subtitle</label>
                 <input
                   type="text"
                   value={hero.subtitle}
                   onChange={(e) => setHero({ ...hero, subtitle: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Heading</label>
+              <label className="text-xs font-bold text-[#102344]">Heading</label>
               <input
                 type="text"
                 value={hero.heading}
                 onChange={(e) => setHero({ ...hero, heading: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-sm font-bold text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-sm font-bold text-[#102344]"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Description</label>
+              <label className="text-xs font-bold text-[#102344]">Description</label>
               <textarea
                 rows={3}
                 value={hero.description}
                 onChange={(e) => setHero({ ...hero, description: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-3 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs text-[#102344]"
               />
             </div>
 
@@ -792,13 +792,13 @@ export default function ServicesEditor({
             />
           </div>
 
-          <div className="card p-6 border border-[#DCE8F0] bg-white rounded-2xl shadow-2xs space-y-5">
-            <h3 className="text-lg font-bold text-[#071B68]">Healthcare Approach Steps</h3>
+          <div className="card p-6 border border-[#E2E8F0] bg-white rounded-2xl shadow-2xs space-y-5">
+            <h3 className="text-lg font-bold text-[#102344]">Healthcare Approach Steps</h3>
             <div className="grid gap-3">
               {approach.steps.map((st, idx) => (
-                <div key={st.id} className="p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] space-y-2">
+                <div key={st.id} className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-black text-[#087FBA] bg-white px-2 py-1 rounded border border-[#DCE8F0]">
+                    <span className="text-xs font-black text-[#147D85] bg-white px-2 py-1 rounded border border-[#E2E8F0]">
                       {st.stepNumber}
                     </span>
                     <input
@@ -809,7 +809,7 @@ export default function ServicesEditor({
                         list[idx].title = e.target.value;
                         setApproach({ ...approach, steps: list });
                       }}
-                      className="font-bold text-xs text-[#071B68] rounded border border-[#DCE8F0] px-2 py-1 w-full max-w-sm bg-white"
+                      className="font-bold text-xs text-[#102344] rounded border border-[#E2E8F0] px-2 py-1 w-full max-w-sm bg-white"
                     />
                   </div>
                   <textarea
@@ -820,7 +820,7 @@ export default function ServicesEditor({
                       list[idx].desc = e.target.value;
                       setApproach({ ...approach, steps: list });
                     }}
-                    className="w-full text-xs text-[#5D6B85] rounded border border-[#DCE8F0] p-2 bg-white"
+                    className="w-full text-xs text-[#64748B] rounded border border-[#E2E8F0] p-2 bg-white"
                   />
                 </div>
               ))}
@@ -832,13 +832,13 @@ export default function ServicesEditor({
       {/* TREATMENT EDIT MODAL / DRAWER */}
       {editingTreatment && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4 overflow-y-auto">
-          <div className="bg-white rounded-3xl border border-[#DCE8F0] shadow-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 my-8 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-4 border-b border-[#DCE8F0]">
+          <div className="bg-white rounded-3xl border border-[#E2E8F0] shadow-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 my-8 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0]">
               <div>
-                <span className="text-[11px] font-bold text-[#087FBA] uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-[#147D85] uppercase tracking-wider">
                   Edit Clinical Treatment
                 </span>
-                <h3 className="text-xl font-black text-[#071B68]">
+                <h3 className="text-xl font-black text-[#102344]">
                   {editingTreatment.card.title}
                 </h3>
               </div>
@@ -853,7 +853,7 @@ export default function ServicesEditor({
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#071B68]">Treatment Name</label>
+                <label className="text-xs font-bold text-[#102344]">Treatment Name</label>
                 <input
                   type="text"
                   value={editingTreatment.card.title}
@@ -863,13 +863,13 @@ export default function ServicesEditor({
                       card: { ...editingTreatment.card, title: e.target.value },
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] px-3 py-2 text-xs font-bold text-[#071B68] bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs font-bold text-[#102344] bg-white"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-bold text-[#071B68]">URL Slug</label>
+                  <label className="text-xs font-bold text-[#102344]">URL Slug</label>
                   <input
                     type="text"
                     value={editingTreatment.card.slug || ""}
@@ -885,13 +885,13 @@ export default function ServicesEditor({
                         },
                       })
                     }
-                    className="mt-1 w-full rounded-xl border border-[#DCE8F0] px-3 py-2 text-xs font-mono text-[#071B68] bg-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs font-mono text-[#102344] bg-white"
                     placeholder="e.g. root-canal-treatment"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-[#071B68]">Visibility Status</label>
+                  <label className="text-xs font-bold text-[#102344]">Visibility Status</label>
                   <select
                     value={editingTreatment.card.is_published !== false ? "published" : "hidden"}
                     onChange={(e) =>
@@ -903,7 +903,7 @@ export default function ServicesEditor({
                         },
                       })
                     }
-                    className="mt-1 w-full rounded-xl border border-[#DCE8F0] px-3 py-2 text-xs font-bold text-[#071B68] bg-white"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs font-bold text-[#102344] bg-white"
                   >
                     <option value="published">Published (Visible on Website)</option>
                     <option value="hidden">Hidden (Draft / Disabled)</option>
@@ -912,7 +912,7 @@ export default function ServicesEditor({
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#071B68]">
+                <label className="text-xs font-bold text-[#102344]">
                   Short Description (Card Summary)
                 </label>
                 <textarea
@@ -924,12 +924,12 @@ export default function ServicesEditor({
                       card: { ...editingTreatment.card, desc: e.target.value },
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] p-2.5 text-xs text-[#5D6B85] bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] p-2.5 text-xs text-[#64748B] bg-white"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#071B68]">
+                <label className="text-xs font-bold text-[#102344]">
                   Detailed Clinical Description (Detail Page)
                 </label>
                 <textarea
@@ -944,13 +944,13 @@ export default function ServicesEditor({
                       },
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] p-2.5 text-xs text-[#5D6B85] bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] p-2.5 text-xs text-[#64748B] bg-white"
                   placeholder="Detailed procedure explanation, sterile protocol adherence, and patient comfort features..."
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#071B68]">SEO Page Title</label>
+                <label className="text-xs font-bold text-[#102344]">SEO Page Title</label>
                 <input
                   type="text"
                   value={editingTreatment.card.seoTitle || ""}
@@ -960,13 +960,13 @@ export default function ServicesEditor({
                       card: { ...editingTreatment.card, seoTitle: e.target.value },
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] px-3 py-2 text-xs text-[#071B68] bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] px-3 py-2 text-xs text-[#102344] bg-white"
                   placeholder="e.g. Root Canal Treatment in NALVIN HOSPITAL | NALVIN HOSPITAL"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#071B68]">SEO Meta Description</label>
+                <label className="text-xs font-bold text-[#102344]">SEO Meta Description</label>
                 <textarea
                   rows={2}
                   value={editingTreatment.card.metaDescription || ""}
@@ -976,7 +976,7 @@ export default function ServicesEditor({
                       card: { ...editingTreatment.card, metaDescription: e.target.value },
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] p-2.5 text-xs text-[#5D6B85] bg-white"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] p-2.5 text-xs text-[#64748B] bg-white"
                   placeholder="Search engine summary text..."
                 />
               </div>
@@ -1023,11 +1023,11 @@ export default function ServicesEditor({
               />
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#DCE8F0]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E2E8F0]">
               <button
                 type="button"
                 onClick={() => setEditingTreatment(null)}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-[#5D6B85] hover:bg-slate-100"
+                className="px-4 py-2 rounded-xl text-xs font-bold text-[#64748B] hover:bg-slate-100"
               >
                 Cancel
               </button>

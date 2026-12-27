@@ -10,6 +10,7 @@ import {
   HomepageFacilitiesContent,
   HomepageJourneyContent,
   HomepageCTAContent,
+  HomepageLayoutContent,
   WhyNalvinAdvantage,
   FacilityPreviewItem,
   CareJourneyStep,
@@ -31,6 +32,8 @@ interface HomepageEditorProps {
   setJourney: React.Dispatch<React.SetStateAction<HomepageJourneyContent>>;
   cta: HomepageCTAContent;
   setCta: React.Dispatch<React.SetStateAction<HomepageCTAContent>>;
+  layout: HomepageLayoutContent;
+  setLayout: React.Dispatch<React.SetStateAction<HomepageLayoutContent>>;
   onOpenMediaLibrary: (category?: any) => void;
 }
 
@@ -49,10 +52,12 @@ export default function HomepageEditor({
   setJourney,
   cta,
   setCta,
+  layout,
+  setLayout,
   onOpenMediaLibrary,
 }: HomepageEditorProps) {
   const [activeTab, setActiveTab] = useState<
-    "hero" | "specialties" | "about" | "why" | "facilities" | "journey" | "cta"
+    "hero" | "specialties" | "about" | "why" | "facilities" | "journey" | "cta" | "layout"
   >("hero");
 
   // Handlers for Why Nalvin Advantages
@@ -135,15 +140,16 @@ export default function HomepageEditor({
   return (
     <div className="space-y-6">
       {/* Sub-navigation Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#DCE8F0] pb-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#E2E8F0] pb-3">
         {[
           { id: "hero", label: "1. Main Hero" },
-          { id: "specialties", label: "2. Three Specialties" },
-          { id: "about", label: "3. About Nalvin Preview" },
+          { id: "specialties", label: "2. Orthopaedic Specialities" },
+          { id: "about", label: "3. Hospital Intro" },
           { id: "why", label: "4. Why Nalvin" },
           { id: "facilities", label: "5. Hospital Facilities" },
           { id: "journey", label: "6. Patient Journey" },
           { id: "cta", label: "7. Homepage CTA" },
+          { id: "layout", label: "8. Section Order & Visibility" },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -151,8 +157,8 @@ export default function HomepageEditor({
             onClick={() => setActiveTab(tab.id as any)}
             className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition ${
               activeTab === tab.id
-                ? "bg-[#071B68] text-white shadow-xs"
-                : "bg-white text-[#5D6B85] hover:bg-[#EFFBFC] hover:text-[#071B68] border border-[#DCE8F0]"
+                ? "bg-[#147D85] text-white shadow-xs"
+                : "bg-white text-[#64748B] hover:bg-[#EFF8F8] hover:text-[#102344] border border-[#E2E8F0]"
             }`}
           >
             {tab.label}
@@ -162,105 +168,105 @@ export default function HomepageEditor({
 
       {/* SECTION 1: MAIN HERO */}
       {activeTab === "hero" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
           <div>
-            <h3 className="text-lg font-bold text-[#071B68]">Homepage Main Hero Section</h3>
-            <p className="text-xs text-[#5D6B85]">
+            <h3 className="text-lg font-bold text-[#102344]">Homepage Main Hero Section</h3>
+            <p className="text-xs text-[#64748B]">
               Configure the top headline, introduction, action buttons, badges, and primary clinic image.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Top Eyebrow Badge</label>
+              <label className="text-xs font-bold text-[#102344]">Top Eyebrow Badge</label>
               <input
                 type="text"
                 value={hero.eyebrow}
                 onChange={(e) => setHero({ ...hero, eyebrow: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68] focus:border-[#087FBA] focus:outline-hidden"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344] focus:border-[#147D85] focus:outline-hidden"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Timing Badge (Top Right)</label>
+              <label className="text-xs font-bold text-[#102344]">Timing Badge (Top Right)</label>
               <input
                 type="text"
                 value={hero.timingBadge}
                 onChange={(e) => setHero({ ...hero, timingBadge: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68] focus:border-[#087FBA] focus:outline-hidden"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344] focus:border-[#147D85] focus:outline-hidden"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Main Headline</label>
+            <label className="text-xs font-bold text-[#102344]">Main Headline</label>
             <input
               type="text"
               value={hero.heading}
               onChange={(e) => setHero({ ...hero, heading: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-sm font-semibold text-[#071B68] focus:border-[#087FBA] focus:outline-hidden"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-sm font-semibold text-[#102344] focus:border-[#147D85] focus:outline-hidden"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Headline Highlight Words (Blue Accent)</label>
+            <label className="text-xs font-bold text-[#102344]">Headline Highlight Words (Blue Accent)</label>
             <input
               type="text"
               value={hero.headingHighlight}
               onChange={(e) => setHero({ ...hero, headingHighlight: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#087FBA] focus:border-[#087FBA] focus:outline-hidden"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#147D85] focus:border-[#147D85] focus:outline-hidden"
               placeholder="e.g. Smile, Skin"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Supporting Description</label>
+            <label className="text-xs font-bold text-[#102344]">Supporting Description</label>
             <textarea
               rows={3}
               value={hero.description}
               onChange={(e) => setHero({ ...hero, description: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-3 text-xs text-[#071B68] focus:border-[#087FBA] focus:outline-hidden"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs text-[#102344] focus:border-[#147D85] focus:outline-hidden"
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Primary Button Text</label>
+              <label className="text-xs font-bold text-[#102344]">Primary Button Text</label>
               <input
                 type="text"
                 value={hero.primaryBtnText}
                 onChange={(e) => setHero({ ...hero, primaryBtnText: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Primary Button Destination</label>
+              <label className="text-xs font-bold text-[#102344]">Primary Button Destination</label>
               <input
                 type="text"
                 value={hero.primaryBtnHref}
                 onChange={(e) => setHero({ ...hero, primaryBtnHref: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Secondary Button Text</label>
+              <label className="text-xs font-bold text-[#102344]">Secondary Button Text</label>
               <input
                 type="text"
                 value={hero.secondaryBtnText}
                 onChange={(e) => setHero({ ...hero, secondaryBtnText: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Secondary Button Destination</label>
+              <label className="text-xs font-bold text-[#102344]">Secondary Button Destination</label>
               <input
                 type="text"
                 value={hero.secondaryBtnHref}
                 onChange={(e) => setHero({ ...hero, secondaryBtnHref: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
@@ -283,21 +289,21 @@ export default function HomepageEditor({
           {/* Floating Badges */}
           <div className="grid gap-4 sm:grid-cols-2 pt-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Floating Badge Title</label>
+              <label className="text-xs font-bold text-[#102344]">Floating Badge Title</label>
               <input
                 type="text"
                 value={hero.badgeTitle}
                 onChange={(e) => setHero({ ...hero, badgeTitle: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Floating Badge Subtitle</label>
+              <label className="text-xs font-bold text-[#102344]">Floating Badge Subtitle</label>
               <input
                 type="text"
                 value={hero.badgeSubtitle}
                 onChange={(e) => setHero({ ...hero, badgeSubtitle: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
@@ -306,46 +312,46 @@ export default function HomepageEditor({
 
       {/* SECTION 2: SPECIALTIES */}
       {activeTab === "specialties" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-6">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-6">
           <div>
-            <h3 className="text-lg font-bold text-[#071B68]">Specialized Care Across Three Key Areas</h3>
-            <p className="text-xs text-[#5D6B85]">
+            <h3 className="text-lg font-bold text-[#102344]">Specialized Care Across Three Key Areas</h3>
+            <p className="text-xs text-[#64748B]">
               Manage the 3 core hospital discipline cards (Dental Care, Skin Care, Hair Care) and replace their clinical images.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Section Eyebrow</label>
+              <label className="text-xs font-bold text-[#102344]">Section Eyebrow</label>
               <input
                 type="text"
                 value={specialties.eyebrow}
                 onChange={(e) => setSpecialties({ ...specialties, eyebrow: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Section Heading</label>
+              <label className="text-xs font-bold text-[#102344]">Section Heading</label>
               <input
                 type="text"
                 value={specialties.heading}
                 onChange={(e) => setSpecialties({ ...specialties, heading: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
 
           {specialties.items.map((item, idx) => (
-            <div key={item.id} className="rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] p-5 space-y-4">
-              <div className="flex items-center gap-2 border-b border-[#DCE8F0] pb-2">
-                <span className="font-extrabold text-sm text-[#071B68]">
+            <div key={item.id} className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-5 space-y-4">
+              <div className="flex items-center gap-2 border-b border-[#E2E8F0] pb-2">
+                <span className="font-extrabold text-sm text-[#102344]">
                   Specialty {idx + 1}: {item.title}
                 </span>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-bold text-[#071B68]">Title</label>
+                  <label className="text-xs font-bold text-[#102344]">Title</label>
                   <input
                     type="text"
                     value={item.title}
@@ -354,11 +360,11 @@ export default function HomepageEditor({
                       updated[idx].title = e.target.value;
                       setSpecialties({ ...specialties, items: updated });
                     }}
-                    className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#071B68]">Tagline</label>
+                  <label className="text-xs font-bold text-[#102344]">Tagline</label>
                   <input
                     type="text"
                     value={item.tagline}
@@ -367,13 +373,13 @@ export default function HomepageEditor({
                       updated[idx].tagline = e.target.value;
                       setSpecialties({ ...specialties, items: updated });
                     }}
-                    className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                    className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#071B68]">Description</label>
+                <label className="text-xs font-bold text-[#102344]">Description</label>
                 <textarea
                   rows={2}
                   value={item.desc}
@@ -382,7 +388,7 @@ export default function HomepageEditor({
                     updated[idx].desc = e.target.value;
                     setSpecialties({ ...specialties, items: updated });
                   }}
-                  className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2 text-xs text-[#071B68]"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2 text-xs text-[#102344]"
                 />
               </div>
 
@@ -423,37 +429,37 @@ export default function HomepageEditor({
 
       {/* SECTION 3: ABOUT PREVIEW */}
       {activeTab === "about" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
           <div>
-            <h3 className="text-lg font-bold text-[#071B68]">About NALVIN HOSPITAL – Homepage Preview</h3>
-            <p className="text-xs text-[#5D6B85]">
+            <h3 className="text-lg font-bold text-[#102344]">About NALVIN HOSPITAL – Homepage Preview</h3>
+            <p className="text-xs text-[#64748B]">
               Update the hospital introduction section, story paragraphs, and featured building/clinic image.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Eyebrow Label</label>
+              <label className="text-xs font-bold text-[#102344]">Eyebrow Label</label>
               <input
                 type="text"
                 value={about.eyebrow}
                 onChange={(e) => setAbout({ ...about, eyebrow: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Section Title</label>
+              <label className="text-xs font-bold text-[#102344]">Section Title</label>
               <input
                 type="text"
                 value={about.heading}
                 onChange={(e) => setAbout({ ...about, heading: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Story Paragraph 1</label>
+            <label className="text-xs font-bold text-[#102344]">Story Paragraph 1</label>
             <textarea
               rows={2}
               value={about.paragraphs[0] || ""}
@@ -462,12 +468,12 @@ export default function HomepageEditor({
                 p[0] = e.target.value;
                 setAbout({ ...about, paragraphs: p });
               }}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2 text-xs text-[#102344]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Story Paragraph 2</label>
+            <label className="text-xs font-bold text-[#102344]">Story Paragraph 2</label>
             <textarea
               rows={2}
               value={about.paragraphs[1] || ""}
@@ -476,7 +482,7 @@ export default function HomepageEditor({
                 p[1] = e.target.value;
                 setAbout({ ...about, paragraphs: p });
               }}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2 text-xs text-[#102344]"
             />
           </div>
 
@@ -495,18 +501,18 @@ export default function HomepageEditor({
 
       {/* SECTION 4: WHY NALVIN */}
       {activeTab === "why" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-bold text-[#071B68]">Why Nalvin Advantages</h3>
-              <p className="text-xs text-[#5D6B85]">
+              <h3 className="text-lg font-bold text-[#102344]">Why Nalvin Advantages</h3>
+              <p className="text-xs text-[#64748B]">
                 Manage the clinical integrity pillars. Add, edit, remove, and reorder advantage cards.
               </p>
             </div>
             <button
               type="button"
               onClick={handleAddAdvantage}
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA] transition"
+              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B] transition"
             >
               <Plus size={14} />
               <span>Add Advantage</span>
@@ -517,11 +523,11 @@ export default function HomepageEditor({
             {whyNalvin.advantages.map((item, index) => (
               <div
                 key={item.id}
-                className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF]"
+                className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF]"
               >
                 <div className="flex-1 space-y-2 w-full">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-extrabold text-[#087FBA]">#{index + 1}</span>
+                    <span className="text-xs font-extrabold text-[#147D85]">#{index + 1}</span>
                     <input
                       type="text"
                       value={item.title}
@@ -530,7 +536,7 @@ export default function HomepageEditor({
                         list[index].title = e.target.value;
                         setWhyNalvin({ ...whyNalvin, advantages: list });
                       }}
-                      className="font-bold text-xs text-[#071B68] rounded border border-[#DCE8F0] px-2 py-1 w-full max-w-sm bg-white"
+                      className="font-bold text-xs text-[#102344] rounded border border-[#E2E8F0] px-2 py-1 w-full max-w-sm bg-white"
                     />
                   </div>
                   <textarea
@@ -541,7 +547,7 @@ export default function HomepageEditor({
                       list[index].desc = e.target.value;
                       setWhyNalvin({ ...whyNalvin, advantages: list });
                     }}
-                    className="w-full text-xs text-[#5D6B85] rounded border border-[#DCE8F0] p-2 bg-white"
+                    className="w-full text-xs text-[#64748B] rounded border border-[#E2E8F0] p-2 bg-white"
                   />
                 </div>
 
@@ -578,18 +584,18 @@ export default function HomepageEditor({
 
       {/* SECTION 5: HOSPITAL FACILITIES (FACILITIES) */}
       {activeTab === "facilities" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-bold text-[#071B68]">Inside NALVIN HOSPITAL – Facilities Preview</h3>
-              <p className="text-xs text-[#5D6B85]">
+              <h3 className="text-lg font-bold text-[#102344]">Inside NALVIN HOSPITAL – Facilities Preview</h3>
+              <p className="text-xs text-[#64748B]">
                 Manage facility highlight cards with clinical photography, titles, and descriptions.
               </p>
             </div>
             <button
               type="button"
               onClick={handleAddFacility}
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA] transition"
+              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B] transition"
             >
               <Plus size={14} />
               <span>Add Facility</span>
@@ -598,9 +604,9 @@ export default function HomepageEditor({
 
           <div className="grid gap-4 sm:grid-cols-2">
             {facilities.items.map((item, idx) => (
-              <div key={item.id} className="p-4 rounded-2xl border border-[#DCE8F0] bg-[#F8FDFF] space-y-3">
+              <div key={item.id} className="p-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#071B68]">Facility #{idx + 1}</span>
+                  <span className="text-xs font-bold text-[#102344]">Facility #{idx + 1}</span>
                   <button
                     type="button"
                     onClick={() => handleRemoveFacility(item.id)}
@@ -619,7 +625,7 @@ export default function HomepageEditor({
                     list[idx].title = e.target.value;
                     setFacilities({ ...facilities, items: list });
                   }}
-                  className="w-full text-xs font-bold rounded-lg border border-[#DCE8F0] p-2 bg-white"
+                  className="w-full text-xs font-bold rounded-lg border border-[#E2E8F0] p-2 bg-white"
                 />
 
                 <input
@@ -631,7 +637,7 @@ export default function HomepageEditor({
                     list[idx].category = e.target.value;
                     setFacilities({ ...facilities, items: list });
                   }}
-                  className="w-full text-xs rounded-lg border border-[#DCE8F0] p-2 bg-white text-[#087FBA]"
+                  className="w-full text-xs rounded-lg border border-[#E2E8F0] p-2 bg-white text-[#147D85]"
                 />
 
                 <textarea
@@ -643,7 +649,7 @@ export default function HomepageEditor({
                     list[idx].desc = e.target.value;
                     setFacilities({ ...facilities, items: list });
                   }}
-                  className="w-full text-xs rounded-lg border border-[#DCE8F0] p-2 bg-white text-[#5D6B85]"
+                  className="w-full text-xs rounded-lg border border-[#E2E8F0] p-2 bg-white text-[#64748B]"
                 />
 
                 <ImageUploader
@@ -672,18 +678,18 @@ export default function HomepageEditor({
 
       {/* SECTION 6: PATIENT JOURNEY */}
       {activeTab === "journey" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-bold text-[#071B68]">Patient Care Journey</h3>
-              <p className="text-xs text-[#5D6B85]">
+              <h3 className="text-lg font-bold text-[#102344]">Patient Care Journey</h3>
+              <p className="text-xs text-[#64748B]">
                 Manage the clinical pathway steps from consultation to recovery.
               </p>
             </div>
             <button
               type="button"
               onClick={handleAddStep}
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA] transition"
+              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B] transition"
             >
               <Plus size={14} />
               <span>Add Step</span>
@@ -694,11 +700,11 @@ export default function HomepageEditor({
             {journey.steps.map((step, idx) => (
               <div
                 key={step.id}
-                className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF]"
+                className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF]"
               >
                 <div className="flex-1 space-y-2 w-full">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-black text-[#087FBA] bg-white px-2 py-1 rounded border border-[#DCE8F0]">
+                    <span className="text-xs font-black text-[#147D85] bg-white px-2 py-1 rounded border border-[#E2E8F0]">
                       {step.stepNumber}
                     </span>
                     <input
@@ -709,7 +715,7 @@ export default function HomepageEditor({
                         list[idx].title = e.target.value;
                         setJourney({ ...journey, steps: list });
                       }}
-                      className="font-bold text-xs text-[#071B68] rounded border border-[#DCE8F0] px-2 py-1 w-full max-w-sm bg-white"
+                      className="font-bold text-xs text-[#102344] rounded border border-[#E2E8F0] px-2 py-1 w-full max-w-sm bg-white"
                     />
                   </div>
                   <textarea
@@ -720,7 +726,7 @@ export default function HomepageEditor({
                       list[idx].desc = e.target.value;
                       setJourney({ ...journey, steps: list });
                     }}
-                    className="w-full text-xs text-[#5D6B85] rounded border border-[#DCE8F0] p-2 bg-white"
+                    className="w-full text-xs text-[#64748B] rounded border border-[#E2E8F0] p-2 bg-white"
                   />
                 </div>
 
@@ -739,64 +745,153 @@ export default function HomepageEditor({
 
       {/* SECTION 7: CTA */}
       {activeTab === "cta" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-5">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
           <div>
-            <h3 className="text-lg font-bold text-[#071B68]">Get in Touch – Homepage CTA</h3>
-            <p className="text-xs text-[#5D6B85]">
+            <h3 className="text-lg font-bold text-[#102344]">Get in Touch – Homepage CTA</h3>
+            <p className="text-xs text-[#64748B]">
               Update the footer-level call-to-action banner on the homepage.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Eyebrow</label>
+              <label className="text-xs font-bold text-[#102344]">Eyebrow</label>
               <input
                 type="text"
                 value={cta.eyebrow}
                 onChange={(e) => setCta({ ...cta, eyebrow: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Heading</label>
+              <label className="text-xs font-bold text-[#102344]">Heading</label>
               <input
                 type="text"
                 value={cta.heading}
                 onChange={(e) => setCta({ ...cta, heading: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Description</label>
+            <label className="text-xs font-bold text-[#102344]">Description</label>
             <textarea
               rows={2}
               value={cta.description}
               onChange={(e) => setCta({ ...cta, description: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2 text-xs text-[#102344]"
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Primary Button Text</label>
+              <label className="text-xs font-bold text-[#101E3A]">Primary Button Text</label>
               <input
                 type="text"
                 value={cta.primaryBtnText}
                 onChange={(e) => setCta({ ...cta, primaryBtnText: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#101E3A]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Secondary Button Text</label>
+              <label className="text-xs font-bold text-[#101E3A]">Primary Button Link</label>
+              <input
+                type="text"
+                value={cta.primaryBtnHref}
+                onChange={(e) => setCta({ ...cta, primaryBtnHref: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#101E3A]"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-[#101E3A]">Secondary Button Text</label>
               <input
                 type="text"
                 value={cta.secondaryBtnText}
                 onChange={(e) => setCta({ ...cta, secondaryBtnText: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#101E3A]"
               />
             </div>
+            <div>
+              <label className="text-xs font-bold text-[#101E3A]">Secondary Button Link</label>
+              <input
+                type="text"
+                value={cta.secondaryBtnHref}
+                onChange={(e) => setCta({ ...cta, secondaryBtnHref: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#101E3A]"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* SECTION 8: LAYOUT & VISIBILITY */}
+      {activeTab === "layout" && (
+        <div className="card p-6 bg-white space-y-4">
+          <div className="border-b border-[#E2E8F0] pb-3">
+            <h3 className="text-lg font-bold text-[#101E3A]">Homepage Section Order &amp; Visibility</h3>
+            <p className="text-xs text-[#26354A]">
+              Reorder homepage sections or toggle their public visibility. Changes follow the Draft &rarr; Publish workflow.
+            </p>
+          </div>
+
+          <div className="space-y-2.5">
+            {layout.sections.map((sec, idx) => (
+              <div
+                key={sec.key}
+                className="flex items-center justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F7FAFC]/60 px-4 py-3"
+              >
+                <div className="flex items-center gap-3">
+                  <input
+                    type="checkbox"
+                    checked={sec.visible}
+                    onChange={(e) => {
+                      const next = [...layout.sections];
+                      next[idx] = { ...sec, visible: e.target.checked };
+                      setLayout({ sections: next });
+                    }}
+                    className="h-4 w-4 accent-[#147D85]"
+                  />
+                  <div>
+                    <p className="text-sm font-bold text-[#101E3A]">{sec.label}</p>
+                    <p className="text-[11px] text-[#26354A]">Key: {sec.key}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={idx === 0}
+                    onClick={() => {
+                      const next = [...layout.sections];
+                      const tmp = next[idx - 1];
+                      next[idx - 1] = next[idx];
+                      next[idx] = tmp;
+                      setLayout({ sections: next });
+                    }}
+                    className="rounded border border-[#E2E8F0] bg-white p-1.5 text-[#101E3A] disabled:opacity-40"
+                    aria-label={`Move ${sec.label} up`}
+                  >
+                    <ArrowUp size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={idx === layout.sections.length - 1}
+                    onClick={() => {
+                      const next = [...layout.sections];
+                      const tmp = next[idx + 1];
+                      next[idx + 1] = next[idx];
+                      next[idx] = tmp;
+                      setLayout({ sections: next });
+                    }}
+                    className="rounded border border-[#E2E8F0] bg-white p-1.5 text-[#101E3A] disabled:opacity-40"
+                    aria-label={`Move ${sec.label} down`}
+                  >
+                    <ArrowDown size={14} />
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}

@@ -11,14 +11,14 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-white text-[#101E3A]">
-      <section className="bg-[#F7F5EF] border-b border-[#E8E5DC]">
+    <div className="bg-white text-[#17243B]">
+      <section className="bg-[#F5FAFA] border-b border-[#E2E8F0]">
         <div className="container-editorial py-16">
           <span className="eyebrow">Legal &amp; Privacy</span>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#101E3A]">
+          <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#102344]">
             Privacy Policy
           </h1>
-          <p className="mt-3 text-sm text-[#26354A]">
+          <p className="mt-3 text-sm text-[#64748B]">
             NALVIN HOSPITAL — CARE • COMPASSION • CURE
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </div>
 
-          <div className="pt-4 border-t border-[#E8E5DC]">
+          <div className="pt-4 border-t border-[#E2E8F0]">
             <Link href="/contact" className="font-bold text-[#147D85] hover:text-[#101E3A]">
               &larr; Return to Contact Us
             </Link>

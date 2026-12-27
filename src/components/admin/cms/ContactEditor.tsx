@@ -56,7 +56,7 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
   return (
     <div className="space-y-6">
       {/* Sub-tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#DCE8F0] pb-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#E2E8F0] pb-3">
         {[
           { id: "address", label: "A. Hospital Location", icon: MapPin },
           { id: "phones", label: "B. Phone Helplines", icon: Phone },
@@ -73,8 +73,8 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
               onClick={() => setActiveTab(tab.id as any)}
               className={`cursor-pointer inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
                 activeTab === tab.id
-                  ? "bg-[#071B68] text-white shadow-xs"
-                  : "bg-white text-[#5D6B85] hover:bg-[#EFFBFC] hover:text-[#071B68] border border-[#DCE8F0]"
+                  ? "bg-[#147D85] text-white shadow-xs"
+                  : "bg-white text-[#64748B] hover:bg-[#EFF8F8] hover:text-[#102344] border border-[#E2E8F0]"
               }`}
             >
               <Icon size={13} />
@@ -86,89 +86,89 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
 
       {/* A. HOSPITAL LOCATION */}
       {activeTab === "address" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-4">
-          <h3 className="text-lg font-bold text-[#071B68]">Hospital Location & Physical Address</h3>
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-4">
+          <h3 className="text-lg font-bold text-[#102344]">Hospital Location & Physical Address</h3>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Hospital Official Name</label>
+              <label className="text-xs font-bold text-[#102344]">Hospital Official Name</label>
               <input
                 type="text"
                 value={contact.hospitalName}
                 onChange={(e) => setContact({ ...contact, hospitalName: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Brand Tagline</label>
+              <label className="text-xs font-bold text-[#102344]">Brand Tagline</label>
               <input
                 type="text"
                 value={contact.tagline}
                 onChange={(e) => setContact({ ...contact, tagline: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Full Street Address</label>
+            <label className="text-xs font-bold text-[#102344]">Full Street Address</label>
             <textarea
               rows={2}
               value={contact.address}
               onChange={(e) => setContact({ ...contact, address: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2.5 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#102344]"
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-4">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Locality / Area</label>
+              <label className="text-xs font-bold text-[#102344]">Locality / Area</label>
               <input
                 type="text"
                 value={contact.locality}
                 onChange={(e) => setContact({ ...contact, locality: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">City</label>
+              <label className="text-xs font-bold text-[#102344]">City</label>
               <input
                 type="text"
                 value={contact.city}
                 onChange={(e) => setContact({ ...contact, city: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">State</label>
+              <label className="text-xs font-bold text-[#102344]">State</label>
               <input
                 type="text"
                 value={contact.state}
                 onChange={(e) => setContact({ ...contact, state: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">Postal PIN Code</label>
+              <label className="text-xs font-bold text-[#102344]">Postal PIN Code</label>
               <input
                 type="text"
                 value={contact.pincode}
                 onChange={(e) => setContact({ ...contact, pincode: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Google Maps URL (Official Navigation Link)</label>
+            <label className="text-xs font-bold text-[#102344]">Google Maps URL (Official Navigation Link)</label>
             <input
               type="url"
               value={contact.googleMapsUrl || ""}
               onChange={(e) => setContact({ ...contact, googleMapsUrl: e.target.value })}
               placeholder="https://www.google.com/maps/search/?api=1&query=..."
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-mono text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-mono text-[#102344]"
             />
-            <p className="mt-1 text-[11px] text-[#5D6B85]">
+            <p className="mt-1 text-[11px] text-[#64748B]">
               Master Google Maps navigation URL used across the header, footer, contact page, and map directions button.
             </p>
           </div>
@@ -177,18 +177,18 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
 
       {/* B. PHONE DIRECT CALL */}
       {activeTab === "phones" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-4">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-bold text-[#071B68]">Phone & Direct Call Numbers</h3>
-              <p className="text-xs text-[#5D6B85]">
+              <h3 className="text-lg font-bold text-[#102344]">Phone & Direct Call Numbers</h3>
+              <p className="text-xs text-[#64748B]">
                 Manage hospital helplines. The primary number is displayed in the header and top contact banner.
               </p>
             </div>
             <button
               type="button"
               onClick={handleAddPhone}
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA]"
+              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B]"
             >
               <Plus size={14} />
               <span>Add Phone</span>
@@ -199,11 +199,11 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
             {contact.phoneNumbers.map((ph, idx) => (
               <div
                 key={ph.id}
-                className="p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+                className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
               >
                 <div className="grid gap-3 sm:grid-cols-2 flex-1 w-full">
                   <div>
-                    <label className="text-[11px] font-bold text-[#071B68]">Label / Department</label>
+                    <label className="text-[11px] font-bold text-[#102344]">Label / Department</label>
                     <input
                       type="text"
                       value={ph.label}
@@ -212,11 +212,11 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                         list[idx].label = e.target.value;
                         setContact({ ...contact, phoneNumbers: list });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#071B68]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#102344]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-[#071B68]">Phone Number</label>
+                    <label className="text-[11px] font-bold text-[#102344]">Phone Number</label>
                     <input
                       type="text"
                       value={ph.number}
@@ -226,13 +226,13 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                         list[idx].raw = e.target.value.replace(/[^0-9+]/g, "");
                         setContact({ ...contact, phoneNumbers: list });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#071B68] font-mono"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#102344] font-mono"
                     />
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <label className="flex items-center gap-1.5 text-xs text-[#071B68] cursor-pointer">
+                  <label className="flex items-center gap-1.5 text-xs text-[#102344] cursor-pointer">
                     <input
                       type="radio"
                       name="primaryPhone"
@@ -248,7 +248,7 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                     <span className="text-[11px] font-semibold">Primary</span>
                   </label>
 
-                  <label className="flex items-center gap-1.5 text-xs text-[#071B68] cursor-pointer">
+                  <label className="flex items-center gap-1.5 text-xs text-[#102344] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={ph.isActive}
@@ -277,8 +277,8 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
 
       {/* C. WHATSAPP */}
       {activeTab === "whatsapp" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-4">
-          <h3 className="text-lg font-bold text-[#071B68]">WhatsApp Consultation Management</h3>
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-4">
+          <h3 className="text-lg font-bold text-[#102344]">WhatsApp Consultation Management</h3>
 
           <div className="flex items-center gap-2">
             <input
@@ -291,16 +291,16 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                   whatsapp: { ...contact.whatsapp, isEnabled: e.target.checked },
                 })
               }
-              className="h-4 w-4 rounded border-slate-300 text-[#087FBA]"
+              className="h-4 w-4 rounded border-slate-300 text-[#147D85]"
             />
-            <label htmlFor="waToggle" className="text-xs font-bold text-[#071B68] cursor-pointer">
+            <label htmlFor="waToggle" className="text-xs font-bold text-[#102344] cursor-pointer">
               Enable WhatsApp Contact Button across the website
             </label>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-bold text-[#071B68]">WhatsApp Number</label>
+              <label className="text-xs font-bold text-[#102344]">WhatsApp Number</label>
               <input
                 type="text"
                 value={contact.whatsapp.number}
@@ -314,11 +314,11 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                     },
                   })
                 }
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs font-mono text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-mono text-[#102344]"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-[#071B68]">WhatsApp Button Text</label>
+              <label className="text-xs font-bold text-[#102344]">WhatsApp Button Text</label>
               <input
                 type="text"
                 value={contact.whatsapp.buttonText}
@@ -328,13 +328,13 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                     whatsapp: { ...contact.whatsapp, buttonText: e.target.value },
                   })
                 }
-                className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Default Pre-filled Message</label>
+            <label className="text-xs font-bold text-[#102344]">Default Pre-filled Message</label>
             <input
               type="text"
               value={contact.whatsapp.defaultMessage}
@@ -344,11 +344,11 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                   whatsapp: { ...contact.whatsapp, defaultMessage: e.target.value },
                 })
               }
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white px-3 py-2 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
             />
           </div>
 
-          <div className="p-3 bg-[#EFFBFC] rounded-xl text-xs text-[#087FBA] font-mono break-all border border-[#DCE8F0]">
+          <div className="p-3 bg-[#EFF8F8] rounded-xl text-xs text-[#147D85] font-mono break-all border border-[#E2E8F0]">
             Generated URL: https://wa.me/{contact.whatsapp.raw}?text=
             {encodeURIComponent(contact.whatsapp.defaultMessage)}
           </div>
@@ -357,13 +357,13 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
 
       {/* D. EMAILS */}
       {activeTab === "emails" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-4">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold text-[#071B68]">Official Email Addresses</h3>
+            <h3 className="text-lg font-bold text-[#102344]">Official Email Addresses</h3>
             <button
               type="button"
               onClick={handleAddEmail}
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#071B68] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#087FBA]"
+              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B]"
             >
               <Plus size={14} />
               <span>Add Email</span>
@@ -374,11 +374,11 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
             {contact.emails.map((em, idx) => (
               <div
                 key={em.id}
-                className="p-4 rounded-xl border border-[#DCE8F0] bg-[#F8FDFF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+                className="p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FDFF] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
               >
                 <div className="grid gap-3 sm:grid-cols-2 flex-1 w-full">
                   <div>
-                    <label className="text-[11px] font-bold text-[#071B68]">Label</label>
+                    <label className="text-[11px] font-bold text-[#102344]">Label</label>
                     <input
                       type="text"
                       value={em.label}
@@ -387,11 +387,11 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                         list[idx].label = e.target.value;
                         setContact({ ...contact, emails: list });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#071B68]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#102344]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-[#071B68]">Email Address</label>
+                    <label className="text-[11px] font-bold text-[#102344]">Email Address</label>
                     <input
                       type="email"
                       value={em.email}
@@ -400,13 +400,13 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                         list[idx].email = e.target.value;
                         setContact({ ...contact, emails: list });
                       }}
-                      className="mt-1 w-full rounded-lg border border-[#DCE8F0] bg-white px-2.5 py-1.5 text-xs text-[#071B68]"
+                      className="mt-1 w-full rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs text-[#102344]"
                     />
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <label className="flex items-center gap-1.5 text-xs text-[#071B68] cursor-pointer">
+                  <label className="flex items-center gap-1.5 text-xs text-[#102344] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={em.isActive}
@@ -435,16 +435,16 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
 
       {/* E. 7-DAY OPERATING HOURS */}
       {activeTab === "hours" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-4">
-          <h3 className="text-lg font-bold text-[#071B68]">Hospital 7-Day Operating Hours</h3>
-          <p className="text-xs text-[#5D6B85]">
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-4">
+          <h3 className="text-lg font-bold text-[#102344]">Hospital 7-Day Operating Hours</h3>
+          <p className="text-xs text-[#64748B]">
             Set opening/closing timings for each day of the week. Updates automatically across the header, footer, and contact page.
           </p>
 
-          <div className="divide-y divide-[#DCE8F0]">
+          <div className="divide-y divide-[#E2E8F0]">
             {contact.operatingHours.map((oh, idx) => (
               <div key={oh.day} className="py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div className="w-28 font-bold text-xs text-[#071B68]">{oh.day}</div>
+                <div className="w-28 font-bold text-xs text-[#102344]">{oh.day}</div>
 
                 <div className="flex items-center gap-3 flex-1">
                   <label className="flex items-center gap-1.5 text-xs cursor-pointer">
@@ -457,7 +457,7 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                         setContact({ ...contact, operatingHours: list });
                       }}
                     />
-                    <span className="text-xs font-semibold text-[#071B68]">
+                    <span className="text-xs font-semibold text-[#102344]">
                       {oh.isOpen ? "Open" : "Closed"}
                     </span>
                   </label>
@@ -472,9 +472,9 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                           list[idx].openTime = e.target.value;
                           setContact({ ...contact, operatingHours: list });
                         }}
-                        className="w-24 rounded-lg border border-[#DCE8F0] px-2 py-1 text-xs text-center font-mono"
+                        className="w-24 rounded-lg border border-[#E2E8F0] px-2 py-1 text-xs text-center font-mono"
                       />
-                      <span className="text-xs text-[#5D6B85]">–</span>
+                      <span className="text-xs text-[#64748B]">–</span>
                       <input
                         type="text"
                         value={oh.closeTime}
@@ -483,7 +483,7 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                           list[idx].closeTime = e.target.value;
                           setContact({ ...contact, operatingHours: list });
                         }}
-                        className="w-24 rounded-lg border border-[#DCE8F0] px-2 py-1 text-xs text-center font-mono"
+                        className="w-24 rounded-lg border border-[#E2E8F0] px-2 py-1 text-xs text-center font-mono"
                       />
                     </div>
                   )}
@@ -497,7 +497,7 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                       list[idx].note = e.target.value;
                       setContact({ ...contact, operatingHours: list });
                     }}
-                    className="flex-1 rounded-lg border border-[#DCE8F0] px-2 py-1 text-xs text-[#5D6B85]"
+                    className="flex-1 rounded-lg border border-[#E2E8F0] px-2 py-1 text-xs text-[#64748B]"
                   />
                 </div>
               </div>
@@ -508,11 +508,11 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
 
       {/* F. VISITING INFO */}
       {activeTab === "visiting" && (
-        <div className="card p-6 border border-[#DCE8F0] bg-white space-y-4">
-          <h3 className="text-lg font-bold text-[#071B68]">Patient Visiting & Facility Guidance</h3>
+        <div className="card p-6 border border-[#E2E8F0] bg-white space-y-4">
+          <h3 className="text-lg font-bold text-[#102344]">Patient Visiting & Facility Guidance</h3>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Walk-In Enquiry Guidance</label>
+            <label className="text-xs font-bold text-[#102344]">Walk-In Enquiry Guidance</label>
             <textarea
               rows={2}
               value={contact.visitingInfo.walkInInfo}
@@ -522,12 +522,12 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                   visitingInfo: { ...contact.visitingInfo, walkInInfo: e.target.value },
                 })
               }
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2.5 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#102344]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Visiting Instructions</label>
+            <label className="text-xs font-bold text-[#102344]">Visiting Instructions</label>
             <textarea
               rows={2}
               value={contact.visitingInfo.visitingInstructions}
@@ -537,12 +537,12 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                   visitingInfo: { ...contact.visitingInfo, visitingInstructions: e.target.value },
                 })
               }
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2.5 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#102344]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Accessibility Information</label>
+            <label className="text-xs font-bold text-[#102344]">Accessibility Information</label>
             <textarea
               rows={2}
               value={contact.visitingInfo.accessibilityInfo}
@@ -552,12 +552,12 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                   visitingInfo: { ...contact.visitingInfo, accessibilityInfo: e.target.value },
                 })
               }
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2.5 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#102344]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[#071B68]">Parking & Transportation Guidance</label>
+            <label className="text-xs font-bold text-[#102344]">Parking & Transportation Guidance</label>
             <textarea
               rows={2}
               value={contact.visitingInfo.parkingInfo || ""}
@@ -568,7 +568,7 @@ export default function ContactEditor({ contact, setContact }: ContactEditorProp
                 })
               }
               placeholder="Designated patient parking space available on premises..."
-              className="mt-1 w-full rounded-xl border border-[#DCE8F0] bg-white p-2.5 text-xs text-[#071B68]"
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#102344]"
             />
           </div>
         </div>

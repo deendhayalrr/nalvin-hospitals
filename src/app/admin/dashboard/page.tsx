@@ -156,22 +156,22 @@ function DashboardContent() {
       {!configured && <SupabaseSetupBanner configured={false} />}
 
       {/* Welcome Banner */}
-      <div className="rounded-xl border border-[#E8E5DC] bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded bg-[#DCECE8] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#147D85]">
+          <span className="inline-flex items-center gap-1.5 rounded bg-[#E6F4F4] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#147D85]">
             <ShieldCheck size={13} />
             <span>NALVIN HOSPITAL CMS</span>
           </span>
-          <h2 className="mt-3 text-2xl sm:text-3xl font-bold text-[#101E3A]">
+          <h2 className="mt-3 text-2xl sm:text-3xl font-bold text-[#102344]">
             Hospital Content &amp; Operations Console
           </h2>
-          <p className="mt-1 text-sm text-[#26354A]">
-            Manage doctors, orthopaedic departments, treatments, facilities, gallery photography, and public enquiries.
+          <p className="mt-1 text-sm text-[#64748B]">
+            Manage doctors, orthopaedic departments, treatments, facilities, gallery photography, and enquiries.
           </p>
         </div>
         <Link
           href="/admin/dashboard/website-content?tab=homepage"
-          className="inline-flex items-center gap-2 rounded-md bg-[#101E3A] px-5 py-3 text-xs font-bold text-white hover:bg-[#147D85] transition-colors shrink-0"
+          className="inline-flex items-center gap-2 rounded-md bg-[#147D85] px-5 py-3 text-xs font-bold text-white hover:bg-[#0F646B] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#147D85]/40"
         >
           <Globe size={15} />
           <span>Website Content Studio</span>
@@ -188,17 +188,17 @@ function DashboardContent() {
               <Link
                 key={mod.title}
                 href={mod.href}
-                className="rounded-xl border border-[#E8E5DC] bg-white p-6 hover:border-[#147D85] transition-colors flex items-center justify-between group"
+                className="rounded-xl border border-[#E2E8F0] bg-white p-6 hover:border-[#147D85] transition-colors flex items-center justify-between group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#147D85]/40"
               >
                 <div className="space-y-1">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#26354A]/70">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                     {mod.title}
                   </p>
-                  <p className="text-3xl font-bold text-[#101E3A]">
+                  <p className="text-3xl font-bold text-[#17243B]">
                     {loading ? "—" : mod.count}
                   </p>
                 </div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#F7F5EF] border border-[#E8E5DC] text-[#147D85] group-hover:bg-[#101E3A] group-hover:text-white transition-colors">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#EFF8F8] border border-[#E2E8F0] text-[#147D85] group-hover:bg-[#147D85] group-hover:text-white group-hover:border-[#147D85] transition-colors">
                   <Icon size={20} />
                 </div>
               </Link>
@@ -208,10 +208,10 @@ function DashboardContent() {
       )}
 
       {/* Admin User Management */}
-      <div className="rounded-xl border border-[#E8E5DC] bg-white p-6 sm:p-8 space-y-6">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white p-6 sm:p-8 space-y-6">
         <div>
-          <h3 className="text-lg font-bold text-[#101E3A]">Admin User Management</h3>
-          <p className="mt-1 text-sm text-[#26354A]">
+          <h3 className="text-lg font-bold text-[#102344]">Admin User Management</h3>
+          <p className="mt-1 text-sm text-[#64748B]">
             Add or revoke authorized NALVIN HOSPITAL administrators (requires existing Supabase Auth user).
           </p>
         </div>
@@ -220,14 +220,14 @@ function DashboardContent() {
           <div
             className={`flex items-center gap-2 rounded-lg border p-3.5 text-sm ${
               actionMsg.type === "success"
-                ? "border-[#42B89A]/40 bg-[#DCECE8]/60 text-[#101E3A]"
-                : "border-red-200 bg-red-50 text-red-900"
+                ? "border-[#15803D]/30 bg-[#DCFCE7] text-[#17243B]"
+                : "border-[#DC2626]/30 bg-[#FEF2F2] text-[#DC2626]"
             }`}
           >
             {actionMsg.type === "success" ? (
-              <CheckCircle2 size={16} className="text-[#147D85]" />
+              <CheckCircle2 size={16} className="text-[#15803D]" />
             ) : (
-              <AlertCircle size={16} className="text-red-600" />
+              <AlertCircle size={16} className="text-[#DC2626]" />
             )}
             <span>{actionMsg.text}</span>
           </div>
@@ -240,19 +240,19 @@ function DashboardContent() {
             placeholder="admin@nalvinhospital.com"
             value={newAdminEmail}
             onChange={(e) => setNewAdminEmail(e.target.value)}
-            className="rounded-md border border-[#E8E5DC] px-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
+            className="rounded-md border border-[#E2E8F0] px-3 py-2 text-sm text-[#17243B] focus:border-[#147D85] focus:outline-none focus:ring-2 focus:ring-[#147D85]/20"
           />
           <input
             type="text"
             placeholder="Full Name"
             value={newAdminName}
             onChange={(e) => setNewAdminName(e.target.value)}
-            className="rounded-md border border-[#E8E5DC] px-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
+            className="rounded-md border border-[#E2E8F0] px-3 py-2 text-sm text-[#17243B] focus:border-[#147D85] focus:outline-none focus:ring-2 focus:ring-[#147D85]/20"
           />
           <select
             value={newAdminRole}
             onChange={(e) => setNewAdminRole(e.target.value)}
-            className="rounded-md border border-[#E8E5DC] px-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
+            className="rounded-md border border-[#E2E8F0] px-3 py-2 text-sm text-[#17243B] focus:border-[#147D85] focus:outline-none focus:ring-2 focus:ring-[#147D85]/20"
           >
             <option value="admin">Admin</option>
             <option value="super_admin">Super Admin</option>
@@ -261,7 +261,7 @@ function DashboardContent() {
           <button
             type="submit"
             disabled={actionLoading || !configured}
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#101E3A] px-4 py-2 text-xs font-bold text-white hover:bg-[#147D85] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#147D85] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F646B] disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#147D85]/40"
           >
             <UserPlus size={15} />
             <span>{actionLoading ? "Saving..." : "Authorize Admin"}</span>
@@ -269,9 +269,9 @@ function DashboardContent() {
         </form>
 
         {adminUsers.length > 0 && (
-          <div className="overflow-x-auto border border-[#E8E5DC] rounded-lg">
+          <div className="overflow-x-auto border border-[#E2E8F0] rounded-lg">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#F7F5EF] border-b border-[#E8E5DC] text-[11px] font-bold uppercase tracking-wider text-[#26354A]">
+              <thead className="bg-[#F1F5F9] border-b border-[#E2E8F0] text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                 <tr>
                   <th className="px-4 py-3">Email</th>
                   <th className="px-4 py-3">Role</th>
@@ -279,12 +279,12 @@ function DashboardContent() {
                   <th className="px-4 py-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8E5DC]">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {adminUsers.map((u) => (
                   <tr key={u.id}>
-                    <td className="px-4 py-3 font-semibold text-[#101E3A]">{u.email}</td>
+                    <td className="px-4 py-3 font-semibold text-[#17243B]">{u.email}</td>
                     <td className="px-4 py-3 text-xs uppercase font-bold text-[#147D85]">{u.role}</td>
-                    <td className="px-4 py-3 text-xs">
+                    <td className="px-4 py-3 text-xs text-[#64748B]">
                       {u.is_active ? "Active" : "Revoked"}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -292,7 +292,7 @@ function DashboardContent() {
                         <button
                           type="button"
                           onClick={() => handleRevokeAdmin(u.email)}
-                          className="inline-flex items-center gap-1 rounded border border-red-200 px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
+                          className="inline-flex items-center gap-1 rounded border border-[#DC2626]/30 px-2.5 py-1 text-xs font-semibold text-[#DC2626] hover:bg-[#FEF2F2] transition-colors"
                         >
                           <UserMinus size={13} />
                           <span>Revoke</span>

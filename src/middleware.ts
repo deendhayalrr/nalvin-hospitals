@@ -53,8 +53,7 @@ export function middleware(request: NextRequest) {
   const hasSupabaseSession = allCookies.some(
     (c) =>
       (c.name.startsWith("sb-") && c.name.endsWith("-auth-token")) ||
-      c.name === "sb-access-token" ||
-      c.name === "nalvin_admin_token"
+      c.name === "sb-access-token"
   );
 
   // Dedicated local admin dev server (localhost:3001) or legacy admin subdomain:

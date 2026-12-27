@@ -1,63 +1,90 @@
 @import "tailwindcss";
 
 @theme {
-  /* NALVIN HOSPITAL Official Editorial Design System */
-  --color-midnight: #101E3A;
+  /* NALVIN HOSPITAL Centralized Healthcare Design System */
+  --color-primary-navy: #102344;
+  --color-primary-teal: #147D85;
+  --color-primary-teal-hover: #0F646B;
+  --color-secondary-teal: #42B89A;
+  --color-page-bg: #F7FAFC;
+  --color-card-bg: #FFFFFF;
+  --color-text-primary: #17243B;
+  --color-text-secondary: #64748B;
+  --color-border-subtle: #E2E8F0;
+  --color-muted-bg: #F1F5F9;
+  --color-teal-tint: #EFF8F8;
+  --color-teal-active: #E6F4F4;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-error: #DC2626;
+
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F5FAFA;
+  --color-bg-alternate: #F7FAFC;
+  --color-midnight: #102344;
   --color-teal-deep: #147D85;
   --color-teal-hover: #0F646B;
   --color-soft-green: #42B89A;
-  --color-ivory: #F7F5EF;
-  --color-stone: #E8E5DC;
-  --color-white: #FFFFFF;
-  --color-slate: #26354A;
-  --color-gold-muted: #C59B62;
-  --color-pale-sage: #DCECE8;
+  --color-slate: #475569;
+  --color-muted: #64748B;
+  --color-border: #E2E8F0;
 
-  /* Backward-compatible semantic aliases */
-  --color-navy: #101E3A;
-  --color-navy-dark: #0A1429;
+  /* Semantic aliases */
+  --color-navy: #102344;
   --color-secondary-blue: #147D85;
   --color-turquoise: #42B89A;
-  --color-turquoise-dark: #147D85;
-  --color-aqua: #F7F5EF;
-  --color-aqua-soft: #DCECE8;
-  --color-main-text: #101E3A;
-  --color-secondary-text: #26354A;
-  --color-border-line: #E8E5DC;
+  --color-white: #FFFFFF;
+  --color-main-text: #17243B;
+  --color-secondary-text: #64748B;
+  --color-border-line: #E2E8F0;
 
   --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 :root {
   color-scheme: light !important;
   supported-color-schemes: light !important;
-  --nalvin-midnight: #101E3A;
+  --nalvin-navy: #102344;
+  --nalvin-bg: #FFFFFF;
+  --nalvin-page-bg: #F7FAFC;
+  --nalvin-bg-soft: #F5FAFA;
+  --nalvin-bg-alt: #F7FAFC;
+  --nalvin-muted-bg: #F1F5F9;
+  --nalvin-teal-tint: #EFF8F8;
+  --nalvin-teal-active: #E6F4F4;
+  --nalvin-midnight: #102344;
   --nalvin-teal: #147D85;
+  --nalvin-teal-hover: #0F646B;
   --nalvin-green: #42B89A;
-  --nalvin-ivory: #F7F5EF;
-  --nalvin-stone: #E8E5DC;
-  --nalvin-white: #FFFFFF;
-  --nalvin-slate: #26354A;
-  --nalvin-gold: #C59B62;
-  --nalvin-sage: #DCECE8;
+  --nalvin-text-primary: #17243B;
+  --nalvin-body: #475569;
+  --nalvin-muted: #64748B;
+  --nalvin-border: #E2E8F0;
+  --nalvin-success: #15803D;
+  --nalvin-warning: #B45309;
+  --nalvin-error: #DC2626;
 }
 
 html,
 body {
   color-scheme: light !important;
   background-color: #FFFFFF !important;
-  color: #101E3A;
+  color: #475569;
   margin: 0;
   padding: 0;
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #101E3A;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -66,53 +93,46 @@ h1, h2, h3, h4, h5, h6 {
   body {
     color-scheme: light !important;
     background-color: #FFFFFF !important;
-    color: #101E3A;
+    color: #475569;
   }
 }
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-input,
-textarea,
-select {
-  font: inherit;
-  color: #101E3A;
-  background-color: #FFFFFF;
-}
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: #17243B;
+    background-color: #FFFFFF;
+  }
 
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-.container-editorial {
-  width: min(1240px, calc(100% - 32px));
-  margin-inline: auto;
-}
-
-@media (min-width: 640px) {
-  .container-editorial {
-    width: min(1240px, calc(100% - 64px));
+  button {
+    font: inherit;
+    cursor: pointer;
   }
 }
 
+.container-editorial,
 .container {
   width: min(1240px, calc(100% - 32px));
   margin-inline: auto;
 }
 
 @media (min-width: 640px) {
+  .container-editorial,
   .container {
     width: min(1240px, calc(100% - 64px));
   }
@@ -123,14 +143,15 @@ button {
   align-items: center;
   gap: 0.5rem;
   color: #147D85;
+  font-family: "Inter", sans-serif;
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .section {
-  padding: 88px 0;
+  padding: 84px 0;
 }
 
 @media (max-width: 768px) {
@@ -143,15 +164,17 @@ button {
   margin: 10px 0 16px;
   color: #101E3A;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(2rem, 3.4vw, 2.85rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   font-weight: 700;
 }
 
 .section-copy {
-  max-width: 620px;
-  color: #26354A;
+  max-width: 60ch;
+  color: #475569;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
   line-height: 1.75;
   font-size: 1.025rem;
 }
@@ -161,23 +184,23 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 6px;
-  background-color: #101E3A;
+  border-radius: 8px;
+  background-color: #147D85;
   color: #FFFFFF !important;
   padding: 13px 26px;
   font-weight: 600;
   font-size: 0.925rem;
-  letter-spacing: 0.01em;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-  border: 1px solid #101E3A;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid #147D85;
   cursor: pointer;
 }
 
 .btn-primary:hover {
-  background-color: #147D85;
-  border-color: #147D85;
+  background-color: #0F646B;
+  border-color: #0F646B;
   color: #FFFFFF !important;
   transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(20, 125, 133, 0.18);
 }
 
 .btn-outline {
@@ -185,20 +208,21 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 6px;
-  border: 1px solid #101E3A;
-  background-color: transparent;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  background-color: #FFFFFF;
   color: #101E3A;
   padding: 13px 26px;
   font-weight: 600;
   font-size: 0.925rem;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   cursor: pointer;
 }
 
 .btn-outline:hover {
-  background-color: #F7F5EF;
-  color: #101E3A;
+  border-color: #147D85;
+  background-color: #F5FAFA;
+  color: #147D85;
 }
 
 .btn-teal {
@@ -206,7 +230,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: #147D85;
   color: #FFFFFF !important;
   padding: 13px 26px;
@@ -224,14 +248,25 @@ button {
 }
 
 .editorial-card {
-  border: 1px solid #E8E5DC;
-  border-radius: 10px;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
   background-color: #FFFFFF;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .editorial-card:hover {
   border-color: #147D85;
-  box-shadow: 0 12px 32px rgba(16, 30, 58, 0.06);
-  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(16, 30, 58, 0.06);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

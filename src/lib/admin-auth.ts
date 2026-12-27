@@ -33,10 +33,4 @@ export async function signOutAdmin(): Promise<void> {
       // Ignore network errors during sign-out cleanup
     }
   }
-
-  // Clear session cookie used by Next.js middleware
-  if (typeof document !== "undefined") {
-    document.cookie =
-      "nalvin_admin_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
-  }
 }

@@ -14,14 +14,24 @@ import {
   X,
 } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { revalidatePublicContentAction } from "@/app/actions/revalidate";
 import SupabaseSetupBanner from "@/components/admin/SupabaseSetupBanner";
+import ImageUploader from "@/components/admin/cms/ImageUploader";
+
+export interface SelectOption {
+  value: string;
+  label: string;
+}
 
 export interface FieldConfig {
   key: string;
   label: string;
-  type: "text" | "textarea" | "number" | "checkbox" | "tags";
+  type: "text" | "textarea" | "number" | "checkbox" | "tags" | "image" | "select";
   required?: boolean;
   placeholder?: string;
+  options?: SelectOption[];
+  emptyOptionLabel?: string;
+  emptyStateNote?: string;
 }
 
 interface EntityManagerProps {
@@ -31,6 +41,13 @@ interface EntityManagerProps {
   fields: FieldConfig[];
   defaultRecords: Array<Record<string, unknown>>;
   slugSourceField?: string;
+}
+
+function isValidUuid(id: unknown): id is string {
+  return (
+    typeof id === "string" &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
+  );
 }
 
 function toSlug(value: string): string {
@@ -51,6 +68,8 @@ export default function EntityManager({
 }: EntityManagerProps) {
   const [records, setRecords] = useState<Array<Record<string, unknown>>>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [importingDefaults, setImportingDefaults] = useState(false);
   const [configured, setConfigured] = useState(false);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
@@ -64,12 +83,14 @@ export default function EntityManager({
 
   const loadRecords = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     const isConfig = isSupabaseConfigured();
     setConfigured(isConfig);
     const supabase = getSupabaseClient();
 
     if (!isConfig || !supabase) {
-      setRecords(defaultRecords);
+      setRecords([]);
+      setLoadError("Supabase is not configured. Connect your Nalvin Supabase project to manage records.");
       setLoading(false);
       return;
     }
@@ -80,14 +101,17 @@ export default function EntityManager({
         .select("*")
         .order("display_order", { ascending: true });
       if (error) throw error;
-      setRecords((data && data.length > 0 ? data : defaultRecords) as Array<Record<string, unknown>>);
-    } catch (err) {
+      setRecords((data || []) as Array<Record<string, unknown>>);
+    } catch (err: unknown) {
       console.error(`[Admin ${tableName}] Load error:`, err);
-      setRecords(defaultRecords);
+      setRecords([]);
+      setLoadError(
+        err instanceof Error ? err.message : `Failed to load ${tableName} from Supabase.`
+      );
     } finally {
       setLoading(false);
     }
-  }, [tableName, defaultRecords]);
+  }, [tableName]);
 
   useEffect(() => {
     loadRecords();
@@ -112,6 +136,35 @@ export default function EntityManager({
     setModalOpen(true);
   };
 
+  const handleImportDefaults = async () => {
+    setFeedback(null);
+    if (!configured || defaultRecords.length === 0) return;
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+
+    setImportingDefaults(true);
+    try {
+      const payloads = defaultRecords.map((rec) => {
+        const { id: _id, created_at: _c, updated_at: _u, ...rest } = rec;
+        if ("department_id" in rest && !isValidUuid(rest.department_id)) {
+          rest.department_id = null;
+        }
+        return rest;
+      });
+      const { error } = await supabase.from(tableName).insert(payloads);
+      if (error) throw error;
+      setFeedback({ type: "success", text: "Starter records created in database." });
+      await loadRecords();
+    } catch (err: unknown) {
+      setFeedback({
+        type: "error",
+        text: err instanceof Error ? err.message : "Failed to create starter records.",
+      });
+    } finally {
+      setImportingDefaults(false);
+    }
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setFeedback(null);
@@ -124,6 +177,16 @@ export default function EntityManager({
       return;
     }
 
+    for (const field of fields) {
+      if (field.required) {
+        const val = formState[field.key];
+        if (typeof val !== "string" || !val.trim()) {
+          setFeedback({ type: "error", text: `${field.label} is required.` });
+          return;
+        }
+      }
+    }
+
     const supabase = getSupabaseClient();
     if (!supabase) return;
 
@@ -132,9 +195,54 @@ export default function EntityManager({
       const payload: Record<string, unknown> = { ...formState };
       if (slugSourceField && !payload.slug && typeof payload[slugSourceField] === "string") {
         payload.slug = toSlug(payload[slugSourceField] as string);
+      } else if (typeof payload.slug === "string" && payload.slug.trim()) {
+        payload.slug = toSlug(payload.slug);
+      }
+
+      if (slugSourceField) {
+        if (typeof payload.slug !== "string" || !payload.slug.trim()) {
+          throw new Error("Slug is required.");
+        }
+        const duplicate = records.find(
+          (r) => String(r.slug || "").toLowerCase() === String(payload.slug).toLowerCase() && String(r.id) !== String(editingId || "")
+        );
+        if (duplicate) {
+          throw new Error(`Slug "${payload.slug}" already exists. Please use a unique slug.`);
+        }
+      }
+
+      if (typeof payload.image_url === "string" && payload.image_url.trim()) {
+        const trimmedUrl = payload.image_url.trim();
+        const isValidImg =
+          trimmedUrl.startsWith("/") ||
+          trimmedUrl.startsWith("https://") ||
+          trimmedUrl.startsWith("http://");
+        if (!isValidImg) {
+          throw new Error("Image URL must start with https://, http://, or /.");
+        }
+        payload.image_url = trimmedUrl;
+      }
+
+      if ("display_order" in payload) {
+        const orderNum = Number(payload.display_order);
+        if (!Number.isFinite(orderNum) || orderNum < 0) {
+          throw new Error("Display order must be a non-negative number.");
+        }
+        payload.display_order = Math.floor(orderNum);
+      }
+
+      if ("department_id" in payload) {
+        if (!payload.department_id) {
+          payload.department_id = null;
+        } else if (!isValidUuid(payload.department_id)) {
+          throw new Error("Invalid department UUID selected.");
+        }
       }
 
       if (editingId) {
+        if (!isValidUuid(editingId)) {
+          throw new Error("Cannot update record: invalid database UUID.");
+        }
         const { id: _id, created_at: _c, updated_at: _u, ...updateData } = payload;
         const { error } = await supabase.from(tableName).update(updateData).eq("id", editingId);
         if (error) throw error;
@@ -148,6 +256,10 @@ export default function EntityManager({
 
       setModalOpen(false);
       await loadRecords();
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.access_token) {
+        await revalidatePublicContentAction(session.access_token);
+      }
     } catch (err: unknown) {
       setFeedback({
         type: "error",
@@ -163,22 +275,36 @@ export default function EntityManager({
       setFeedback({ type: "error", text: "Supabase is not configured yet." });
       return;
     }
+    if (!isValidUuid(item.id)) {
+      setFeedback({ type: "error", text: "Cannot publish/unpublish: invalid database UUID." });
+      return;
+    }
     const supabase = getSupabaseClient();
     if (!supabase) return;
     const { error } = await supabase
       .from(tableName)
       .update({ is_published: !item.is_published })
       .eq("id", item.id);
-    if (!error) {
-      await loadRecords();
-      setFeedback({
-        type: "success",
-        text: `Item ${!item.is_published ? "published" : "moved to draft"}.`,
-      });
+    if (error) {
+      setFeedback({ type: "error", text: error.message });
+      return;
     }
+    await loadRecords();
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.access_token) {
+      await revalidatePublicContentAction(session.access_token);
+    }
+    setFeedback({
+      type: "success",
+      text: `Item ${!item.is_published ? "published" : "moved to draft"}.`,
+    });
   };
 
   const handleDelete = async (item: Record<string, unknown>) => {
+    if (!isValidUuid(item.id)) {
+      setFeedback({ type: "error", text: "Cannot delete: invalid database UUID." });
+      return;
+    }
     if (!confirm(`Delete "${String(item.name || item.title)}"? This action cannot be undone.`)) {
       return;
     }
@@ -189,10 +315,16 @@ export default function EntityManager({
     const supabase = getSupabaseClient();
     if (!supabase) return;
     const { error } = await supabase.from(tableName).delete().eq("id", item.id);
-    if (!error) {
-      await loadRecords();
-      setFeedback({ type: "success", text: "Record deleted." });
+    if (error) {
+      setFeedback({ type: "error", text: error.message });
+      return;
     }
+    await loadRecords();
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.access_token) {
+      await revalidatePublicContentAction(session.access_token);
+    }
+    setFeedback({ type: "success", text: "Record deleted." });
   };
 
   const filtered = records.filter((r) => {
@@ -211,7 +343,7 @@ export default function EntityManager({
     <div className="space-y-6">
       {!configured && <SupabaseSetupBanner configured={false} />}
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-[#E8E5DC] bg-white p-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-white p-6">
         <div>
           <h2 className="text-xl font-bold text-[#101E3A]">{title}</h2>
           <p className="mt-1 text-sm text-[#26354A]">{subtitle}</p>
@@ -252,7 +384,7 @@ export default function EntityManager({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by title or name..."
-            className="w-full rounded-md border border-[#E8E5DC] bg-white pl-9 pr-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
+            className="w-full rounded-md border border-[#E2E8F0] bg-white pl-9 pr-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
           />
         </div>
 
@@ -265,7 +397,7 @@ export default function EntityManager({
               className={`rounded-md px-3 py-1.5 text-xs font-bold capitalize border transition-colors ${
                 statusFilter === status
                   ? "bg-[#101E3A] text-white border-[#101E3A]"
-                  : "bg-white text-[#26354A] border-[#E8E5DC] hover:border-[#147D85]"
+                  : "bg-white text-[#26354A] border-[#E2E8F0] hover:border-[#147D85]"
               }`}
             >
               {status}
@@ -275,11 +407,54 @@ export default function EntityManager({
       </div>
 
       {/* Data Table */}
-      <div className="rounded-xl border border-[#E8E5DC] bg-white overflow-hidden">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white overflow-hidden">
         {loading ? (
           <div className="p-12 flex items-center justify-center gap-2 text-sm text-[#26354A]">
             <Loader2 size={18} className="animate-spin text-[#147D85]" />
             <span>Loading records...</span>
+          </div>
+        ) : loadError ? (
+          <div className="p-10 text-center space-y-3">
+            <AlertCircle size={24} className="mx-auto text-red-600" />
+            <p className="text-sm font-bold text-[#101E3A]">Unable to Load {title}</p>
+            <p className="text-xs text-red-700 max-w-md mx-auto">{loadError}</p>
+            <button
+              type="button"
+              onClick={loadRecords}
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-bold text-[#101E3A] hover:border-[#147D85]"
+            >
+              Retry
+            </button>
+          </div>
+        ) : records.length === 0 ? (
+          <div className="p-12 text-center space-y-4">
+            <p className="text-base font-bold text-[#101E3A]">No {title} Records in Database</p>
+            <p className="text-xs text-[#26354A] max-w-md mx-auto">
+              The database table <code className="font-mono">{tableName}</code> is currently empty.
+              Create a new record or explicitly import starter defaults into Supabase.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={openCreateModal}
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#101E3A] px-4 py-2 text-xs font-bold text-white hover:bg-[#147D85] transition-colors"
+              >
+                <Plus size={14} />
+                <span>Create New</span>
+              </button>
+              {defaultRecords.length > 0 && configured && (
+                <button
+                  type="button"
+                  disabled={importingDefaults}
+                  onClick={handleImportDefaults}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#147D85] bg-[#F5FAFA] px-4 py-2 text-xs font-bold text-[#147D85] hover:bg-[#147D85] hover:text-white transition-colors disabled:opacity-60"
+                >
+                  <span>
+                    {importingDefaults ? "Importing..." : `Import ${defaultRecords.length} Starter Defaults`}
+                  </span>
+                </button>
+              )}
+            </div>
           </div>
         ) : filtered.length === 0 ? (
           <div className="p-12 text-center text-sm text-[#26354A]">
@@ -288,7 +463,7 @@ export default function EntityManager({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#F7F5EF] border-b border-[#E8E5DC] text-[11px] font-bold uppercase tracking-wider text-[#26354A]">
+              <thead className="bg-[#F7FAFC] border-b border-[#E2E8F0] text-[11px] font-bold uppercase tracking-wider text-[#26354A]">
                 <tr>
                   <th className="px-5 py-3.5">Title / Name</th>
                   <th className="px-5 py-3.5">Details</th>
@@ -296,14 +471,14 @@ export default function EntityManager({
                   <th className="px-5 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8E5DC]">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {filtered.map((item) => {
                   const displayTitle = String(item.name || item.title || "Untitled");
                   const detail = String(
                     item.qualification || item.tagline || item.category || item.summary || ""
                   );
                   return (
-                    <tr key={String(item.id)} className="hover:bg-[#F7F5EF]/50">
+                    <tr key={String(item.id)} className="hover:bg-[#F7FAFC]/50">
                       <td className="px-5 py-4 font-bold text-[#101E3A]">{displayTitle}</td>
                       <td className="px-5 py-4 text-xs text-[#26354A] max-w-md truncate">
                         {detail || "—"}
@@ -313,7 +488,7 @@ export default function EntityManager({
                           className={`inline-flex items-center rounded px-2.5 py-0.5 text-[11px] font-bold ${
                             item.is_published
                               ? "bg-[#DCECE8] text-[#147D85]"
-                              : "bg-[#F7F5EF] text-[#26354A]"
+                              : "bg-[#F7FAFC] text-[#26354A]"
                           }`}
                         >
                           {item.is_published ? "Published" : "Draft"}
@@ -324,7 +499,7 @@ export default function EntityManager({
                           type="button"
                           onClick={() => handleTogglePublish(item)}
                           title={item.is_published ? "Unpublish" : "Publish"}
-                          className="inline-flex items-center gap-1 rounded border border-[#E8E5DC] px-2.5 py-1 text-xs font-semibold text-[#101E3A] hover:border-[#147D85]"
+                          className="inline-flex items-center gap-1 rounded border border-[#E2E8F0] px-2.5 py-1 text-xs font-semibold text-[#101E3A] hover:border-[#147D85]"
                         >
                           {item.is_published ? <EyeOff size={13} /> : <Eye size={13} />}
                           <span>{item.is_published ? "Unpublish" : "Publish"}</span>
@@ -332,7 +507,7 @@ export default function EntityManager({
                         <button
                           type="button"
                           onClick={() => openEditModal(item)}
-                          className="inline-flex items-center gap-1 rounded border border-[#E8E5DC] px-2.5 py-1 text-xs font-semibold text-[#101E3A] hover:border-[#147D85]"
+                          className="inline-flex items-center gap-1 rounded border border-[#E2E8F0] px-2.5 py-1 text-xs font-semibold text-[#101E3A] hover:border-[#147D85]"
                         >
                           <Edit3 size={13} />
                           <span>Edit</span>
@@ -358,8 +533,8 @@ export default function EntityManager({
       {/* Create / Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#101E3A]/40 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-xl rounded-xl border border-[#E8E5DC] bg-white shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E8E5DC] bg-[#F7F5EF]">
+          <div className="w-full max-w-xl rounded-xl border border-[#E2E8F0] bg-white shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] bg-[#F7FAFC]">
               <h3 className="text-base font-bold text-[#101E3A]">
                 {editingId ? `Edit ${title}` : `Add ${title}`}
               </h3>
@@ -400,9 +575,44 @@ export default function EntityManager({
                         onChange={(e) =>
                           setFormState({ ...formState, [field.key]: e.target.value })
                         }
-                        className="w-full rounded-md border border-[#E8E5DC] px-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
+                        className="w-full rounded-md border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
                       />
                     </>
+                  ) : field.type === "select" ? (
+                    <>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#101E3A] mb-1">
+                        {field.label}
+                      </label>
+                      <select
+                        value={String(formState[field.key] ?? "")}
+                        onChange={(e) =>
+                          setFormState({
+                            ...formState,
+                            [field.key]: e.target.value ? e.target.value : null,
+                          })
+                        }
+                        className="w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
+                      >
+                        <option value="">{field.emptyOptionLabel || "— None —"}</option>
+                        {(field.options || []).map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                      {(!field.options || field.options.length === 0) && field.emptyStateNote && (
+                        <p className="mt-1 text-xs text-amber-700">{field.emptyStateNote}</p>
+                      )}
+                    </>
+                  ) : field.type === "image" ? (
+                    <ImageUploader
+                      label={field.label}
+                      imageSrc={String(formState[field.key] ?? "")}
+                      category="About Hospital"
+                      onImageChange={(newUrl) =>
+                        setFormState({ ...formState, [field.key]: newUrl })
+                      }
+                    />
                   ) : field.type === "tags" ? (
                     <>
                       <label className="block text-xs font-bold uppercase tracking-wider text-[#101E3A] mb-1">
@@ -425,7 +635,7 @@ export default function EntityManager({
                               .filter(Boolean),
                           })
                         }
-                        className="w-full rounded-md border border-[#E8E5DC] px-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
+                        className="w-full rounded-md border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
                       />
                     </>
                   ) : (
@@ -445,18 +655,18 @@ export default function EntityManager({
                               field.type === "number" ? Number(e.target.value) : e.target.value,
                           })
                         }
-                        className="w-full rounded-md border border-[#E8E5DC] px-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
+                        className="w-full rounded-md border border-[#E2E8F0] px-3 py-2 text-sm focus:border-[#147D85] focus:outline-none"
                       />
                     </>
                   )}
                 </div>
               ))}
 
-              <div className="pt-4 border-t border-[#E8E5DC] flex items-center justify-end gap-3">
+              <div className="pt-4 border-t border-[#E2E8F0] flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-md border border-[#E8E5DC] px-4 py-2 text-xs font-bold text-[#26354A] hover:bg-[#F7F5EF]"
+                  className="rounded-md border border-[#E2E8F0] px-4 py-2 text-xs font-bold text-[#26354A] hover:bg-[#F7FAFC]"
                 >
                   Cancel
                 </button>

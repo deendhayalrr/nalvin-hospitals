@@ -10,6 +10,7 @@ interface AdminSessionResult {
   fullName?: string;
   userId?: string;
   error?: string;
+  connectionError?: boolean;
   tableMissing?: boolean;
   notAuthorized?: boolean;
   revoked?: boolean;
@@ -66,10 +67,29 @@ export async function verifyServerAdminSession(token: string): Promise<AdminSess
     } = await supabase.auth.getUser(token);
 
     if (authError || !user || !user.id) {
+      const msg = (authError?.message || "").toLowerCase();
+      const isNetworkFailure =
+        authError?.status === 0 ||
+        msg.includes("fetch failed") ||
+        msg.includes("network") ||
+        msg.includes("timeout") ||
+        msg.includes("econnrefused") ||
+        msg.includes("enotfound");
+
       console.error("[AdminAuth] Supabase getUser failed:", {
         message: authError?.message,
         status: authError?.status,
+        isNetworkFailure,
       });
+
+      if (isNetworkFailure) {
+        return {
+          authorized: false,
+          connectionError: true,
+          error: `Unable to reach Supabase authentication service from the Next.js server (${authError?.message || "fetch failed"}).`,
+        };
+      }
+
       return {
         authorized: false,
         error: `Supabase authentication check failed: ${authError?.message || "Invalid or expired session"}`,
