@@ -5,7 +5,7 @@ import { HOSPITAL_INFO } from "@/lib/hospital-info";
 import { getAllPublishedSections } from "@/lib/cms";
 import { CMSProvider } from "@/components/cms/CMSProvider";
 import * as defaults from "@/lib/cms-defaults";
-import { FooterSettingsContent, SEOMetadataContent } from "@/types/cms";
+import { FooterSettingsContent, LegalIdentityContent, SEOMetadataContent } from "@/types/cms";
 
 export const revalidate = 60;
 
@@ -154,6 +154,7 @@ export default async function RootLayout({
 }>) {
   const initialSections = await getAllPublishedSections();
   const footerSettings = initialSections.footer_settings as FooterSettingsContent | undefined;
+  const legalIdentity = initialSections.legal_identity as LegalIdentityContent | undefined;
   const brandLogoUrl = resolveSafeImageUrl(footerSettings?.brand?.logoUrl);
   const dynamicJsonLd = {
     ...jsonLd,
@@ -161,6 +162,11 @@ export default async function RootLayout({
       node["@id"] === `${siteUrl}/#organization`
         ? {
             ...node,
+            name: legalIdentity?.publicBrandName || node.name,
+            legalName:
+              legalIdentity?.seoLegalName ||
+              legalIdentity?.registeredCompanyName ||
+              node.legalName,
             logo: brandLogoUrl.startsWith("/") ? `${siteUrl}${brandLogoUrl}` : brandLogoUrl,
           }
         : node

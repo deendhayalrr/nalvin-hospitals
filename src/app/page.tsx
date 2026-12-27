@@ -503,10 +503,15 @@ export default async function HomePage() {
         <div className="container-editorial">
           <AnimatedSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <span className="eyebrow">Confirmed Procedures</span>
-              <h2 className="section-title">Orthopaedic Treatments</h2>
+              <span className="eyebrow">
+                {layout.treatmentsEyebrow || "Confirmed Procedures"}
+              </span>
+              <h2 className="section-title">
+                {layout.treatmentsHeading || "Orthopaedic Treatments"}
+              </h2>
               <p className="section-copy">
-                Evidence-based surgical and clinical care across our five confirmed orthopaedic specialities.
+                {layout.treatmentsDescription ||
+                  "Evidence-based surgical and clinical care across our five confirmed orthopaedic specialities."}
               </p>
             </div>
             <Link href="/treatments" className="btn-teal shrink-0">
@@ -648,8 +653,8 @@ export default async function HomePage() {
         <div className="container-editorial">
           <AnimatedSection className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
-              <span className="eyebrow">Visual Archive</span>
-              <h2 className="section-title">Hospital Gallery</h2>
+              <span className="eyebrow">{layout.galleryEyebrow || "Visual Archive"}</span>
+              <h2 className="section-title">{layout.galleryHeading || "Hospital Gallery"}</h2>
             </div>
             <Link href="/gallery" className="btn-outline shrink-0">
               <Camera size={16} />

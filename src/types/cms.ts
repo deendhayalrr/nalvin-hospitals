@@ -158,6 +158,11 @@ export interface HomepageSectionConfigItem {
 
 export interface HomepageLayoutContent {
   sections: HomepageSectionConfigItem[];
+  treatmentsEyebrow?: string;
+  treatmentsHeading?: string;
+  treatmentsDescription?: string;
+  galleryEyebrow?: string;
+  galleryHeading?: string;
 }
 
 // ==========================================
@@ -201,6 +206,9 @@ export interface AboutPhilosophyContent {
   heading: string;
   description: string;
   points: PhilosophyPoint[];
+  specialtiesEyebrow?: string;
+  specialtiesHeading?: string;
+  specialtiesDescription?: string;
 }
 
 export interface CoreValueItem {

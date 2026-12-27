@@ -585,93 +585,57 @@ export default function HomepageEditor({
       {/* SECTION 5: HOSPITAL FACILITIES (FACILITIES) */}
       {activeTab === "facilities" && (
         <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
-          <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-lg font-bold text-[#102344]">Inside NALVIN HOSPITAL – Facilities Section</h3>
+            <p className="text-xs text-[#64748B] mt-1">
+              Edit the homepage Facilities section eyebrow, heading, and description here.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#147D85]/25 bg-[#EFF8F8] p-4 text-xs text-[#17243B] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-lg font-bold text-[#102344]">Inside NALVIN HOSPITAL – Facilities Preview</h3>
-              <p className="text-xs text-[#64748B]">
-                Manage facility highlight cards with clinical photography, titles, and descriptions.
+              <p className="font-bold text-[#102344]">Single Source of Truth for Facility Cards</p>
+              <p className="text-[#475569] mt-0.5">
+                Facility cards displayed on the homepage are managed exclusively in <strong>Hospital Modules &rarr; Facilities</strong>. Existing CMS data is preserved without overwriting.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={handleAddFacility}
-              className="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-[#147D85] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#0F646B] transition"
+            <a
+              href="/admin/dashboard/facilities"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#147D85] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0F646B] transition shrink-0"
             >
-              <Plus size={14} />
-              <span>Add Facility</span>
-            </button>
+              <span>Manage Facility Cards</span>
+            </a>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            {facilities.items.map((item, idx) => (
-              <div key={item.id} className="p-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#102344]">Facility #{idx + 1}</span>
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveFacility(item.id)}
-                    className="text-red-500 hover:text-red-700 p-1"
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                </div>
+            <div>
+              <label className="text-xs font-bold text-[#102344]">Section Eyebrow</label>
+              <input
+                type="text"
+                value={facilities.eyebrow}
+                onChange={(e) => setFacilities({ ...facilities, eyebrow: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#147D85]"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-[#102344]">Section Heading</label>
+              <input
+                type="text"
+                value={facilities.heading}
+                onChange={(e) => setFacilities({ ...facilities, heading: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
+              />
+            </div>
+          </div>
 
-                <input
-                  type="text"
-                  placeholder="Facility Title"
-                  value={item.title}
-                  onChange={(e) => {
-                    const list = [...facilities.items];
-                    list[idx].title = e.target.value;
-                    setFacilities({ ...facilities, items: list });
-                  }}
-                  className="w-full text-xs font-bold rounded-lg border border-[#E2E8F0] p-2 bg-white"
-                />
-
-                <input
-                  type="text"
-                  placeholder="Category (e.g. Dental Care, Infrastructure)"
-                  value={item.category}
-                  onChange={(e) => {
-                    const list = [...facilities.items];
-                    list[idx].category = e.target.value;
-                    setFacilities({ ...facilities, items: list });
-                  }}
-                  className="w-full text-xs rounded-lg border border-[#E2E8F0] p-2 bg-white text-[#147D85]"
-                />
-
-                <textarea
-                  rows={2}
-                  placeholder="Short description..."
-                  value={item.desc}
-                  onChange={(e) => {
-                    const list = [...facilities.items];
-                    list[idx].desc = e.target.value;
-                    setFacilities({ ...facilities, items: list });
-                  }}
-                  className="w-full text-xs rounded-lg border border-[#E2E8F0] p-2 bg-white text-[#64748B]"
-                />
-
-                <ImageUploader
-                  label="Facility Photo"
-                  imageSrc={item.image}
-                  imageAlt={item.imageAlt}
-                  category="Infrastructure"
-                  presetKey="facility-image"
-                  onImageChange={(url) => {
-                    const list = [...facilities.items];
-                    list[idx].image = url;
-                    setFacilities({ ...facilities, items: list });
-                  }}
-                  onAltChange={(alt) => {
-                    const list = [...facilities.items];
-                    list[idx].imageAlt = alt;
-                    setFacilities({ ...facilities, items: list });
-                  }}
-                  onOpenMediaLibrary={() => onOpenMediaLibrary("Infrastructure")}
-                />
-              </div>
-            ))}
+          <div>
+            <label className="text-xs font-bold text-[#102344]">Section Description</label>
+            <textarea
+              rows={2}
+              value={facilities.description}
+              onChange={(e) => setFacilities({ ...facilities, description: e.target.value })}
+              className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#475569]"
+            />
           </div>
         </div>
       )}
@@ -679,6 +643,12 @@ export default function HomepageEditor({
       {/* SECTION 6: PATIENT JOURNEY */}
       {activeTab === "journey" && (
         <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
+          <div className="rounded-xl border border-[#B45309]/25 bg-[#FEF3C7]/60 p-4 text-xs text-[#17243B]">
+            <p className="font-bold text-[#B45309]">Archived Section — Not Rendered on Public Homepage</p>
+            <p className="mt-0.5 text-[#475569]">
+              The approved 9-section homepage layout does not display Patient Care Journey. Any existing records remain safely preserved in Supabase.
+            </p>
+          </div>
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-lg font-bold text-[#102344]">Patient Care Journey</h3>
@@ -848,7 +818,7 @@ export default function HomepageEditor({
                     onChange={(e) => {
                       const next = [...layout.sections];
                       next[idx] = { ...sec, visible: e.target.checked };
-                      setLayout({ sections: next });
+                      setLayout({ ...layout, sections: next });
                     }}
                     className="h-4 w-4 accent-[#147D85]"
                   />
@@ -867,7 +837,7 @@ export default function HomepageEditor({
                       const tmp = next[idx - 1];
                       next[idx - 1] = next[idx];
                       next[idx] = tmp;
-                      setLayout({ sections: next });
+                      setLayout({ ...layout, sections: next });
                     }}
                     className="rounded border border-[#E2E8F0] bg-white p-1.5 text-[#101E3A] disabled:opacity-40"
                     aria-label={`Move ${sec.label} up`}
@@ -882,7 +852,7 @@ export default function HomepageEditor({
                       const tmp = next[idx + 1];
                       next[idx + 1] = next[idx];
                       next[idx] = tmp;
-                      setLayout({ sections: next });
+                      setLayout({ ...layout, sections: next });
                     }}
                     className="rounded border border-[#E2E8F0] bg-white p-1.5 text-[#101E3A] disabled:opacity-40"
                     aria-label={`Move ${sec.label} down`}
@@ -892,6 +862,70 @@ export default function HomepageEditor({
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* CMS-Controlled Headings for Treatments & Gallery Sections */}
+          <div className="pt-5 border-t border-[#E2E8F0] space-y-4">
+            <div>
+              <h4 className="text-sm font-bold text-[#102344]">Section Headings (Treatments &amp; Gallery)</h4>
+              <p className="text-xs text-[#64748B]">
+                Customize the headings displayed above the Treatments and Gallery preview sections on the homepage.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="text-xs font-bold text-[#102344]">Treatments Section Eyebrow</label>
+                <input
+                  type="text"
+                  value={layout.treatmentsEyebrow ?? ""}
+                  onChange={(e) => setLayout({ ...layout, treatmentsEyebrow: e.target.value })}
+                  placeholder="Confirmed Procedures"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-[#102344]">Treatments Section Heading</label>
+                <input
+                  type="text"
+                  value={layout.treatmentsHeading ?? ""}
+                  onChange={(e) => setLayout({ ...layout, treatmentsHeading: e.target.value })}
+                  placeholder="Orthopaedic Treatments"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs font-bold text-[#102344]">Treatments Section Description</label>
+              <textarea
+                rows={2}
+                value={layout.treatmentsDescription ?? ""}
+                onChange={(e) => setLayout({ ...layout, treatmentsDescription: e.target.value })}
+                placeholder="Evidence-based surgical and clinical care across our five confirmed orthopaedic specialities."
+                className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white p-2.5 text-xs text-[#475569]"
+              />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="text-xs font-bold text-[#102344]">Gallery Section Eyebrow</label>
+                <input
+                  type="text"
+                  value={layout.galleryEyebrow ?? ""}
+                  onChange={(e) => setLayout({ ...layout, galleryEyebrow: e.target.value })}
+                  placeholder="Visual Archive"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#102344]"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-[#102344]">Gallery Section Heading</label>
+                <input
+                  type="text"
+                  value={layout.galleryHeading ?? ""}
+                  onChange={(e) => setLayout({ ...layout, galleryHeading: e.target.value })}
+                  placeholder="Hospital Gallery"
+                  className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
+                />
+              </div>
+            </div>
           </div>
         </div>
       )}

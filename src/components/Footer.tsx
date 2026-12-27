@@ -5,7 +5,12 @@ import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { useCMSSection } from "@/lib/useCMS";
 import * as defaults from "@/lib/cms-defaults";
-import { ContactInfoContent, FooterSettingsContent, SocialMediaContent } from "@/types/cms";
+import {
+  ContactInfoContent,
+  FooterSettingsContent,
+  LegalIdentityContent,
+  SocialMediaContent,
+} from "@/types/cms";
 import { HOSPITAL_INFO } from "@/lib/hospital-info";
 
 const exploreLinks = [
@@ -41,6 +46,10 @@ export default function Footer() {
     defaults.DEFAULT_FOOTER_SETTINGS
   );
   const social = useCMSSection<SocialMediaContent>("social_media", defaults.DEFAULT_SOCIAL_MEDIA);
+  const legal = useCMSSection<LegalIdentityContent>(
+    "legal_identity",
+    defaults.DEFAULT_LEGAL_IDENTITY
+  );
   const activeSocialLinks = (social.links || [])
     .filter((l) => l.isActive && isSafeHttpsUrl(l.url))
     .sort((a, b) => a.displayOrder - b.displayOrder);
@@ -204,7 +213,13 @@ export default function Footer() {
       <div className="border-t border-[#E5E7EB] bg-white">
         <div className="container-editorial flex flex-col sm:flex-row items-center justify-between gap-3 py-5 text-xs text-[#64748B]">
           <p className="text-[#101E3A] font-medium">
-            &copy; {currentYear} NALVIN HOSPITAL. All rights reserved.
+            {footerSettings.copyright?.customFullText ||
+              `© ${currentYear} ${legal.publicBrandName || "NALVIN HOSPITAL"}. All rights reserved.`}
+            {legal.showInFooter &&
+            legal.registeredCompanyName &&
+            legal.registeredCompanyName !== (legal.publicBrandName || "NALVIN HOSPITAL")
+              ? ` (${legal.registeredCompanyName})`
+              : ""}
           </p>
           <div className="flex items-center gap-5">
             <Link href="/privacy-policy" className="hover:text-[#147D85] transition-colors">

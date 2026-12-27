@@ -867,6 +867,12 @@ export default function AboutEditor({
       {/* C. VISION & MISSION */}
       {activeTab === "vision" && (
         <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
+          <div className="rounded-xl border border-[#B45309]/25 bg-[#FEF3C7]/60 p-4 text-xs text-[#17243B]">
+            <p className="font-bold text-[#B45309]">Archived Section — Not Rendered on Public /about Page</p>
+            <p className="mt-0.5 text-[#475569]">
+              The streamlined public About page renders Hero, Founder Profile, Our Story, and Clinical Focus. Saved Vision &amp; Mission data remains preserved in Supabase.
+            </p>
+          </div>
           <h3 className="text-lg font-bold text-[#102344]">Vision and Mission</h3>
 
           <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FDFF] p-4 space-y-3">
@@ -908,6 +914,32 @@ export default function AboutEditor({
       {/* D. PHILOSOPHY */}
       {activeTab === "philosophy" && (
         <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F7FAFC] p-4 space-y-3">
+            <p className="text-xs font-bold text-[#102344]">Medical Focus / Specialities Heading (About Page)</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <input
+                type="text"
+                value={philosophy.specialtiesEyebrow ?? ""}
+                onChange={(e) => setPhilosophy({ ...philosophy, specialtiesEyebrow: e.target.value })}
+                placeholder="Our Medical Focus"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#147D85] font-semibold"
+              />
+              <input
+                type="text"
+                value={philosophy.specialtiesHeading ?? ""}
+                onChange={(e) => setPhilosophy({ ...philosophy, specialtiesHeading: e.target.value })}
+                placeholder="Orthopaedic Specialities"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#102344]"
+              />
+            </div>
+            <input
+              type="text"
+              value={philosophy.specialtiesDescription ?? ""}
+              onChange={(e) => setPhilosophy({ ...philosophy, specialtiesDescription: e.target.value })}
+              placeholder="Focused surgical and clinical care across five confirmed orthopaedic procedures."
+              className="w-full rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#475569]"
+            />
+          </div>
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-bold text-[#102344]">Healthcare Philosophy</h3>
             <button
@@ -974,6 +1006,12 @@ export default function AboutEditor({
       {/* E. CORE VALUES */}
       {activeTab === "values" && (
         <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
+          <div className="rounded-xl border border-[#B45309]/25 bg-[#FEF3C7]/60 p-4 text-xs text-[#17243B]">
+            <p className="font-bold text-[#B45309]">Archived Section — Not Rendered on Public /about Page</p>
+            <p className="mt-0.5 text-[#475569]">
+              Core Values are not rendered on the streamlined public About page. Saved data remains preserved in Supabase.
+            </p>
+          </div>
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-bold text-[#102344]">Core Values</h3>
             <button
@@ -1040,6 +1078,12 @@ export default function AboutEditor({
       {/* F. CLINICAL STANDARDS */}
       {activeTab === "standards" && (
         <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
+          <div className="rounded-xl border border-[#B45309]/25 bg-[#FEF3C7]/60 p-4 text-xs text-[#17243B]">
+            <p className="font-bold text-[#B45309]">Archived Section — Not Rendered on Public /about Page</p>
+            <p className="mt-0.5 text-[#475569]">
+              Clinical Standards are not rendered on the streamlined public About page. Saved data remains preserved in Supabase.
+            </p>
+          </div>
           <h3 className="text-lg font-bold text-[#102344]">Clinical & Sterilization Standards</h3>
 
           <div>
@@ -1106,6 +1150,12 @@ export default function AboutEditor({
       {/* G. INFRASTRUCTURE */}
       {activeTab === "facilities" && (
         <div className="card p-6 border border-[#E2E8F0] bg-white space-y-5">
+          <div className="rounded-xl border border-[#B45309]/25 bg-[#FEF3C7]/60 p-4 text-xs text-[#17243B]">
+            <p className="font-bold text-[#B45309]">Archived Section — Not Rendered on Public /about Page</p>
+            <p className="mt-0.5 text-[#475569]">
+              About Infrastructure is not rendered on the streamlined public About page; facility cards are managed in Hospital Modules &rarr; Facilities. Saved data remains preserved in Supabase.
+            </p>
+          </div>
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-bold text-[#102344]">About Modern Infrastructure</h3>
             <button

@@ -131,6 +131,16 @@ export default async function AboutPage() {
                 </AnimatedSection>
               )}
 
+              {(aboutStory.paragraphs?.slice(1) || [])
+                .filter((p) => typeof p === "string" && p.trim().length > 0)
+                .map((para, idx) => (
+                  <AnimatedSection key={idx} immediate delay={0.2}>
+                    <p className="text-sm text-[#475569] leading-relaxed max-w-[52ch]">
+                      {para}
+                    </p>
+                  </AnimatedSection>
+                ))}
+
               <AnimatedSection immediate delay={0.22}>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <a href="#meet-our-doctor" className="btn-primary group">
@@ -294,12 +304,15 @@ export default async function AboutPage() {
         <div className="container-editorial">
           <AnimatedSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2 max-w-2xl">
-              <span className="eyebrow">Our Medical Focus</span>
+              <span className="eyebrow">
+                {philosophy.specialtiesEyebrow || "Our Medical Focus"}
+              </span>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101E3A]">
-                Orthopaedic Specialities
+                {philosophy.specialtiesHeading || "Orthopaedic Specialities"}
               </h2>
               <p className="text-sm sm:text-base text-[#475569]">
-                Focused surgical and clinical care across five confirmed orthopaedic procedures.
+                {philosophy.specialtiesDescription ||
+                  "Focused surgical and clinical care across five confirmed orthopaedic procedures."}
               </p>
             </div>
             <Link
