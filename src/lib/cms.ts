@@ -5,6 +5,7 @@
  * and manage website content and media assets in Supabase.
  */
 
+import { cache } from "react";
 import { getSupabaseClient, isSupabaseConfigured, validateImageFile } from "@/lib/supabase";
 import { CMSCategory, CMSSectionRecord, WebsiteMediaItem, MediaCategory } from "@/types/cms";
 import * as defaults from "@/lib/cms-defaults";
@@ -94,11 +95,18 @@ export function sanitizePublishedContent<T>(_sectionKey: string, rawContent: T):
   return rawContent;
 }
 
+const BROWSER_CACHE_TTL_MS = 3000;
+let browserSectionsPromise: Promise<Record<string, unknown>> | null = null;
+let browserSectionsTimestamp = 0;
+
 /**
  * Fetches published section content for public pages.
- * Falls back to approved defaults if table or record does not exist.
+ * Uses per-request React.cache on the server and deduplicated sections in the browser.
  */
-export async function getPublishedSection<T>(sectionKey: string, fallback?: T): Promise<T> {
+export const getPublishedSection = cache(async function getPublishedSection<T>(
+  sectionKey: string,
+  fallback?: T
+): Promise<T> {
   const defaultFallback = (fallback !== undefined ? fallback : getDefaultContentForSection(sectionKey)) as T;
 
   if (!isSupabaseConfigured()) {
@@ -106,6 +114,11 @@ export async function getPublishedSection<T>(sectionKey: string, fallback?: T): 
   }
 
   try {
+    const allSections = await getAllPublishedSections();
+    if (allSections && sectionKey in allSections && allSections[sectionKey] != null) {
+      return sanitizePublishedContent(sectionKey, allSections[sectionKey] as T);
+    }
+
     const supabase = getSupabaseClient();
     if (!supabase) return sanitizePublishedContent(sectionKey, defaultFallback);
 
@@ -129,12 +142,9 @@ export async function getPublishedSection<T>(sectionKey: string, fallback?: T): 
     console.warn(`[CMS] Error fetching published section '${sectionKey}':`, err);
     return sanitizePublishedContent(sectionKey, defaultFallback);
   }
-}
+});
 
-/**
- * Fetches all published sections at once for page-level optimization
- */
-export async function getAllPublishedSections(): Promise<Record<string, unknown>> {
+async function fetchAllPublishedSectionsFromSupabase(): Promise<Record<string, unknown>> {
   const result: Record<string, unknown> = {};
 
   if (!isSupabaseConfigured()) {
@@ -165,6 +175,28 @@ export async function getAllPublishedSections(): Promise<Record<string, unknown>
 
   return result;
 }
+
+/**
+ * Fetches all published sections at once with React.cache() on the server
+ * and short-lived in-flight deduplication in the browser.
+ */
+export const getAllPublishedSections = cache(async function getAllPublishedSections(): Promise<
+  Record<string, unknown>
+> {
+  if (typeof window !== "undefined") {
+    const now = Date.now();
+    if (browserSectionsPromise && now - browserSectionsTimestamp < BROWSER_CACHE_TTL_MS) {
+      return browserSectionsPromise;
+    }
+    browserSectionsTimestamp = now;
+    browserSectionsPromise = fetchAllPublishedSectionsFromSupabase().catch((err) => {
+      browserSectionsPromise = null;
+      throw err;
+    });
+    return browserSectionsPromise;
+  }
+  return fetchAllPublishedSectionsFromSupabase();
+});
 
 /**
  * Admin: Fetches complete section record including draft_content and publication status

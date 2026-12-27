@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
 
 export interface DoctorRecord {
@@ -333,7 +334,7 @@ function normalizeFacility(raw: Partial<FacilityRecord>): FacilityRecord | null 
 // Public Read Queries (Published Records Only)
 // ---------------------------------------------------------------------------
 
-export async function getPublishedDoctors(): Promise<DoctorRecord[]> {
+export const getPublishedDoctors = cache(async function getPublishedDoctors(): Promise<DoctorRecord[]> {
   if (!isSupabaseConfigured()) return DEFAULT_DOCTORS;
   try {
     const supabase = getSupabaseClient();
@@ -356,7 +357,7 @@ export async function getPublishedDoctors(): Promise<DoctorRecord[]> {
     console.warn("[Data] Unexpected error fetching doctors:", err);
     return DEFAULT_DOCTORS;
   }
-}
+});
 
 export async function getPublishedDoctorBySlug(slug: string): Promise<DoctorRecord | null> {
   const doctors = await getPublishedDoctors();
@@ -373,7 +374,7 @@ export async function getPublishedPrimaryDoctor(): Promise<DoctorRecord> {
   );
 }
 
-export async function getPublishedDepartments(): Promise<DepartmentRecord[]> {
+export const getPublishedDepartments = cache(async function getPublishedDepartments(): Promise<DepartmentRecord[]> {
   if (!isSupabaseConfigured()) return DEFAULT_DEPARTMENTS;
   try {
     const supabase = getSupabaseClient();
@@ -396,14 +397,14 @@ export async function getPublishedDepartments(): Promise<DepartmentRecord[]> {
     console.warn("[Data] Unexpected error fetching departments:", err);
     return DEFAULT_DEPARTMENTS;
   }
-}
+});
 
 export async function getPublishedDepartmentBySlug(slug: string): Promise<DepartmentRecord | null> {
   const departments = await getPublishedDepartments();
   return departments.find((d) => d.slug === slug) || null;
 }
 
-export async function getPublishedTreatments(): Promise<TreatmentRecord[]> {
+export const getPublishedTreatments = cache(async function getPublishedTreatments(): Promise<TreatmentRecord[]> {
   if (!isSupabaseConfigured()) return DEFAULT_TREATMENTS;
   try {
     const supabase = getSupabaseClient();
@@ -426,14 +427,14 @@ export async function getPublishedTreatments(): Promise<TreatmentRecord[]> {
     console.warn("[Data] Unexpected error fetching treatments:", err);
     return DEFAULT_TREATMENTS;
   }
-}
+});
 
 export async function getPublishedTreatmentBySlug(slug: string): Promise<TreatmentRecord | null> {
   const treatments = await getPublishedTreatments();
   return treatments.find((t) => t.slug === slug) || null;
 }
 
-export async function getPublishedFacilities(): Promise<FacilityRecord[]> {
+export const getPublishedFacilities = cache(async function getPublishedFacilities(): Promise<FacilityRecord[]> {
   if (!isSupabaseConfigured()) return DEFAULT_FACILITIES;
   try {
     const supabase = getSupabaseClient();
@@ -456,4 +457,4 @@ export async function getPublishedFacilities(): Promise<FacilityRecord[]> {
     console.warn("[Data] Unexpected error fetching facilities:", err);
     return DEFAULT_FACILITIES;
   }
-}
+});

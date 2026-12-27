@@ -14,7 +14,7 @@ import { getPublishedTreatments } from "@/lib/nalvin-data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const sections = await getAllPublishedSections();

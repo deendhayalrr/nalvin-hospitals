@@ -38,7 +38,7 @@ import {
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
 import { GalleryImage } from "@/types/gallery";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 function resolveWhyIcon(icon?: string) {
   switch (icon) {

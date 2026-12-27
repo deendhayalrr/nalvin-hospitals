@@ -6,7 +6,7 @@ import { LegalIdentityContent } from "@/types/cms";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Privacy Policy | NALVIN HOSPITAL",

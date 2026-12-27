@@ -6,7 +6,7 @@ import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
 import { SEOMetadataContent } from "@/types/cms";
 import { GalleryImage } from "@/types/gallery";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
