@@ -67,6 +67,7 @@ export default function Header() {
   }, [mobileMenuOpen]);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-50 w-full border-b border-[#E5E7EB] transition-all duration-300 ${
         scrolled
@@ -182,6 +183,7 @@ export default function Header() {
           </button>
         </div>
       </div>
+    </header>
 
       {/* Animated Mobile & Tablet Navigation Drawer */}
       <AnimatePresence>
@@ -265,6 +267,6 @@ export default function Header() {
           </div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

@@ -35,6 +35,10 @@ export async function revalidatePublicContentAction(
     for (const p of targets) {
       revalidatePath(p);
     }
+    // Explicitly revalidate dynamic SSG treatment detail routes when publishing full or treatment updates
+    if (!paths || paths.length === 0 || paths.includes("/treatments")) {
+      revalidatePath("/treatments/[slug]", "page");
+    }
     return { success: true };
   } catch (err: unknown) {
     return {
