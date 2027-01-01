@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -24,6 +25,14 @@ export default function Header() {
   const prefersReduced = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const openButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const contact = useCMSSection<ContactInfoContent>(
     "contact_info",
@@ -54,14 +63,32 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!mobileMenuOpen) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        openButtonRef.current?.focus();
+      }
+      return;
+    }
+
+    wasOpenRef.current = true;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 50);
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileMenuOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      window.clearTimeout(focusTimer);
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener("keydown", onKey);
     };
   }, [mobileMenuOpen]);
@@ -173,11 +200,13 @@ export default function Header() {
           </Link>
 
           <button
+            ref={openButtonRef}
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
-            className="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#101E3A] hover:border-[#147D85] transition-colors"
+            aria-controls="mobile-navigation-drawer"
+            className="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#101E3A] hover:border-[#147D85] transition-colors"
           >
             <Menu size={20} />
           </button>
@@ -185,88 +214,110 @@ export default function Header() {
       </div>
     </header>
 
-      {/* Animated Mobile & Tablet Navigation Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <div className="fixed inset-0 z-50 xl:hidden">
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={prefersReduced ? undefined : { opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-[#101E3A]/30 backdrop-blur-xs"
-              onClick={() => setMobileMenuOpen(false)}
-            />
-            <motion.div
-              initial={prefersReduced ? false : { x: "100%" }}
-              animate={{ x: 0 }}
-              exit={prefersReduced ? undefined : { x: "100%" }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-y-0 right-0 w-full max-w-sm bg-white border-l border-[#E5E7EB] shadow-xl flex flex-col justify-between p-6 overflow-y-auto"
-            >
-              <div>
-                <div className="flex items-center justify-between pb-5 border-b border-[#E5E7EB]">
-                  <div className="relative h-11 w-40">
-                    <Image
-                      src={brandLogoUrl}
-                      alt="NALVIN HOSPITAL"
-                      fill
-                      className="object-contain object-left"
-                      sizes="160px"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setMobileMenuOpen(false)}
-                    aria-label="Close navigation menu"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] text-[#101E3A] hover:bg-[#F8FAFC]"
-                  >
-                    <X size={18} />
-                  </button>
-                </div>
-
-                <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile Navigation">
-                  {navLinks.map((link) => {
-                    const isActive =
-                      link.href === "/"
-                        ? pathname === "/"
-                        : pathname === link.href || pathname.startsWith(`${link.href}/`);
-                    return (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center justify-between rounded-lg px-3.5 py-3 text-base font-semibold transition-colors ${
-                          isActive
-                            ? "bg-[#F5FAFA] text-[#147D85]"
-                            : "text-[#101E3A] hover:bg-[#F8FAFC]"
-                        }`}
-                      >
-                        <span>{link.name}</span>
-                        <ArrowUpRight size={15} className="opacity-50" />
-                      </Link>
-                    );
-                  })}
-                </nav>
-              </div>
-
-              <div className="pt-6 border-t border-[#E5E7EB] space-y-3">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#147D85]">
-                  CARE • COMPASSION • CURE
-                </p>
-                <Link
-                  href="/contact"
+      {/* Animated Full-Screen Mobile & Tablet Navigation Portal */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <div
+                id="mobile-navigation-drawer"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Mobile Navigation"
+                className="fixed inset-0 z-[9999] w-full h-[100vh] h-[100dvh] xl:hidden overflow-hidden"
+              >
+                <motion.div
+                  initial={prefersReduced ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={prefersReduced ? undefined : { opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="fixed inset-0 bg-[#101E3A]/35 backdrop-blur-xs"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#147D85] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0F646B] transition-colors"
+                  aria-hidden="true"
+                />
+                <motion.div
+                  initial={prefersReduced ? false : { x: "100%" }}
+                  animate={{ x: 0 }}
+                  exit={prefersReduced ? undefined : { x: "100%" }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="fixed inset-y-0 right-0 w-full max-w-sm h-[100vh] h-[100dvh] bg-white border-l border-[#E5E7EB] shadow-xl flex flex-col justify-between px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-y-auto overflow-x-hidden overscroll-contain"
                 >
-                  <span>Send an Enquiry</span>
-                  <ArrowUpRight size={15} />
-                </Link>
+                  <div>
+                    <div className="flex items-center justify-between pb-5 border-b border-[#E5E7EB]">
+                      <div className="relative h-11 w-40">
+                        <Image
+                          src={brandLogoUrl}
+                          alt="NALVIN HOSPITAL"
+                          fill
+                          className="object-contain object-left"
+                          sizes="160px"
+                        />
+                      </div>
+                      <button
+                        ref={closeButtonRef}
+                        type="button"
+                        onClick={() => setMobileMenuOpen(false)}
+                        aria-label="Close navigation menu"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E5E7EB] text-[#101E3A] hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#147D85]"
+                      >
+                        <X size={18} />
+                      </button>
+                    </div>
+
+                    <nav className="mt-6 flex flex-col gap-1" aria-label="Mobile Navigation">
+                      {navLinks.map((link) => {
+                        const isActive =
+                          link.href === "/"
+                            ? pathname === "/"
+                            : pathname === link.href || pathname.startsWith(`${link.href}/`);
+                        return (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className={`flex min-h-[48px] items-center justify-between rounded-lg px-3.5 py-3 text-base font-semibold transition-colors ${
+                              isActive
+                                ? "bg-[#F5FAFA] text-[#147D85]"
+                                : "text-[#101E3A] hover:bg-[#F8FAFC]"
+                            }`}
+                          >
+                            <span>{link.name}</span>
+                            <ArrowUpRight size={15} className="opacity-50" />
+                          </Link>
+                        );
+                      })}
+                    </nav>
+                  </div>
+
+                  <div className="pt-6 border-t border-[#E5E7EB] space-y-3">
+                    {primaryPhone?.number && (
+                      <a
+                        href={`tel:${primaryPhone.raw || primaryPhone.number}`}
+                        className="flex items-center gap-2 text-sm font-semibold text-[#101E3A] hover:text-[#147D85] transition-colors"
+                      >
+                        <Phone size={14} className="text-[#147D85]" />
+                        <span>{primaryPhone.number}</span>
+                      </a>
+                    )}
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#147D85]">
+                      CARE • COMPASSION • CURE
+                    </p>
+                    <Link
+                      href="/contact"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#147D85] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0F646B] transition-colors"
+                    >
+                      <span>Contact Hospital</span>
+                      <ArrowUpRight size={15} />
+                    </Link>
+                  </div>
+                </motion.div>
               </div>
-            </motion.div>
-          </div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 }

@@ -11,7 +11,9 @@
     "build": "next build",
     "start": "next start -p 3000",
     "start:admin": "next start -p 3001",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:e2e": "playwright test",
+    "test:e2e:mobile": "playwright test tests/mobile-navigation.spec.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",
