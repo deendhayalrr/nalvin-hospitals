@@ -5,26 +5,33 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
+  Camera,
   ChevronRight,
-  HeartHandshake,
-  ShieldCheck,
   Stethoscope,
 } from "lucide-react";
 import AnimatedSection, {
-  ImageReveal,
   StaggerContainer,
   StaggerItem,
 } from "@/components/AnimatedSection";
+import {
+  AboutScrollProgress,
+  InteractiveClinicalApproach,
+  ParallaxAccent,
+  PerspectiveImageFrame,
+} from "@/components/AboutMotion";
 import { getAllPublishedSections } from "@/lib/cms";
 import * as defaults from "@/lib/cms-defaults";
 import {
+  AboutCoreValuesContent,
   AboutFounderContent,
   AboutHeroContent,
-  AboutPhilosophyContent,
   AboutStoryContent,
   SEOMetadataContent,
+  VisionMissionContent,
 } from "@/types/cms";
 import { getPublishedPrimaryDoctor, getPublishedTreatments } from "@/lib/nalvin-data";
+import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { GalleryImage } from "@/types/gallery";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -37,13 +44,13 @@ export async function generateMetadata(): Promise<Metadata> {
     title: seo.aboutTitle || "About Hospital | NALVIN HOSPITAL – CARE • COMPASSION • CURE",
     description:
       seo.aboutDescription ||
-      "Learn about NALVIN HOSPITAL — CARE • COMPASSION • CURE. Dedicated orthopaedic trauma, arthroscopic, and joint replacement care led by Dr. M. Venkatesh (MS Ortho).",
+      "Learn about NALVIN HOSPITAL, our orthopaedic clinical approach, medical leadership under Dr. M. Venkatesh (MS Ortho), and patient care standards.",
     alternates: { canonical: `${siteUrl}/about` },
     openGraph: {
       title: seo.aboutTitle || "About NALVIN HOSPITAL",
       description:
         seo.aboutDescription ||
-        "NALVIN HOSPITAL — CARE • COMPASSION • CURE. Dedicated orthopaedic and trauma care led by Dr. M. Venkatesh (MS Ortho).",
+        "Learn about NALVIN HOSPITAL, our orthopaedic clinical approach, and medical leadership under Dr. M. Venkatesh (MS Ortho).",
       url: `${siteUrl}/about`,
       images: [
         {
@@ -57,6 +64,16 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const RESERVED_PUBLIC_IMAGES = new Set([
+  "/images/hero-clinic.jpg",
+  "/images/hospital-building.jpg",
+  "/images/infrastructure-reception.jpg",
+  "/images/infrastructure-sterilization.jpg",
+  "/images/doctor-consultation.jpg",
+  "/images/about/about-hero-or.jpg",
+  "/images/nalvin-hospital-logo.png",
+]);
+
 export default async function AboutPage() {
   const [sections, leadDoctor, treatments] = await Promise.all([
     getAllPublishedSections(),
@@ -65,15 +82,18 @@ export default async function AboutPage() {
   ]);
 
   const aboutHero = (sections.about_hero as AboutHeroContent) || defaults.DEFAULT_ABOUT_HERO;
-  const aboutFounder = (sections.about_founder as AboutFounderContent) || defaults.DEFAULT_ABOUT_FOUNDER;
+  const aboutFounder =
+    (sections.about_founder as AboutFounderContent) || defaults.DEFAULT_ABOUT_FOUNDER;
   const aboutStory = (sections.about_story as AboutStoryContent) || defaults.DEFAULT_ABOUT_STORY;
-  const philosophy =
-    (sections.about_philosophy as AboutPhilosophyContent) || defaults.DEFAULT_ABOUT_PHILOSOPHY;
+  const visionMission =
+    (sections.about_vision_mission as VisionMissionContent) || defaults.DEFAULT_VISION_MISSION;
+  const aboutValues =
+    (sections.about_values as AboutCoreValuesContent) || defaults.DEFAULT_ABOUT_VALUES;
 
   const founderPhotoUrl =
     aboutFounder.photoUrl &&
-    aboutFounder.photoUrl.trim() !== "" &&
-    aboutFounder.photoUrl !== "/images/nalvin-hospital-logo.png"
+      aboutFounder.photoUrl.trim() !== "" &&
+      aboutFounder.photoUrl !== "/images/nalvin-hospital-logo.png"
       ? aboutFounder.photoUrl.trim()
       : null;
   const doctorPhotoUrl = leadDoctor?.image_url || founderPhotoUrl;
@@ -82,335 +102,625 @@ export default async function AboutPage() {
     aboutFounder.photoAlt ||
     `${leadDoctor?.name || "Dr. M. Venkatesh"} – ${leadDoctor?.qualification || "MS Ortho"}`;
 
-  const introSummary =
-    aboutStory.paragraphs?.[0] ||
-    aboutHero.description ||
-    "Dedicated orthopaedic and trauma care guided by clinical clarity, ethical practice, and patient comfort.";
+  // Unique About Hero photograph (never duplicated on Homepage)
+  const introImageSrc =
+    aboutHero.image &&
+      aboutHero.image.startsWith("https://")
+      ? aboutHero.image
+      : "/images/about/about-hero-or.jpg";
+
+  // Unique Hospital Story photograph (verified hospital building/interior, not on Homepage)
+  const storyImageSrc =
+    aboutStory.image &&
+      aboutStory.image.trim() !== "" &&
+      aboutStory.image !== introImageSrc
+      ? aboutStory.image
+      : "/images/hospital-building.jpg";
+
+  const introHeading =
+    aboutHero.heading &&
+      aboutHero.heading.trim() !== "" &&
+      aboutHero.heading !== "CARE • COMPASSION • CURE" &&
+      aboutHero.heading !== "A Dedicated Orthopaedic Centre"
+      ? aboutHero.heading
+      : "Understanding Nalvin Hospital";
+
+  const storyHeading =
+    aboutStory.sectionTitle &&
+      aboutStory.sectionTitle.trim() !== "" &&
+      !aboutStory.sectionTitle.toLowerCase().includes("rooted in care")
+      ? aboutStory.sectionTitle
+      : "Our Hospital Story";
+
+  const storyParagraphs = (aboutStory.paragraphs || []).filter(
+    (p): p is string => typeof p === "string" && p.trim().length > 0
+  );
+
+  // Fetch genuine published gallery images that are NOT already used elsewhere on About or Home
+  let uniqueEnvironmentImages: GalleryImage[] = [];
+  if (isSupabaseConfigured()) {
+    try {
+      const supabase = getSupabaseClient();
+      if (supabase) {
+        const { data } = await supabase
+          .from("gallery_images")
+          .select("*")
+          .eq("is_published", true)
+          .order("display_order", { ascending: true })
+          .order("created_at", { ascending: false })
+          .limit(8);
+        if (data) {
+          uniqueEnvironmentImages = (data as GalleryImage[])
+            .filter(
+              (img) =>
+                img.public_url &&
+                !RESERVED_PUBLIC_IMAGES.has(img.public_url) &&
+                img.public_url !== introImageSrc &&
+                img.public_url !== storyImageSrc &&
+                img.public_url !== doctorPhotoUrl
+            )
+            .slice(0, 4);
+        }
+      }
+    } catch {
+      // Fallback to editorial environment summary
+    }
+  }
+
+  const clinicalApproachSteps = [
+    {
+      num: "01",
+      title: "Clinical Assessment",
+      desc: "Every consultation begins with a careful evaluation of symptoms, mobility limitations, and medical history so the underlying orthopaedic condition is clearly understood before any treatment decision is made.",
+    },
+    {
+      num: "02",
+      title: "Treatment Planning",
+      desc: "Based on clinical findings, appropriate non-surgical or surgical options are reviewed openly with the patient, ensuring each care pathway aligns with individual clinical needs.",
+    },
+    {
+      num: "03",
+      title: "Surgical Care",
+      desc: "When surgery is indicated, Nalvin Hospital provides focused orthopaedic procedures across trauma fixation, arthroscopic knee and shoulder care, and hip and knee replacement.",
+    },
+    {
+      num: "04",
+      title: "Recovery Guidance",
+      desc: "Structured post-operative follow-up and clear rehabilitation guidance help patients understand what to expect at each stage after discharge.",
+    },
+  ];
+
+  const patientExpectations = [
+    {
+      title: "Clear clinical communication",
+      desc: "Medical findings, diagnostic observations, and care recommendations are explained in plain, understandable language.",
+    },
+    {
+      title: "Respectful patient interaction",
+      desc: "Patients and accompanying family members are welcomed in a calm environment where questions are heard attentively.",
+    },
+    {
+      title: "Explanation of treatment options",
+      desc: "Both conservative management and surgical procedures are discussed transparently without pressure.",
+    },
+    {
+      title: "Attention to clinical safety",
+      desc: "Disciplined hygiene, instrument sterilisation, and infection-control workflows guide every clinical and surgical space.",
+    },
+    {
+      title: "Appropriate recovery guidance",
+      desc: "Follow-up schedules and post-procedure instructions are shared clearly to support safe, steady recovery.",
+    },
+  ];
+
+  const environmentSpaces = [
+    {
+      label: "01 • Reception",
+      title: "Hospital Reception",
+      desc: "Organized front-desk registration and calm waiting areas designed for patients and attending family members.",
+    },
+    {
+      label: "02 • Consultation",
+      title: "Consultation Environment",
+      desc: "Private orthopaedic consultation rooms structured for unhurried clinical evaluation and care discussions.",
+    },
+    {
+      label: "03 • Clinical Care",
+      title: "Clinical Spaces",
+      desc: "Clean, well-maintained clinical rooms supporting pre-operative assessment and post-operative follow-up.",
+    },
+    {
+      label: "04 • Surgical Standards",
+      title: "Surgical Environment",
+      desc: "Dedicated sterile workflows and infection-control discipline supporting orthopaedic and arthroscopic procedures.",
+    },
+  ];
+
+  const confirmedSpecialities =
+    treatments.length > 0
+      ? treatments.slice(0, 5).map((t) => ({ title: t.title, slug: t.slug }))
+      : [
+        { title: "Orthopaedic Trauma Surgery", slug: "orthopaedic-trauma-surgery" },
+        { title: "Knee Arthroscopic Surgery", slug: "knee-arthroscopic-surgery" },
+        { title: "Shoulder Arthroscopic Surgery", slug: "shoulder-arthroscopic-surgery" },
+        { title: "Hip Replacement Surgery", slug: "hip-replacement-surgery" },
+        { title: "Knee Replacement Surgery", slug: "knee-replacement-surgery" },
+      ];
 
   return (
-    <div className="bg-white text-[#101E3A]">
-      {/* 1. ABOUT NALVIN HOSPITAL – HERO & SHORT INTRODUCTION */}
-      <section className="bg-white border-b border-[#E5E7EB]">
-        <div className="container-editorial py-12 lg:py-16">
+    <div className="bg-white text-[#102344]">
+      <AboutScrollProgress />
+      {/* SECTION 01 — ABOUT PAGE INTRODUCTION */}
+      <section className="bg-white border-b border-[#E2E8F0]">
+        <div className="container-editorial py-10 sm:py-14 lg:py-16">
           <AnimatedSection immediate delay={0}>
             <nav
               aria-label="Breadcrumb"
-              className="mb-6 flex items-center gap-1.5 text-xs font-medium text-[#64748B]"
+              className="mb-6 flex items-center gap-1.5 text-[12px] sm:text-[13px] font-medium text-[#64748B]"
             >
-              <Link href="/" className="hover:text-[#147D85] transition-colors">
+              <Link href="/" className="hover:text-[#087F83] transition-colors">
                 Home
               </Link>
               <ChevronRight size={13} />
-              <span className="text-[#101E3A] font-semibold">About Hospital</span>
+              <span className="text-[#102344] font-semibold">About Hospital</span>
             </nav>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <AnimatedSection immediate delay={0.04}>
-                <span className="eyebrow">{aboutHero.eyebrow || "About NALVIN HOSPITAL"}</span>
+                <span className="inline-block text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#087F83]">
+                  {aboutHero.eyebrow || "About NALVIN HOSPITAL"}
+                </span>
               </AnimatedSection>
 
               <AnimatedSection immediate delay={0.08}>
-                <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#101E3A] leading-[1.1] max-w-[16ch] text-balance">
-                  {aboutHero.heading || "CARE • COMPASSION • CURE"}
+                <h1 className="text-[2rem] sm:text-[2.75rem] lg:text-[3rem] font-bold tracking-tight text-[#102344] leading-[1.1] text-balance">
+                  {introHeading}
                 </h1>
               </AnimatedSection>
 
               <AnimatedSection immediate delay={0.14}>
-                <p className="text-base sm:text-[1.0625rem] text-[#475569] leading-[1.75] max-w-[52ch]">
-                  {aboutHero.description}
-                </p>
-              </AnimatedSection>
-
-              {introSummary !== aboutHero.description && (
-                <AnimatedSection immediate delay={0.18}>
-                  <p className="border-l-2 border-[#147D85] pl-4 text-sm text-[#64748B] leading-relaxed max-w-[50ch]">
-                    {introSummary}
+                <div className="space-y-3 text-base sm:text-[1.0625rem] text-[#475569] leading-[1.7] max-w-[56ch]">
+                  <p>
+                    {aboutHero.description ||
+                      "NALVIN HOSPITAL is dedicated to focused orthopaedic healthcare, combining clinical evaluation, surgical precision, and attentive patient communication."}
                   </p>
-                </AnimatedSection>
-              )}
-
-              {(aboutStory.paragraphs?.slice(1) || [])
-                .filter((p) => typeof p === "string" && p.trim().length > 0)
-                .map((para, idx) => (
-                  <AnimatedSection key={idx} immediate delay={0.2}>
-                    <p className="text-sm text-[#475569] leading-relaxed max-w-[52ch]">
-                      {para}
-                    </p>
-                  </AnimatedSection>
-                ))}
-
-              <AnimatedSection immediate delay={0.22}>
-                <div className="flex flex-wrap gap-3 pt-1">
-                  <a href="#meet-our-doctor" className="btn-primary group">
-                    <span>Meet Our Doctor</span>
-                    <ArrowRight
-                      size={16}
-                      className="transition-transform duration-200 group-hover:translate-x-0.5"
-                    />
-                  </a>
-                  <Link href="/contact" className="btn-outline">
-                    <span>Contact Hospital</span>
-                  </Link>
+                  <p>
+                    Guided by the principle of{" "}
+                    <span className="font-semibold text-[#102344]">CARE • COMPASSION • CURE</span>,
+                    the hospital serves patients requiring orthopaedic trauma care, arthroscopic
+                    joint procedures, and joint replacement surgery.
+                  </p>
                 </div>
               </AnimatedSection>
             </div>
 
             <div className="lg:col-span-6">
-              <ImageReveal immediate delay={0.1}>
-                <div className="group rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC] p-3 shadow-xs">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-white">
+              <PerspectiveImageFrame immediate delay={0.1} maxTilt={3.2}>
+                <div className="group overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F7F9FA] shadow-sm">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <Image
-                      src={aboutHero.image || "/images/hospital-building.jpg"}
-                      alt={aboutHero.imageAlt || "NALVIN HOSPITAL Infrastructure"}
+                      src={introImageSrc}
+                      alt={
+                        aboutHero.imageAlt ||
+                        "Orthopaedic surgical team at NALVIN HOSPITAL"
+                      }
                       fill
                       priority
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       sizes="(max-width: 1024px) 100vw, 48vw"
                     />
                   </div>
                 </div>
-              </ImageReveal>
+              </PerspectiveImageFrame>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. MEET OUR DOCTOR – COMPLETE DOCTOR PROFILE (MAIN HIGHLIGHT) */}
-      {leadDoctor && (
-        <section
-          id="meet-our-doctor"
-          className="section scroll-mt-24 bg-[#F8FAFC] border-b border-[#E5E7EB]"
-        >
-          <div className="container-editorial">
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 sm:p-10 lg:p-12 shadow-xs">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                {/* Left: Large Professional Portrait with Subtle Teal Accent */}
-                <div className="lg:col-span-5">
-                  <ImageReveal>
-                    <div className="relative">
-                      <div
-                        aria-hidden="true"
-                        className="absolute -top-2.5 -left-2.5 h-24 w-24 rounded-tl-2xl border-t-4 border-l-4 border-[#147D85]/70 pointer-events-none"
+      {/* SECTION 02 — OUR HOSPITAL STORY */}
+      <section className="bg-[#F7F9FA] border-b border-[#E2E8F0]">
+        <div className="container-editorial py-12 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div className="lg:col-span-5">
+              <ParallaxAccent offset={8}>
+                <PerspectiveImageFrame delay={0.08} maxTilt={2.8}>
+                  <div className="group overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-sm">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden">
+                      <Image
+                        src={storyImageSrc}
+                        alt={aboutStory.imageAlt || "NALVIN HOSPITAL clinical interior"}
+                        fill
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        sizes="(max-width: 1024px) 100vw, 42vw"
                       />
-                      <div className="group relative rounded-2xl border border-[#E5E7EB] bg-[#F5FAFA] p-3">
-                        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-white">
-                          {doctorPhotoUrl ? (
-                            <Image
-                              src={doctorPhotoUrl}
-                              alt={doctorPhotoAlt}
-                              fill
-                              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                              sizes="(max-width: 1024px) 100vw, 38vw"
-                            />
-                          ) : (
-                            <div className="flex h-full w-full flex-col items-center justify-center bg-[#F5FAFA] p-8 text-center">
-                              <div className="relative h-20 w-52">
-                                <Image
-                                  src="/images/nalvin-hospital-logo.png"
-                                  alt="NALVIN HOSPITAL"
-                                  fill
-                                  className="object-contain"
-                                  sizes="208px"
-                                />
-                              </div>
-                              <p className="mt-6 text-base font-bold text-[#101E3A]">
-                                {leadDoctor.name}
-                              </p>
-                              <p className="mt-1 text-xs font-semibold text-[#147D85]">
-                                {leadDoctor.qualification}
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
                     </div>
-                  </ImageReveal>
+                  </div>
+                </PerspectiveImageFrame>
+              </ParallaxAccent>
+            </div>
+
+            <AnimatedSection className="lg:col-span-7 space-y-5">
+              <div className="space-y-2">
+                <span className="inline-block text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#087F83]">
+                  Hospital Identity
+                </span>
+                <h2 className="text-[1.75rem] sm:text-[2.125rem] lg:text-[2.25rem] font-bold tracking-tight text-[#102344] leading-[1.15]">
+                  {storyHeading}
+                </h2>
+              </div>
+
+              <div className="space-y-4 text-base sm:text-[1.0625rem] text-[#475569] leading-[1.7]">
+                {storyParagraphs.length > 0 ? (
+                  storyParagraphs.map((para, idx) => <p key={idx}>{para}</p>)
+                ) : (
+                  <>
+                    <p>
+                      NALVIN HOSPITAL was established with a clear purpose: to provide dependable,
+                      focused orthopaedic healthcare in a setting where clinical integrity and
+                      patient dignity come first.
+                    </p>
+                    <p>
+                      Our clinical scope concentrates on orthopaedic trauma surgery, minimally
+                      invasive knee and shoulder arthroscopy, and hip and knee joint replacement,
+                      enabling consistent attention across every consultation and procedure.
+                    </p>
+                  </>
+                )}
+                <p>
+                  Every patient interaction is shaped by open communication, structured safety
+                  standards, and continuous support from initial evaluation through recovery.
+                </p>
+              </div>
+
+              {/* Editorial Mission / Vision / Values Strip */}
+              <div className="pt-4 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div>
+                  <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#087F83]">
+                    {visionMission.missionHeading || "Our Mission"}
+                  </p>
+                  <p className="mt-1 text-sm text-[#475569] leading-relaxed">
+                    {visionMission.missionText}
+                  </p>
                 </div>
+                <div>
+                  <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#087F83]">
+                    {visionMission.visionHeading || "Our Vision"}
+                  </p>
+                  <p className="mt-1 text-sm text-[#475569] leading-relaxed">
+                    {visionMission.visionText}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#087F83]">
+                    Core Values
+                  </p>
+                  <p className="mt-1 text-sm text-[#475569] leading-relaxed">
+                    {aboutValues.values?.length > 0
+                      ? aboutValues.values.map((v) => v.title).join(" • ")
+                      : "Integrity, clinical safety, and patient trust."}
+                  </p>
+                </div>
+              </div>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
 
-                {/* Right: Consultant Name, Qualification, Biography, Specialities & Contact CTA */}
-                <div className="lg:col-span-7 space-y-6">
-                  <AnimatedSection delay={0.04}>
-                    <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#147D85]">
-                      <span className="h-1.5 w-6 rounded-full bg-[#42B89A]" />
-                      <span>Meet Our Doctor</span>
-                    </div>
-                  </AnimatedSection>
+      {/* SECTION 03 — OUR CLINICAL APPROACH */}
+      <section className="bg-white border-b border-[#E2E8F0]">
+        <div className="container-editorial py-12 sm:py-16 lg:py-20 space-y-8 sm:space-y-10">
+          <AnimatedSection className="max-w-2xl space-y-2.5">
+            <span className="inline-block text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#087F83]">
+              How We Care
+            </span>
+            <h2 className="text-[1.75rem] sm:text-[2.125rem] lg:text-[2.25rem] font-bold tracking-tight text-[#102344] leading-[1.15]">
+              Our Clinical Approach
+            </h2>
+            <p className="text-base sm:text-[1.0625rem] text-[#475569] leading-[1.65]">
+              A disciplined, four-stage orthopaedic care pathway designed around thorough evaluation
+              and clear patient communication.
+            </p>
+          </AnimatedSection>
 
-                  <AnimatedSection delay={0.08} className="space-y-3">
-                    <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#101E3A] leading-[1.12]">
-                      {leadDoctor.name}
-                    </h2>
-                    <div className="inline-flex items-center gap-2 rounded-md bg-[#F5FAFA] border border-[#147D85]/25 px-3.5 py-1.5 text-sm font-bold text-[#147D85]">
-                      <Award size={15} />
+          {/* Interactive 3D Clinical Approach Sequence */}
+          <InteractiveClinicalApproach steps={clinicalApproachSteps} />
+        </div>
+      </section>
+
+      {/* SECTION 04 — MEDICAL LEADERSHIP (EDITORIAL SPLIT DISTINCT FROM HOMEPAGE) */}
+      {leadDoctor && (
+        <section id="meet-our-doctor" className="bg-[#F7F9FA] border-b border-[#E2E8F0] scroll-mt-24">
+          <div className="container-editorial py-12 sm:py-16 lg:py-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+              {/* Left Column on Desktop: Leadership Role, Bio & Clinical Direction */}
+              <AnimatedSection className="lg:col-span-7 order-2 lg:order-1 space-y-5">
+                <div className="space-y-2">
+                  <span className="inline-block text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#087F83]">
+                    {aboutFounder.sectionEyebrow || "Medical Leadership"}
+                  </span>
+                  <h2 className="text-[1.75rem] sm:text-[2.125rem] lg:text-[2.35rem] font-bold tracking-tight text-[#102344] leading-[1.12]">
+                    {leadDoctor.name}
+                  </h2>
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-white border border-[#087F83]/25 px-3 py-1 text-xs sm:text-sm font-bold text-[#087F83]">
+                      <Award size={14} />
                       <span>{leadDoctor.qualification}</span>
-                    </div>
-                  </AnimatedSection>
-
-                  {leadDoctor.bio && (
-                    <AnimatedSection delay={0.14}>
-                      <p className="text-base sm:text-[1.0625rem] text-[#475569] leading-[1.85] max-w-[58ch]">
-                        {leadDoctor.bio}
-                      </p>
-                    </AnimatedSection>
-                  )}
-
-                  {leadDoctor.specialities.length > 0 && (
-                    <AnimatedSection delay={0.18} className="space-y-2.5 pt-1">
-                      <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#64748B]">
-                        Confirmed Specialities
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {leadDoctor.specialities.map((spec) => (
-                          <span
-                            key={spec}
-                            className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#101E3A]"
-                          >
-                            {spec}
-                          </span>
-                        ))}
-                      </div>
-                    </AnimatedSection>
-                  )}
-
-                  <AnimatedSection delay={0.22}>
-                    <div className="flex flex-wrap items-center gap-4 pt-2">
-                      <Link href="/contact" className="btn-primary group">
-                        <span>Book Consultation / Enquire</span>
-                        <ArrowRight
-                          size={16}
-                          className="transition-transform duration-200 group-hover:translate-x-0.5"
-                        />
-                      </Link>
-                      <Link
-                        href="/treatments"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#147D85] hover:text-[#101E3A] transition-colors"
-                      >
-                        <span>Explore Orthopaedic Treatments</span>
-                        <ArrowRight size={14} />
-                      </Link>
-                    </div>
-                  </AnimatedSection>
+                    </span>
+                    <span className="text-sm font-semibold text-[#102344]">
+                      Founder of Nalvin Hospital
+                    </span>
+                  </div>
                 </div>
+
+                <div className="space-y-4 text-base sm:text-[1.0625rem] text-[#475569] leading-[1.7]">
+                  <p>
+                    {leadDoctor.bio ||
+                      "Dr. M. Venkatesh (MS Ortho) is the Founder of Nalvin Hospital and leads the hospital's orthopaedic clinical direction and surgical care."}
+                  </p>
+                  <p>
+                    In leading the hospital&apos;s orthopaedic practice, he oversees patient
+                    assessment, treatment planning, and surgical standards across trauma care,
+                    arthroscopic knee and shoulder procedures, and hip and knee joint replacement.
+                  </p>
+                </div>
+
+                {/* Confirmed Specialities Directory with Staggered Reveal */}
+                <div className="pt-2 space-y-3">
+                  <p className="text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.12em] text-[#64748B]">
+                    Confirmed Clinical Specialities
+                  </p>
+                  <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {confirmedSpecialities.map((spec) => (
+                      <StaggerItem key={spec.slug}>
+                        <Link
+                          href={`/treatments/${spec.slug}`}
+                          className="group flex items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm font-semibold text-[#102344] hover:border-[#087F83] hover:text-[#087F83] hover:-translate-y-0.5 transition-all duration-200"
+                        >
+                          <span>{spec.title}</span>
+                          <ArrowUpRight
+                            size={14}
+                            className="text-[#64748B] shrink-0 transition-transform duration-200 group-hover:text-[#087F83] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          />
+                        </Link>
+                      </StaggerItem>
+                    ))}
+                  </StaggerContainer>
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
+                  <Link
+                    href="/treatments"
+                    className="btn-primary group justify-center min-h-[44px] w-full sm:w-auto"
+                  >
+                    <span>Explore Orthopaedic Treatments</span>
+                    <ArrowRight
+                      size={16}
+                      className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="btn-outline justify-center min-h-[44px] w-full sm:w-auto"
+                  >
+                    <span>Contact for Consultation Info</span>
+                  </Link>
+                </div>
+              </AnimatedSection>
+
+              {/* Right Column on Desktop, Top on Mobile: Verified CMS Doctor Portrait with 3D Depth */}
+              <div className="lg:col-span-5 order-1 lg:order-2">
+                <PerspectiveImageFrame delay={0.08} maxTilt={2.6}>
+                  <div className="group mx-auto max-w-[280px] sm:max-w-[340px] lg:max-w-none overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-sm">
+                    <div
+                      className={`relative w-full overflow-hidden ${doctorPhotoUrl
+                        ? "aspect-[4/4] lg:aspect-[4/5]"
+                        : "py-10 px-6 lg:py-0 lg:px-0 lg:aspect-[4/5]"
+                        }`}
+                    >
+                      {doctorPhotoUrl ? (
+                        <Image
+                          src={doctorPhotoUrl}
+                          alt={doctorPhotoAlt}
+                          fill
+                          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                          sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 38vw"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full flex-col items-center justify-center bg-white text-center lg:p-8">
+                          <div className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-[#F7F9FA] border border-[#E2E8F0] text-[#087F83]">
+                            <Stethoscope size={24} />
+                          </div>
+                          <p className="mt-4 text-base font-bold text-[#102344]">
+                            {leadDoctor.name}
+                          </p>
+                          <p className="mt-1 text-xs font-semibold text-[#087F83]">
+                            {leadDoctor.qualification}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </PerspectiveImageFrame>
               </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* 3. OUR MEDICAL FOCUS – COMPACT SPECIALITY SHOWCASE */}
-      <section className="section bg-white border-b border-[#E5E7EB]">
-        <div className="container-editorial">
-          <AnimatedSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div className="space-y-2 max-w-2xl">
-              <span className="eyebrow">
-                {philosophy.specialtiesEyebrow || "Our Medical Focus"}
+      {/* SECTION 05 — WHAT PATIENTS CAN EXPECT */}
+      <section className="bg-white border-b border-[#E2E8F0]">
+        <div className="container-editorial py-12 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+            <AnimatedSection className="lg:col-span-4 space-y-3">
+              <span className="inline-block text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#087F83]">
+                Patient Experience
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101E3A]">
-                {philosophy.specialtiesHeading || "Orthopaedic Specialities"}
+              <h2 className="text-[1.75rem] sm:text-[2.125rem] lg:text-[2.25rem] font-bold tracking-tight text-[#102344] leading-[1.15]">
+                What Patients Can Expect
               </h2>
-              <p className="text-sm sm:text-base text-[#475569]">
-                {philosophy.specialtiesDescription ||
-                  "Focused surgical and clinical care across five confirmed orthopaedic procedures."}
+              <p className="text-base text-[#475569] leading-[1.65]">
+                Every visit is structured around transparency, clinical discipline, and attentive
+                human care.
+              </p>
+            </AnimatedSection>
+
+            <StaggerContainer className="lg:col-span-8 divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
+              {patientExpectations.map((item, idx) => (
+                <StaggerItem key={item.title}>
+                  <div className="py-5 px-2 -mx-2 rounded-lg grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline hover:bg-[#F7F9FA] transition-colors">
+                    <div className="sm:col-span-5 flex items-baseline gap-3">
+                      <span className="text-[12px] font-bold tracking-[0.12em] text-[#087F83]">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="text-base sm:text-lg font-bold text-[#102344] capitalize">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="sm:col-span-7 text-sm sm:text-base text-[#475569] leading-[1.65]">
+                      {item.desc}
+                    </p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 06 — HOSPITAL ENVIRONMENT */}
+      <section className="bg-[#F7F9FA] border-b border-[#E2E8F0]">
+        <div className="container-editorial py-12 sm:py-16 lg:py-20 space-y-8">
+          <AnimatedSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="max-w-2xl space-y-2">
+              <span className="inline-block text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#087F83]">
+                Clinical Setting
+              </span>
+              <h2 className="text-[1.75rem] sm:text-[2.125rem] lg:text-[2.25rem] font-bold tracking-tight text-[#102344] leading-[1.15]">
+                Hospital Environment
+              </h2>
+              <p className="text-base text-[#475569] leading-[1.65]">
+                Purpose-organized spaces designed for calm reception, private consultation, and
+                disciplined clinical standards.
               </p>
             </div>
             <Link
-              href="/treatments"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#147D85] hover:text-[#101E3A] transition-colors shrink-0"
+              href="/gallery"
+              className="btn-outline shrink-0 justify-center min-h-[44px] w-full sm:w-auto"
             >
-              <span>All Treatments</span>
-              <ArrowRight size={14} />
+              <Camera size={16} />
+              <span>View Hospital Gallery</span>
             </Link>
           </AnimatedSection>
 
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {treatments.slice(0, 5).map((t) => (
-              <StaggerItem key={t.id}>
-                <Link
-                  href={`/treatments/${t.slug}`}
-                  className="group flex flex-col justify-between h-full rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-5 hover:bg-white hover:border-[#147D85] hover:shadow-sm transition-all duration-200"
-                >
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white border border-[#E5E7EB] text-[#147D85] group-hover:bg-[#147D85] group-hover:text-white group-hover:border-[#147D85] transition-colors">
-                      <Stethoscope size={16} />
-                    </span>
-                    <ArrowUpRight
-                      size={15}
-                      className="text-[#64748B] group-hover:text-[#147D85] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                    />
-                  </div>
-                  <h3 className="text-[15px] font-bold text-[#101E3A] leading-snug group-hover:text-[#147D85] transition-colors">
-                    {t.title}
-                  </h3>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
+          {uniqueEnvironmentImages.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+              <div
+                className={`overflow-hidden rounded-xl border border-[#E2E8F0] bg-white ${uniqueEnvironmentImages.length === 1 ? "md:col-span-12" : "md:col-span-7"
+                  }`}
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E2E8F0]">
+                  <Image
+                    src={uniqueEnvironmentImages[0].public_url}
+                    alt={
+                      uniqueEnvironmentImages[0].alt_text || uniqueEnvironmentImages[0].title
+                    }
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 58vw"
+                  />
+                </div>
+                <div className="p-4">
+                  <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#087F83]">
+                    {uniqueEnvironmentImages[0].category}
+                  </p>
+                  <p className="mt-1 text-base font-bold text-[#102344]">
+                    {uniqueEnvironmentImages[0].title}
+                  </p>
+                </div>
+              </div>
 
-      {/* 4. CLINICAL FOCUS – EDITORIAL NUMBERED PRESENTATION */}
-      <section className="section bg-[#F5FAFA] border-b border-[#E5E7EB]">
-        <div className="container-editorial">
-          <AnimatedSection className="max-w-2xl mb-10 space-y-2">
-            <span className="eyebrow">Clinical Focus</span>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101E3A]">
-              {philosophy.heading || "Patient-Centred Orthopaedic Care"}
-            </h2>
-            <p className="text-sm sm:text-base text-[#475569]">{philosophy.description}</p>
-          </AnimatedSection>
-
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E5E7EB] border-y border-[#E5E7EB] bg-white rounded-2xl overflow-hidden">
-            {philosophy.points.slice(0, 3).map((pt, idx) => {
-              const Icon =
-                pt.icon === "HeartHandshake"
-                  ? HeartHandshake
-                  : pt.icon === "ShieldCheck"
-                    ? ShieldCheck
-                    : Stethoscope;
-              return (
-                <StaggerItem key={pt.id}>
-                  <div className="p-6 sm:p-8 space-y-3 h-full">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold tracking-[0.16em] text-[#147D85]">
-                        0{idx + 1}
-                      </span>
-                      <Icon size={16} className="text-[#42B89A]" />
+              {uniqueEnvironmentImages.length > 1 && (
+                <div className="md:col-span-5 grid grid-cols-1 gap-5">
+                  {uniqueEnvironmentImages.slice(1, 3).map((img) => (
+                    <div
+                      key={img.id}
+                      className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white flex flex-col sm:flex-row md:flex-col lg:flex-row"
+                    >
+                      <div className="relative aspect-[16/10] sm:w-44 md:w-full lg:w-44 shrink-0 overflow-hidden">
+                        <Image
+                          src={img.public_url}
+                          alt={img.alt_text || img.title}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 176px"
+                        />
+                      </div>
+                      <div className="p-4 flex flex-col justify-center">
+                        <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#087F83]">
+                          {img.category}
+                        </p>
+                        <p className="mt-1 text-sm font-bold text-[#102344]">{img.title}</p>
+                      </div>
                     </div>
-                    <h3 className="text-base font-bold text-[#101E3A]">{pt.title}</h3>
-                    <p className="text-sm text-[#475569] leading-relaxed">{pt.desc}</p>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {environmentSpaces.map((space) => (
+                <StaggerItem key={space.title}>
+                  <div className="h-full border-t-2 border-[#087F83] bg-white border-x border-b border-x-[#E2E8F0] border-b-[#E2E8F0] p-5 space-y-2 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
+                    <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#087F83]">
+                      {space.label}
+                    </p>
+                    <h3 className="text-lg font-bold text-[#102344]">{space.title}</h3>
+                    <p className="text-sm text-[#475569] leading-[1.65]">{space.desc}</p>
                   </div>
                 </StaggerItem>
-              );
-            })}
-          </StaggerContainer>
+              ))}
+            </StaggerContainer>
+          )}
         </div>
       </section>
 
-      {/* 5. CONTACT / ENQUIRY CTA */}
-      <section className="section bg-white">
-        <div className="container-editorial">
-          <AnimatedSection>
-            <div className="rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC] p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-              <div className="max-w-2xl space-y-3">
-                <span className="eyebrow">Contact NALVIN HOSPITAL</span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#101E3A]">
-                  Have a Question for Our Orthopaedic Team?
-                </h2>
-                <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
-                  Reach out through our online enquiry form for hospital and appointment information.
-                </p>
-              </div>
-              <Link href="/contact" className="btn-primary shrink-0 group">
-                <span>Contact Us</span>
+      {/* SECTION 07 — ABOUT PAGE CLOSING SECTION */}
+      <section className="bg-white">
+        <div className="container-editorial py-12 sm:py-16">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#102344] text-white p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="max-w-2xl space-y-2.5">
+              <span className="inline-block text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#42B89A]">
+                Clinical Information
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold !text-white">
+                Learn More About Our Clinical Services
+              </h2>
+              <p className="text-sm sm:text-base text-white/85 leading-[1.7]">
+                Review our confirmed orthopaedic procedures in detail or contact Nalvin Hospital
+                for general consultation and hospital guidance.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 shrink-0 w-full lg:w-auto">
+              <Link
+                href="/treatments"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#087F83] px-5 py-3 text-sm font-semibold text-white hover:bg-[#06696C] transition-colors min-h-[44px] w-full sm:w-auto group"
+              >
+                <span>Explore Treatments</span>
                 <ArrowRight
                   size={16}
                   className="transition-transform duration-200 group-hover:translate-x-0.5"
                 />
               </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-colors min-h-[44px] w-full sm:w-auto"
+              >
+                <span>Contact Nalvin Hospital</span>
+              </Link>
             </div>
-          </AnimatedSection>
+          </div>
         </div>
       </section>
     </div>

@@ -99,7 +99,7 @@ test.describe("Functional Interactions", () => {
 
   test("Gallery renders Our Hospital Gallery and hides empty categories when none published", async ({ page }) => {
     await page.goto("http://localhost:3000/gallery", { waitUntil: "networkidle" });
-    await expect(page.getByRole("heading", { level: 1, name: "Our Hospital Gallery" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Hospital Gallery" })).toBeVisible();
     await expect(page.getByRole("group", { name: "Gallery category filters" })).toHaveCount(0);
     await expect(page.getByText("No Published Photographs Yet")).toBeVisible();
   });
@@ -162,8 +162,8 @@ test.describe("Functional Interactions", () => {
 
     // Only supported categories appear with Filter Category label and count badges
     const filterGroup = page.getByRole("group", { name: "Gallery category filters" });
-    await expect(filterGroup).toContainText("Filter Category:");
-    await expect(filterGroup.getByRole("button", { name: /All\s*3/ })).toBeVisible();
+    await expect(filterGroup).toContainText("Category:");
+    await expect(filterGroup.getByRole("button", { name: /All Images\s*3/ })).toBeVisible();
     await expect(filterGroup.getByRole("button", { name: /Hospital Infrastructure\s*2/ })).toBeVisible();
     await expect(filterGroup.getByRole("button", { name: /Patient Care Environment\s*1/ })).toBeVisible();
     await expect(filterGroup.getByRole("button", { name: /Medical Equipment/ })).toHaveCount(0);
@@ -202,8 +202,8 @@ test.describe("Functional Interactions", () => {
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
 
-    // All button restores all 3 images
-    await filterGroup.getByRole("button", { name: /All\s*3/ }).click();
+    // All Images button restores all 3 images
+    await filterGroup.getByRole("button", { name: /All Images\s*3/ }).click();
     await expect(page.getByRole("button", { name: "View Clinical Consultation Suite" })).toBeVisible();
 
     // Mobile horizontal filter bar does not cause page horizontal overflow
@@ -616,5 +616,118 @@ test.describe("Functional Interactions", () => {
     const footerLogoSrc = await page.locator("footer img").first().getAttribute("src");
     expect(headerLogoSrc).toContain("hero-clinic.jpg");
     expect(footerLogoSrc).toContain("hero-clinic.jpg");
+  });
+
+  test("All treatments on /treatments and /treatments/[slug] render unique loaded medical images", async ({ page }) => {
+    test.setTimeout(90000);
+    const allSeenImageUrls: string[] = [];
+
+    // 1. /treatments listing cards (5 unique *-listing.jpg)
+    await page.goto("http://localhost:3000/treatments", { waitUntil: "networkidle" });
+    const cardImages = await page.locator('main a[href^="/treatments/"] img').evaluateAll((imgs) =>
+      imgs.map((el) => {
+        const img = el as HTMLImageElement;
+        return {
+          src: img.currentSrc || img.src,
+          alt: img.alt,
+          complete: img.complete,
+          naturalWidth: img.naturalWidth,
+        };
+      })
+    );
+    expect(cardImages.length).toBeGreaterThanOrEqual(5);
+    for (const ci of cardImages) {
+      expect(ci.complete).toBe(true);
+      expect(ci.naturalWidth).toBeGreaterThan(0);
+      expect(ci.src).toContain("-listing");
+      allSeenImageUrls.push(ci.src);
+    }
+
+    // 2. /treatments/[slug] detail pages (5 unique *-detail.jpg)
+    const slugs = [
+      { slug: "orthopaedic-trauma-surgery", imgKey: "orthopaedic-trauma-detail" },
+      { slug: "knee-arthroscopic-surgery", imgKey: "knee-arthroscopy-detail" },
+      { slug: "shoulder-arthroscopic-surgery", imgKey: "shoulder-arthroscopy-detail" },
+      { slug: "hip-replacement-surgery", imgKey: "hip-replacement-detail" },
+      { slug: "knee-replacement-surgery", imgKey: "knee-replacement-detail" },
+    ];
+    for (const item of slugs) {
+      await page.goto(`http://localhost:3000/treatments/${item.slug}`, { waitUntil: "domcontentloaded" });
+      const heroImg = page.locator("main section").first().locator("img").first();
+      await expect(heroImg).toBeVisible();
+      const info = await heroImg.evaluate((el: HTMLImageElement) => ({
+        src: el.currentSrc || el.src,
+        complete: el.complete,
+        naturalWidth: el.naturalWidth,
+      }));
+      expect(info.complete).toBe(true);
+      expect(info.naturalWidth).toBeGreaterThan(0);
+      expect(info.src).toContain(item.imgKey);
+      allSeenImageUrls.push(info.src);
+    }
+
+    // 3. Homepage / specialties (3 unique) + treatments (5 unique)
+    await page.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+    const homeSpecLocators = page.locator('main a[href="/departments"] img');
+    const homeSpecCount = await homeSpecLocators.count();
+    expect(homeSpecCount).toBeGreaterThanOrEqual(3);
+    for (let i = 0; i < homeSpecCount; i++) {
+      const loc = homeSpecLocators.nth(i);
+      await loc.scrollIntoViewIfNeeded();
+      await expect(loc).toHaveJSProperty("complete", true);
+      const hs = await loc.evaluate((el: HTMLImageElement) => ({
+        src: el.currentSrc || el.src,
+        complete: el.complete,
+        naturalWidth: el.naturalWidth,
+      }));
+      expect(hs.complete).toBe(true);
+      expect(hs.naturalWidth).toBeGreaterThan(0);
+      expect(
+        hs.src.includes("home-specialty-") || hs.src.includes("supabase.co")
+      ).toBe(true);
+      allSeenImageUrls.push(hs.src);
+    }
+
+    const homeTreatmentImgLocators = page.locator('main a[href^="/treatments/"] img');
+    const homeCount = await homeTreatmentImgLocators.count();
+    expect(homeCount).toBeGreaterThanOrEqual(5);
+    for (let i = 0; i < homeCount; i++) {
+      const loc = homeTreatmentImgLocators.nth(i);
+      await loc.scrollIntoViewIfNeeded();
+      await expect(loc).toHaveJSProperty("complete", true);
+      const hi = await loc.evaluate((el: HTMLImageElement) => ({
+        src: el.currentSrc || el.src,
+        complete: el.complete,
+        naturalWidth: el.naturalWidth,
+      }));
+      expect(hi.complete).toBe(true);
+      expect(hi.naturalWidth).toBeGreaterThan(0);
+      expect(hi.src).toContain("home-");
+      allSeenImageUrls.push(hi.src);
+    }
+
+    // 4. /departments (3 unique department images)
+    await page.goto("http://localhost:3000/departments", { waitUntil: "networkidle" });
+    const deptImgLocators = page.locator("main section:nth-of-type(n+2) img");
+    const deptCount = await deptImgLocators.count();
+    expect(deptCount).toBe(3);
+    for (let i = 0; i < deptCount; i++) {
+      const loc = deptImgLocators.nth(i);
+      await loc.scrollIntoViewIfNeeded();
+      await expect(loc).toHaveJSProperty("complete", true);
+      const di = await loc.evaluate((el: HTMLImageElement) => ({
+        src: el.currentSrc || el.src,
+        complete: el.complete,
+        naturalWidth: el.naturalWidth,
+      }));
+      expect(di.complete).toBe(true);
+      expect(di.naturalWidth).toBeGreaterThan(0);
+      expect(di.src).toContain("departments");
+      allSeenImageUrls.push(di.src);
+    }
+
+    // 5. Global uniqueness: all 21 image URLs across all 4 routes must be distinct
+    expect(allSeenImageUrls.length).toBe(21);
+    expect(new Set(allSeenImageUrls).size).toBe(21);
   });
 });

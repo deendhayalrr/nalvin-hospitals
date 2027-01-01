@@ -106,7 +106,7 @@ export const DEFAULT_DEPARTMENTS: DepartmentRecord[] = [
     tagline: "Fracture & Trauma Care",
     description:
       "Dedicated clinical evaluation and surgical management for orthopaedic trauma and bone injuries.",
-    image_url: "/images/hero-clinic.jpg",
+    image_url: "/images/departments/fracture-trauma-care.jpg",
     image_alt: "Orthopaedic Trauma Surgery at NALVIN HOSPITAL",
     display_order: 1,
     is_published: true,
@@ -118,7 +118,7 @@ export const DEFAULT_DEPARTMENTS: DepartmentRecord[] = [
     tagline: "Knee & Shoulder Arthroscopy",
     description:
       "Minimally invasive arthroscopic evaluation and surgical procedures for knee and shoulder joints.",
-    image_url: "/images/doctor-consultation.jpg",
+    image_url: "/images/departments/knee-shoulder-arthroscopy.jpg",
     image_alt: "Knee and Shoulder Arthroscopic Surgery at NALVIN HOSPITAL",
     display_order: 2,
     is_published: true,
@@ -130,7 +130,7 @@ export const DEFAULT_DEPARTMENTS: DepartmentRecord[] = [
     tagline: "Hip & Knee Replacement",
     description:
       "Focused hip and knee joint replacement surgical care designed to support mobility and comfort.",
-    image_url: "/images/hospital-building.jpg",
+    image_url: "/images/departments/hip-knee-replacement.jpg",
     image_alt: "Hip and Knee Replacement Surgery at NALVIN HOSPITAL",
     display_order: 3,
     is_published: true,
@@ -147,8 +147,8 @@ export const DEFAULT_TREATMENTS: TreatmentRecord[] = [
     description:
       "NALVIN HOSPITAL provides structured assessment and surgical care for orthopaedic trauma, fractures, and acute bone injuries under Dr. M. Venkatesh (MS Ortho).",
     highlights: ["Fracture Evaluation", "Trauma Stabilization", "Post-Operative Follow-Up"],
-    image_url: "/images/hero-clinic.jpg",
-    image_alt: "Orthopaedic Trauma Surgery",
+    image_url: "/images/treatments/orthopaedic-trauma-listing.jpg",
+    image_alt: "Orthopaedic Trauma Surgery anatomical fracture fixation illustration",
     display_order: 1,
     is_published: true,
   },
@@ -161,8 +161,8 @@ export const DEFAULT_TREATMENTS: TreatmentRecord[] = [
     description:
       "Keyhole arthroscopic evaluation and surgical care for knee joint, meniscus, and ligament conditions.",
     highlights: ["Minimally Invasive Approach", "Joint Assessment", "Structured Rehabilitation Guidance"],
-    image_url: "/images/doctor-consultation.jpg",
-    image_alt: "Knee Arthroscopic Surgery",
+    image_url: "/images/treatments/knee-arthroscopy-listing.jpg",
+    image_alt: "Knee Arthroscopic Surgery anatomical joint illustration",
     display_order: 2,
     is_published: true,
   },
@@ -175,8 +175,8 @@ export const DEFAULT_TREATMENTS: TreatmentRecord[] = [
     description:
       "Focused arthroscopic evaluation and surgical management for shoulder joint conditions.",
     highlights: ["Arthroscopic Evaluation", "Joint Stability Care", "Guided Recovery"],
-    image_url: "/images/doctor-consultation.jpg",
-    image_alt: "Shoulder Arthroscopic Surgery",
+    image_url: "/images/treatments/shoulder-arthroscopy-listing.jpg",
+    image_alt: "Shoulder Arthroscopic Surgery anatomical joint illustration",
     display_order: 3,
     is_published: true,
   },
@@ -189,8 +189,8 @@ export const DEFAULT_TREATMENTS: TreatmentRecord[] = [
     description:
       "Comprehensive pre-operative evaluation, hip replacement surgery, and structured post-operative follow-up.",
     highlights: ["Pre-Operative Planning", "Joint Reconstruction", "Mobility Support"],
-    image_url: "/images/hospital-building.jpg",
-    image_alt: "Hip Replacement Surgery",
+    image_url: "/images/treatments/hip-replacement-listing.jpg",
+    image_alt: "Hip Replacement Surgery anatomical prosthesis illustration",
     display_order: 4,
     is_published: true,
   },
@@ -203,8 +203,8 @@ export const DEFAULT_TREATMENTS: TreatmentRecord[] = [
     description:
       "Thorough clinical assessment and knee replacement surgical care aimed at restoring everyday mobility.",
     highlights: ["Clinical Assessment", "Knee Joint Reconstruction", "Follow-Up Care"],
-    image_url: "/images/hospital-building.jpg",
-    image_alt: "Knee Replacement Surgery",
+    image_url: "/images/treatments/knee-replacement-listing.jpg",
+    image_alt: "Knee Replacement Surgery anatomical implant illustration",
     display_order: 5,
     is_published: true,
   },
@@ -278,15 +278,79 @@ function normalizeDoctor(raw: Partial<DoctorRecord>): DoctorRecord | null {
   };
 }
 
+export type ImagePlacement =
+  | "homepage-department"
+  | "homepage-treatment"
+  | "departments-page"
+  | "treatments-listing"
+  | "treatment-detail"
+  | "about-speciality";
+
+const PLACEMENT_IMAGE_MAP: Record<ImagePlacement, Record<string, string>> = {
+  "homepage-department": {
+    "orthopaedic-trauma-surgery": "/images/homepage/home-specialty-trauma.jpg",
+    "arthroscopic-surgery": "/images/homepage/home-specialty-arthroscopy.jpg",
+    "joint-replacement-surgery": "/images/homepage/home-specialty-replacement.jpg",
+  },
+  "homepage-treatment": {
+    "orthopaedic-trauma-surgery": "/images/homepage/home-orthopaedic-trauma.jpg",
+    "knee-arthroscopic-surgery": "/images/homepage/home-knee-arthroscopy.jpg",
+    "shoulder-arthroscopic-surgery": "/images/homepage/home-shoulder-arthroscopy.jpg",
+    "hip-replacement-surgery": "/images/homepage/home-hip-replacement.jpg",
+    "knee-replacement-surgery": "/images/homepage/home-knee-replacement.jpg",
+  },
+  "departments-page": {
+    "orthopaedic-trauma-surgery": "/images/departments/fracture-trauma-care.jpg",
+    "arthroscopic-surgery": "/images/departments/knee-shoulder-arthroscopy.jpg",
+    "joint-replacement-surgery": "/images/departments/hip-knee-replacement.jpg",
+  },
+  "treatments-listing": {
+    "orthopaedic-trauma-surgery": "/images/treatments/orthopaedic-trauma-listing.jpg",
+    "knee-arthroscopic-surgery": "/images/treatments/knee-arthroscopy-listing.jpg",
+    "shoulder-arthroscopic-surgery": "/images/treatments/shoulder-arthroscopy-listing.jpg",
+    "hip-replacement-surgery": "/images/treatments/hip-replacement-listing.jpg",
+    "knee-replacement-surgery": "/images/treatments/knee-replacement-listing.jpg",
+  },
+  "treatment-detail": {
+    "orthopaedic-trauma-surgery": "/images/treatments/orthopaedic-trauma-detail.jpg",
+    "knee-arthroscopic-surgery": "/images/treatments/knee-arthroscopy-detail.jpg",
+    "shoulder-arthroscopic-surgery": "/images/treatments/shoulder-arthroscopy-detail.jpg",
+    "hip-replacement-surgery": "/images/treatments/hip-replacement-detail.jpg",
+    "knee-replacement-surgery": "/images/treatments/knee-replacement-detail.jpg",
+  },
+  "about-speciality": {
+    "orthopaedic-trauma-surgery": "/images/about/spec-trauma.jpg",
+    "knee-arthroscopic-surgery": "/images/about/spec-knee-arthroscopy.jpg",
+    "shoulder-arthroscopic-surgery": "/images/about/spec-shoulder-arthroscopy.jpg",
+    "hip-replacement-surgery": "/images/about/spec-hip-replacement.jpg",
+    "knee-replacement-surgery": "/images/about/spec-knee-replacement.jpg",
+  },
+};
+
+const DEPARTMENT_ILLUSTRATION_BY_SLUG: Record<string, string> =
+  PLACEMENT_IMAGE_MAP["departments-page"];
+
+function resolveDepartmentImageUrl(slug: string, rawImageUrl: unknown): string {
+  const normalized = normalizeImageUrl(rawImageUrl);
+  if (normalized && !LEGACY_GENERIC_TREATMENT_IMAGES.has(normalized)) {
+    return normalized;
+  }
+  return (
+    DEPARTMENT_ILLUSTRATION_BY_SLUG[slug] ||
+    "/images/departments/fracture-trauma-care.jpg"
+  );
+}
+
 function normalizeDepartment(raw: Partial<DepartmentRecord>): DepartmentRecord | null {
   if (!raw.id || !raw.name || !raw.slug) return null;
+  const slug = String(raw.slug);
   return {
     id: String(raw.id),
     name: String(raw.name),
-    slug: String(raw.slug),
+    slug,
     tagline: typeof raw.tagline === "string" ? raw.tagline : null,
     description: typeof raw.description === "string" ? raw.description : null,
-    image_url: normalizeImageUrl(raw.image_url),
+    image_url: resolveDepartmentImageUrl(slug, raw.image_url),
     image_alt: typeof raw.image_alt === "string" ? raw.image_alt : null,
     display_order: typeof raw.display_order === "number" ? raw.display_order : 0,
     is_published: Boolean(raw.is_published),
@@ -295,17 +359,75 @@ function normalizeDepartment(raw: Partial<DepartmentRecord>): DepartmentRecord |
   };
 }
 
+const LEGACY_GENERIC_TREATMENT_IMAGES = new Set([
+  "/images/hero-clinic.jpg",
+  "/images/doctor-consultation.jpg",
+  "/images/hospital-building.jpg",
+  "/images/nalvin-hospital-logo.png",
+  "/images/treatments/orthopaedic-trauma-surgery.jpg",
+  "/images/treatments/knee-arthroscopic-surgery.jpg",
+  "/images/treatments/shoulder-arthroscopic-surgery.jpg",
+  "/images/treatments/hip-replacement-surgery.jpg",
+  "/images/treatments/knee-replacement-surgery.jpg",
+  "/images/treatments/orthopaedic-trauma-3d.jpg",
+  "/images/treatments/knee-arthroscopy-3d.jpg",
+  "/images/treatments/shoulder-arthroscopy-3d.jpg",
+  "/images/treatments/hip-replacement-3d.jpg",
+  "/images/treatments/knee-replacement-3d.jpg",
+]);
+
+const TREATMENT_ILLUSTRATION_BY_SLUG: Record<string, string> =
+  PLACEMENT_IMAGE_MAP["treatments-listing"];
+
+/**
+ * Resolves a placement-specific unique image URL while preserving any
+ * custom remote URL uploaded through the Admin CMS.
+ */
+export function resolvePlacementImage(
+  placement: ImagePlacement,
+  slug: string,
+  cmsImageUrl?: string | null
+): string {
+  const normalized = normalizeImageUrl(cmsImageUrl);
+  if (
+    normalized &&
+    (normalized.startsWith("https://") || normalized.startsWith("http://"))
+  ) {
+    return normalized;
+  }
+  const placementMap = PLACEMENT_IMAGE_MAP[placement];
+  if (placementMap[slug]) {
+    return placementMap[slug];
+  }
+  if (normalized && !LEGACY_GENERIC_TREATMENT_IMAGES.has(normalized)) {
+    return normalized;
+  }
+  return Object.values(placementMap)[0];
+}
+
+function resolveTreatmentImageUrl(slug: string, rawImageUrl: unknown): string {
+  const normalized = normalizeImageUrl(rawImageUrl);
+  if (normalized && !LEGACY_GENERIC_TREATMENT_IMAGES.has(normalized)) {
+    return normalized;
+  }
+  return (
+    TREATMENT_ILLUSTRATION_BY_SLUG[slug] ||
+    "/images/treatments/orthopaedic-trauma-listing.jpg"
+  );
+}
+
 function normalizeTreatment(raw: Partial<TreatmentRecord>): TreatmentRecord | null {
   if (!raw.id || !raw.title || !raw.slug) return null;
+  const slug = String(raw.slug);
   return {
     id: String(raw.id),
     department_id: typeof raw.department_id === "string" ? raw.department_id : null,
     title: String(raw.title),
-    slug: String(raw.slug),
+    slug,
     summary: typeof raw.summary === "string" ? raw.summary : null,
     description: typeof raw.description === "string" ? raw.description : null,
     highlights: normalizeStringArray(raw.highlights),
-    image_url: normalizeImageUrl(raw.image_url),
+    image_url: resolveTreatmentImageUrl(slug, raw.image_url),
     image_alt: typeof raw.image_alt === "string" ? raw.image_alt : null,
     display_order: typeof raw.display_order === "number" ? raw.display_order : 0,
     is_published: Boolean(raw.is_published),
@@ -435,10 +557,10 @@ export async function getPublishedTreatmentBySlug(slug: string): Promise<Treatme
 }
 
 export const getPublishedFacilities = cache(async function getPublishedFacilities(): Promise<FacilityRecord[]> {
-  if (!isSupabaseConfigured()) return DEFAULT_FACILITIES;
+  if (!isSupabaseConfigured()) return [];
   try {
     const supabase = getSupabaseClient();
-    if (!supabase) return DEFAULT_FACILITIES;
+    if (!supabase) return [];
     const { data, error } = await supabase
       .from("facilities")
       .select("*")
@@ -446,15 +568,15 @@ export const getPublishedFacilities = cache(async function getPublishedFacilitie
       .order("display_order", { ascending: true });
     if (error) {
       console.warn("[Data] Error fetching published facilities:", error.message);
-      return DEFAULT_FACILITIES;
+      return [];
     }
-    if (!data || data.length === 0) return DEFAULT_FACILITIES;
+    if (!data || data.length === 0) return [];
     const normalized = data
       .map((row) => normalizeFacility(row as Partial<FacilityRecord>))
       .filter((row): row is FacilityRecord => row !== null);
-    return normalized.length > 0 ? normalized : DEFAULT_FACILITIES;
+    return normalized;
   } catch (err) {
     console.warn("[Data] Unexpected error fetching facilities:", err);
-    return DEFAULT_FACILITIES;
+    return [];
   }
 });

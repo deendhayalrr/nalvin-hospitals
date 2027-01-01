@@ -27,7 +27,7 @@ export default function AnimatedSection({
   if (immediate) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 1, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, delay, ease: EASE_SMOOTH }}
         className={className}
@@ -39,7 +39,7 @@ export default function AnimatedSection({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 1, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.55, delay, ease: EASE_SMOOTH }}
@@ -99,7 +99,7 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 18 },
+        hidden: { opacity: 1, y: 12 },
         visible: {
           opacity: 1,
           y: 0,
@@ -133,7 +133,7 @@ export function ImageReveal({
   if (immediate) {
     return (
       <motion.div
-        initial={{ opacity: 0, scale: 0.97 }}
+        initial={{ opacity: 1, scale: 0.985 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.65, delay, ease: EASE_SMOOTH }}
         className={className}
@@ -145,7 +145,7 @@ export function ImageReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.97 }}
+      initial={{ opacity: 1, scale: 0.985 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6, delay, ease: EASE_SMOOTH }}
